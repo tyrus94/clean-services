@@ -60,7 +60,7 @@ if (bookingForm) bookingForm.addEventListener('submit', event => {
   );
   const message = lines.join('\n');
 
-  window.open(`https://wa.me/254706855633?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+  window.open(`https://wa.me/254740292662?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
 });
 
 const yearElement = document.getElementById('year');

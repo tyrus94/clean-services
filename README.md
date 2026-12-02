@@ -15,13 +15,13 @@ No build command is required. Publish directory: `.`
 
 ## Contact integration
 The website uses:
-- Phone: `tel:+254706855633`
-- WhatsApp: `https://wa.me/254706855633`
+- Phone: `tel:+254740292662`
+- WhatsApp: `https://wa.me/254740292662`
 
 The booking form opens WhatsApp with the visitor's enquiry pre-filled. The visitor still needs to press Send in WhatsApp.
 
 ## Before going live
-- Confirm that +254 706 855633 is the correct business number and that its WhatsApp account is active.
+- Confirm that +254 740 292662 is the correct business number and that its WhatsApp account is active.
 - Replace stock photography if you have your own team and cleaning photos.
 - Add verified testimonials, exact service areas, business hours and any pricing details.
 - Test phone and WhatsApp links on a mobile device.
