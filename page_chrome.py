@@ -10,13 +10,13 @@ import json
 import os
 
 SITE_URL = (os.environ.get("SITE_URL") or "https://www.cleaningserviceskenya.co.ke").rstrip("/")
-PHONE_DISPLAY = "+254 706 855633"
-PHONE_TEL = "+254706855633"
-WHATSAPP_NUMBER = "254706855633"
+PHONE_DISPLAY = "+254 740 292662"
+PHONE_TEL = "+254740292662"
+WHATSAPP_NUMBER = "254740292662"
 HOME_TITLE = "Cleaning Services in Nairobi & Across Kenya | Cleaning Services Kenya"
 HOME_DESCRIPTION = (
     "Cleaning services in Nairobi and across Kenya. House, office, fumigation, "
-    "carpet, sofa and parapet cleaning. Call or WhatsApp +254 706 855633."
+    "carpet, sofa and parapet cleaning. Call or WhatsApp +254 740 292662."
 )
 IMG_FLOOR = "https://raw.githubusercontent.com/zoneislaced/clean-services-kenya/refs/heads/main/Assets/pexels-ron-lach-10568269.jpg"
 IMG_HOME = "https://raw.githubusercontent.com/zoneislaced/clean-services-kenya/refs/heads/main/Assets/pexels-tima-miroshnichenko-6195106.jpg"

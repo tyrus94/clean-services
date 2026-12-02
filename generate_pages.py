@@ -410,7 +410,7 @@ def build_description(slug, ctx, profile):
         place = "Nearby towns include " + ctx["nearby"] + "."
     description = (
         f"Cleaning services in {ctx['town']}, {ctx['county']} County: {angle}. "
-        f"{place} WhatsApp +254 706 855633."
+        f"{place} WhatsApp +254 740 292662."
     )
     if len(description) > 170:
         if areas:
@@ -419,7 +419,7 @@ def build_description(slug, ctx, profile):
             place = "Nearby: " + ctx["nearby"].split(" and ")[0] + "."
         description = (
             f"Cleaning services in {ctx['town']}, {ctx['county']} County: {angle}. "
-            f"{place} WhatsApp +254 706 855633."
+            f"{place} WhatsApp +254 740 292662."
         )
     return description
 
@@ -646,7 +646,7 @@ b.addEventListener('click',more);more();})();
     TESTIMONIALS_DIR.mkdir(exist_ok=True)
     page = simple_page(
         "Client Testimonials | Cleaning Services Kenya",
-        "Testimonials from Cleaning Services Kenya clients across Kenya. Read the feedback, then call or WhatsApp +254 706 855633.",
+        "Testimonials from Cleaning Services Kenya clients across Kenya. Read the feedback, then call or WhatsApp +254 740 292662.",
         "/testimonials/",
         body,
         script,
@@ -661,7 +661,7 @@ def write_privacy_page():
 <p><em>Last updated: November 2026</em></p>
 <p>This policy explains how Cleaning Services Kenya (“we”, “us”) collects and uses personal information when you visit this website or contact us about residential or commercial cleaning services in Kenya.</p>
 <h2>Who we are and how to contact us</h2>
-<p>Cleaning Services Kenya provides home and business cleaning. You can reach us by phone on <a href="tel:+254706855633">+254 706 855633</a> or on <a href="https://wa.me/254706855633" target="_blank" rel="noopener">WhatsApp</a>. Use either to ask about your information or to make a privacy request.</p>
+<p>Cleaning Services Kenya provides home and business cleaning. You can reach us by phone on <a href="tel:+254740292662">+254 740 292662</a> or on <a href="https://wa.me/254740292662" target="_blank" rel="noopener">WhatsApp</a>. Use either to ask about your information or to make a privacy request.</p>
 <h2>Information we collect</h2>
 <p><strong>Information you give us.</strong> When you use our enquiry form, call us or message us, you may give us your name, phone number, the service you want, your property location, a preferred date and any details you add.</p>
 <p><strong>Technical information.</strong> Like most websites, standard technical data (such as IP address, browser and device type, and the pages visited) may be processed by our hosting provider and the third-party services the site uses. If we use analytics or advertising tools, they may also use cookies or similar technologies.</p>
