@@ -1,7 +1,14 @@
 {
   "trailingSlash": true,
   "redirects": [
+    { "source": "/towns/index.html", "destination": "/cleaning-services/", "permanent": true },
+    { "source": "/towns/:slug.html", "destination": "/cleaning-services/:slug/", "permanent": true },
+    { "source": "/towns/:path(.*)/index.html", "destination": "/cleaning-services/:path/", "permanent": true },
     { "source": "/towns", "destination": "/cleaning-services/", "permanent": true },
-    { "source": "/towns/:path*", "destination": "/cleaning-services/:path*", "permanent": true }
+    { "source": "/towns/", "destination": "/cleaning-services/", "permanent": true },
+    { "source": "/towns/:path*/", "destination": "/cleaning-services/:path*/", "permanent": true },
+    { "source": "/towns/:path*", "destination": "/cleaning-services/:path*", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:path(.*)/index.html", "destination": "/:path/", "permanent": true }
   ]
 }

@@ -28,12 +28,13 @@ The booking form opens WhatsApp with the visitor's enquiry pre-filled. The visit
 
 ## Website image assets
 
-The four main image areas now use images from the repository Assets folder:
+The four main image areas use compressed files in `Assets/`, served from this site:
 
-- Hero image: https://raw.githubusercontent.com/zoneislaced/Cleaning-Services-Kenya/refs/heads/main/Assets/portrait-of-happy-female-janitor-cleaning-floor.webp
-- Residential service card: https://raw.githubusercontent.com/zoneislaced/Cleaning-Services-Kenya/refs/heads/main/Assets/stock-photo-professional-cleaning-service-team-cleans-living-room-in-modern-apartment.webp
-- Commercial service card: https://raw.githubusercontent.com/zoneislaced/Cleaning-Services-Kenya/refs/heads/main/Assets/african-commercial-janitor-cleaning-staff.webp
-- About section: https://raw.githubusercontent.com/zoneislaced/Cleaning-Services-Kenya/refs/heads/main/Assets/depositphotos_390354242-stock-photo-positive-multiethnic-cleaners-holding-mop.webp
+- Hero image: `/Assets/floor.webp`
+- Residential service card: `/Assets/home.webp`
+- Commercial service card: `/Assets/work.webp`
+- About section: `/Assets/team.webp`
+- Social preview: `/Assets/og.jpg`
 
 
 ## Managing the website images
