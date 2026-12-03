@@ -29,6 +29,7 @@ Output:
     fumigation/, carpet-cleaning/, sofa-cleaning/, parapet-cleaning/,
     house-cleaning/, office-cleaning/
 """
+from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 import csv, hashlib, html, json, os, random, re
@@ -401,27 +402,50 @@ def build_title(slug, ctx):
     return pick(slug, "title-v2", TITLE_VARIANTS).format(**ctx)
 
 
+META_LIMIT = 155
+WHATSAPP_TAIL = " WhatsApp +254 740 292662."
+
+
+def _fit_place(lead, label, names):
+    """Shorten a place list from the end until the description fits."""
+    for count in range(len(names), 0, -1):
+        description = f"{lead} {label}{join_names(names[:count])}.{WHATSAPP_TAIL}"
+        if len(description) <= META_LIMIT:
+            return description
+    return None
+
+
 def build_description(slug, ctx, profile):
+    """Town meta descriptions stay at or under META_LIMIT and keep the WhatsApp line.
+
+    The first choice matches the previous generator (three places, or the
+    shorter "Nearby:" line when that ran over 170 characters). Only lists
+    that are still over META_LIMIT lose place names, from the end.
+    """
     angle = pick(slug, "meta-angle", META_ANGLES)
     areas = [area for area in (profile.get("areas") or []) if area]
+    lead = f"Cleaning services in {ctx['town']}, {ctx['county']} County: {angle}."
     if areas:
-        place = "Areas include " + join_names(areas[:3]) + "."
+        names = areas[:3]
+        label = "Areas include "
     else:
-        place = "Nearby towns include " + ctx["nearby"] + "."
-    description = (
-        f"Cleaning services in {ctx['town']}, {ctx['county']} County: {angle}. "
-        f"{place} WhatsApp +254 740 292662."
-    )
-    if len(description) > 170:
-        if areas:
-            place = "Areas include " + areas[0] + "."
-        else:
-            place = "Nearby: " + ctx["nearby"].split(" and ")[0] + "."
-        description = (
-            f"Cleaning services in {ctx['town']}, {ctx['county']} County: {angle}. "
-            f"{place} WhatsApp +254 740 292662."
-        )
-    return description
+        names = [part.strip() for part in ctx["nearby"].replace(" and ", ", ").split(",") if part.strip()]
+        label = "Nearby towns include "
+    full = f"{lead} {label}{join_names(names)}.{WHATSAPP_TAIL}" if names else f"{lead}{WHATSAPP_TAIL}"
+    # The previous generator kept this line up to 170 characters.
+    if len(full) <= 170:
+        fitted = _fit_place(lead, label, names) if names else full
+        return fitted or f"{lead}{WHATSAPP_TAIL}"
+    if areas:
+        fitted = _fit_place(lead, "Areas include ", areas[:1])
+        return fitted or f"{lead}{WHATSAPP_TAIL}"
+    # Previous fallback kept every name before " and ", joined with a comma.
+    short_clause = ctx["nearby"].split(" and ")[0].strip()
+    description = f"{lead} Nearby: {short_clause}.{WHATSAPP_TAIL}"
+    if len(description) <= META_LIMIT:
+        return description
+    first = short_clause.split(",")[0].strip()
+    return f"{lead} Nearby: {first}.{WHATSAPP_TAIL}"
 
 
 def build_content(row, rows, profiles):
@@ -671,7 +695,7 @@ def write_privacy_page():
 <ul><li>to reply to your enquiry, give a quote and confirm availability;</li><li>to arrange and carry out cleaning services;</li><li>to keep basic records and meet legal obligations;</li><li>to understand how the website is used and to measure and improve our advertising.</li></ul>
 <p>We do not sell your personal information.</p>
 <h2>Third parties</h2>
-<p>We rely on service providers to run this website, including website hosting (Vercel), image hosting (GitHub), web fonts (Google Fonts) and WhatsApp (Meta). If we advertise online, advertising platforms such as Google or Meta may collect information through cookies or pixels to measure and show ads. These providers have their own privacy policies.</p>
+<p>We rely on service providers to run this website, including website hosting (Vercel), web fonts (Google Fonts) and WhatsApp (Meta). If we advertise online, advertising platforms such as Google or Meta may collect information through cookies or pixels to measure and show ads. These providers have their own privacy policies.</p>
 <h2>Cookies and advertising</h2>
 <p>Where cookies or similar tools are used for analytics or advertising, they help us measure visits and show relevant ads. You can control cookies in your browser settings, and manage ad personalisation through your Google Ad Settings and Meta ad preferences.</p>
 <h2>How long we keep information</h2>
@@ -803,6 +827,10 @@ def main():
             raise SystemExit(f"Duplicate title for {slug} and {seen_titles[title]}: {title}")
         if meta in seen_meta:
             raise SystemExit(f"Duplicate meta description for {slug} and {seen_meta[meta]}")
+        if len(meta) > META_LIMIT:
+            raise SystemExit(f"Meta description for {slug} is {len(meta)} characters: {meta}")
+        if "WhatsApp +254 740 292662" not in meta:
+            raise SystemExit(f"Meta description for {slug} dropped the WhatsApp line: {meta}")
         seen_titles[title] = slug
         seen_meta[meta] = slug
 
@@ -819,7 +847,10 @@ def main():
     if has_tst_page:
         urls.append(f"{SITE_URL}/testimonials/")
     urls.append(f"{SITE_URL}/privacy-policy/")
-    body = "\n".join(f"  <url><loc>{html.escape(url)}</loc></url>" for url in urls)
+    lastmod = date.today().isoformat()
+    body = "\n".join(
+        f"  <url><loc>{html.escape(url)}</loc><lastmod>{lastmod}</lastmod></url>" for url in urls
+    )
     (BASE_DIR / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

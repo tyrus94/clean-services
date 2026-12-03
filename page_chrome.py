@@ -18,11 +18,20 @@ HOME_DESCRIPTION = (
     "Cleaning services in Nairobi and across Kenya. House, office, fumigation, "
     "carpet, sofa and parapet cleaning. Call or WhatsApp +254 740 292662."
 )
-IMG_FLOOR = "https://raw.githubusercontent.com/zoneislaced/clean-services-kenya/refs/heads/main/Assets/pexels-ron-lach-10568269.jpg"
-IMG_HOME = "https://raw.githubusercontent.com/zoneislaced/clean-services-kenya/refs/heads/main/Assets/pexels-tima-miroshnichenko-6195106.jpg"
-IMG_WORK = "https://raw.githubusercontent.com/zoneislaced/clean-services-kenya/refs/heads/main/Assets/pexels-tima-miroshnichenko-6195125.jpg"
-IMG_TEAM = "https://raw.githubusercontent.com/zoneislaced/clean-services-kenya/refs/heads/main/Assets/pexels-tima-miroshnichenko-6197124.jpg"
-OG_IMAGE = IMG_FLOOR
+# Compressed copies of the Assets photos. width/height are the file's pixel size.
+IMG_FLOOR = "/Assets/floor.webp"
+IMG_HOME = "/Assets/home.webp"
+IMG_WORK = "/Assets/work.webp"
+IMG_TEAM = "/Assets/team.webp"
+IMAGE_DIMS = {
+    IMG_FLOOR: (1400, 933),
+    IMG_HOME: (1000, 1500),
+    IMG_WORK: (1400, 915),
+    IMG_TEAM: (1000, 1500),
+}
+OG_IMAGE = f"{SITE_URL}/Assets/og.jpg"
+OG_IMAGE_WIDTH = 1200
+OG_IMAGE_HEIGHT = 630
 
 # slug, navigation label
 SERVICE_LINKS = [
@@ -140,6 +149,8 @@ def seo_tags(path: str, title: str, description: str) -> str:
         f'  <meta property="og:url" content="{u}">\n'
         f'  <meta property="og:image" content="{img}">\n'
         f'  <meta property="og:image:alt" content="Professional cleaner carefully cleaning a floor">\n'
+        f'  <meta property="og:image:width" content="{OG_IMAGE_WIDTH}">\n'
+        f'  <meta property="og:image:height" content="{OG_IMAGE_HEIGHT}">\n'
         f'  <meta name="twitter:card" content="summary_large_image">\n'
         f'  <meta name="twitter:title" content="{t}">\n'
         f'  <meta name="twitter:description" content="{d}">\n'
@@ -152,6 +163,7 @@ def breadcrumb_ld(items):
     return {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
+        "name": "Breadcrumb",
         "itemListElement": [
             {
                 "@type": "ListItem",

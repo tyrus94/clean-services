@@ -9,10 +9,12 @@ from urllib.parse import quote
 
 from page_chrome import (
     FEATURED_TOWNS,
+    IMAGE_DIMS,
     IMG_FLOOR,
     IMG_HOME,
     IMG_TEAM,
     IMG_WORK,
+    NAIROBI_AREA_PAGES,
     PHONE_DISPLAY,
     PHONE_TEL,
     SERVICE_LINKS,
@@ -94,6 +96,18 @@ def _faq_ld(faqs):
     }
 
 
+def _nairobi_area_chips():
+    items = "".join(
+        f'<li><a href="/cleaning-services/{slug}/">{html.escape(name)}</a></li>'
+        for slug, name in NAIROBI_AREA_PAGES
+    )
+    return (
+        '<div class="areas-block"><h3>Nairobi neighbourhoods</h3>'
+        f'<ul class="area-chips area-links">{items}</ul>'
+        '<p class="areas-note">Open an area to enquire there. The visit is at the property, and availability is confirmed before anything is booked.</p></div>'
+    )
+
+
 def _town_chips():
     items = "".join(
         f'<li><a href="/cleaning-services/{slug}/">Cleaning services in {html.escape(name)}</a></li>'
@@ -164,7 +178,7 @@ def _hero(page, wa_url):
         </div>
       </div>
       <div class="hero-visual">
-        <img class="hero-image" src="{page["image"]}" alt="{html.escape(page["image_alt"], quote=True)}" fetchpriority="high">
+        <img class="hero-image" src="{page["image"]}" width="{IMAGE_DIMS[page["image"]][0]}" height="{IMAGE_DIMS[page["image"]][1]}" alt="{html.escape(page["image_alt"], quote=True)}" fetchpriority="high">
         <div class="image-note"><span class="note-spark">✳</span><span>Make room for<br><strong>feeling good.</strong></span></div>
         <div class="vertical-label">CLEAN SPACES, CALMER DAYS</div>
       </div>
@@ -216,6 +230,7 @@ def render_service(page) -> str:
     places = f"""<section class="section" id="locations">
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> WHERE WE TAKE ENQUIRIES</p><h2>Nairobi, and towns<br><em>across Kenya.</em></h2></div></div>
       <div class="copy">{_p(page["place_paragraphs"])}</div>
+      {_nairobi_area_chips()}
       {_town_chips()}
       {_related(page["slug"])}
     </section>"""
@@ -304,8 +319,8 @@ PAGES = [
             },
         ],
         place_paragraphs=[
-            "Fumigation services in Nairobi are the enquiries we plan around most often. Neighbourhoods already listed for our Nairobi cleaning page include Westlands, Kilimani, Lavington, Karen, South B, Kileleshwa, Parklands and Embakasi. Start from the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a> if that is your city.",
-            "Fumigation services in Mombasa, Kisumu and other towns are welcome too. Use the town page so the message lands with the right place name, and say that you want fumigation rather than a general clean.",
+            "Fumigation services in Nairobi are the enquiries we plan around most often. Choose a neighbourhood below, or start from the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>, and say that you want fumigation rather than a general clean.",
+            "Fumigation enquiries from Mombasa, Kisumu and other towns are welcome too. Use the town page so the message lands with the right place name.",
         ],
         steps=[
             ("Describe the pest", "Tell us what you have seen, which rooms, and whether anyone sleeps or cooks there."),
@@ -425,7 +440,7 @@ PAGES = [
             },
         ],
         place_paragraphs=[
-            "Sofa cleaning in Nairobi is booked through the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a> or the form on this page. Neighbourhoods we already name for Nairobi include Westlands, Kilimani, Lavington, Karen, Kileleshwa, Parklands, South B and Embakasi.",
+            "Sofa set cleaning in Nairobi is booked from the neighbourhood pages below, or from the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>. Tell us the material, how many seats are in the set, and the area. We confirm the visit before it is booked.",
             "People also ask about sofa cleaning in Thika, Mombasa, Kisumu, Nakuru and Eldoret. Open that town's page, or write the town in the form. We confirm the address either way. The living-room carpet can be added from the <a href=\"/carpet-cleaning/\">carpet cleaning</a> page.",
         ],
         steps=[
