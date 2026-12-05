@@ -26,8 +26,8 @@ Output:
                                plus the homepage LocalBusiness JSON-LD between SCHEMA markers)
     sitemap.xml
     robots.txt
-    fumigation/, carpet-cleaning/, sofa-cleaning/, parapet-cleaning/,
-    house-cleaning/, office-cleaning/
+    fumigation/, fumigation/nairobi/, carpet-cleaning/, sofa-cleaning/,
+    parapet-cleaning/, house-cleaning/, office-cleaning/
 """
 from datetime import date
 from pathlib import Path
@@ -719,6 +719,19 @@ def write_privacy_page():
     (BASE_DIR / "privacy-policy" / "index.html").write_text(page, encoding="utf-8")
 
 
+def add_nairobi_fumigation_link(page: str) -> str:
+    """Add the city fumigation URL on the Nairobi cleaning page only."""
+    old = '<a href="/fumigation/">Fumigation in Nairobi</a><small>Pest control for homes and businesses</small>'
+    new = (
+        '<a href="/fumigation/">Fumigation in Nairobi</a>'
+        '<small>Pest control for homes and businesses. '
+        '<a href="/fumigation/nairobi/">Fumigation services in Nairobi</a></small>'
+    )
+    if old not in page:
+        raise SystemExit("Nairobi cleaning page is missing the fumigation link to extend.")
+    return page.replace(old, new, 1)
+
+
 def main():
     if not CSV_FILE.exists() or not TEMPLATE_FILE.exists():
         raise SystemExit("Missing towns.csv or town-template.html. Keep them in the same folder as this script.")
@@ -785,6 +798,8 @@ def main():
             "about_text", "coverage_text", "local_section", "faq_section", "faq_schema_tag",
             "testimonials_section")})
         page = replace_tokens(page, values)
+        if slug == "nairobi":
+            page = add_nairobi_fumigation_link(page)
         dest = OUTPUT_DIR / slug / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding="utf-8")
