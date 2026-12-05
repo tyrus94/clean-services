@@ -36,6 +36,7 @@ import csv, hashlib, html, json, os, random, re
 
 from page_chrome import (
     HOME_DESCRIPTION,
+    HOME_TITLE,
     NAIROBI_AREA_PAGES,
     OG_IMAGE,
     PHONE_DISPLAY,
@@ -194,6 +195,8 @@ NEEDS = {
 
 FAQS = [
     ("Do you offer cleaning services in {town}?", "Send us an enquiry with your location in {town} and a few property details. Our team will confirm whether we can serve your area before anything is booked."),
+    ("Do you clean carpets, sofas and cushions in {town}?", "Yes, carpet, rug, sofa, settee and cushion cleaning are services you can request in {town}. Tell us the number of pieces or rooms and we'll confirm availability and a quote."),
+    ("Can I book a deep clean or a move-out clean in {town}?", "Yes. Share the property type, number of rooms and your preferred date. We'll confirm whether your location in {town} can be covered before anything is booked."),
     ("How do I request a cleaning quote in {town}?", "Use the form on this page or message us on WhatsApp. Tell us the property type, rough size and the service you want, and we'll discuss a quote."),
     ("Can you clean both homes and businesses in {town}?", "We take enquiries for residential and commercial cleaning. Mention which one applies when you get in touch."),
     ("Do you do move-in and move-out cleaning in {town}?", "Yes, it's one of the services you can enquire about. Tell us the property size and the date you need it done."),
@@ -204,22 +207,13 @@ FAQS = [
     ("Can I choose the day and time?", "Share your preferred date in the form. We'll confirm what's possible for {town} when we reply."),
 ]
 
-# Titles stay accurate for a general town page (house and office cleaning),
-# and they differ by more than the town name. Nairobi keeps the exact
-# high-volume phrasing "Cleaning services in Nairobi".
-TITLE_VARIANTS = [
-    "Cleaning Services in {town} | {county} County",
-    "Cleaning Services in {town}, Kenya",
-    "{town} Cleaning Services | House & Office",
-    "House & Office Cleaning in {town}",
-    "Professional Cleaning Services in {town}",
-    "Home & Business Cleaning in {town}",
-    "{town} Cleaners | {county} County, Kenya",
-    "Cleaning Services in {town} | Homes & Workplaces",
-]
+# Titles name the service and the brand. Nairobi keeps its own phrasing.
+# A town name that would push the title past TITLE_LIMIT drops the brand
+# suffix and uses ", Kenya" instead.
+BRAND_SUFFIX = " | Cleaning Services Kenya"
 META_ANGLES = [
     "house cleaning, office cleaning and deep cleans",
-    "residential and commercial cleaning",
+    "house, office and carpet cleaning",
     "home, workplace and move-out cleaning",
     "regular home cleaning and one-off deep cleans",
     "office cleaning, house cleaning and fumigation enquiries",
@@ -396,14 +390,46 @@ def build_testimonials_section(testimonials, row=None, rows=None, slug="home"):
 
 
 # ---------------------------------------------------------------- page building
+# Towns linked from every town page. The current town is skipped.
+MAIN_TOWNS = [
+    ("nairobi", "Nairobi"),
+    ("mombasa", "Mombasa"),
+    ("kisumu", "Kisumu"),
+    ("nakuru", "Nakuru"),
+    ("eldoret", "Eldoret"),
+    ("thika", "Thika"),
+    ("malindi", "Malindi"),
+    ("kisii", "Kisii"),
+]
+
+# The first FAQ is always shown. The next two are shown on every town page.
+PINNED_FAQ_COUNT = 3
+SAMPLED_FAQ_COUNT = 3
+TITLE_LIMIT = 60
+META_LIMIT = 155
+
+
 def build_title(slug, ctx):
     if slug == "nairobi":
         return "Cleaning Services in Nairobi | House & Office"
-    return pick(slug, "title-v2", TITLE_VARIANTS).format(**ctx)
+    title = f"Cleaning Services in {ctx['town']}{BRAND_SUFFIX}"
+    if len(title) <= TITLE_LIMIT:
+        return title
+    return f"Cleaning Services in {ctx['town']}, Kenya"
 
 
-META_LIMIT = 155
 WHATSAPP_TAIL = " WhatsApp +254 740 292662."
+
+DESCRIPTION_OVERRIDES = {
+    "mombasa": "Cleaning services in Mombasa: house, office, deep, carpet, sofa and cushion cleaning in Nyali, Bamburi, Tudor and more. WhatsApp +254 740 292662.",
+    "nakuru": "Cleaning services in Nakuru: house, office, move-out, carpet and sofa cleaning in Milimani, Section 58, Lanet and more. WhatsApp +254 740 292662.",
+    "eldoret": "Cleaning services in Eldoret: house, office, carpet, sofa and deep cleaning in Elgon View, Kapsoya, Pioneer and more. WhatsApp +254 740 292662.",
+    "malindi": "Cleaning services in Malindi: holiday-rental turnarounds, house, carpet and sofa cleaning in Casuarina, Shella and Barani. WhatsApp +254 740 292662.",
+    "kiambu": "Cleaning services in Kiambu town: house, move-out, carpet, sofa and office cleaning, plus Limuru and Kikuyu enquiries. WhatsApp +254 740 292662.",
+    "kisii": "Cleaning services in Kisii: house, office, carpet, sofa and deep cleaning in Daraja Mbili, Nyanchwa and nearby areas. WhatsApp +254 740 292662.",
+    "thika": "Cleaning services in Thika: house, move-out, carpet, sofa and office cleaning in Makongeni, Section 9, Ngoingwa and more. WhatsApp +254 740 292662.",
+    "kisumu": "Cleaning services in Kisumu: house, office, carpet, sofa and deep cleaning in Milimani, Kondele, Mamboleo and more. WhatsApp +254 740 292662.",
+}
 
 
 def _fit_place(lead, label, names):
@@ -418,10 +444,18 @@ def _fit_place(lead, label, names):
 def build_description(slug, ctx, profile):
     """Town meta descriptions stay at or under META_LIMIT and keep the WhatsApp line.
 
+    Opportunity towns use DESCRIPTION_OVERRIDES. Every other town keeps the
+    place-list logic below.
+
     The first choice matches the previous generator (three places, or the
     shorter "Nearby:" line when that ran over 170 characters). Only lists
     that are still over META_LIMIT lose place names, from the end.
     """
+    override = DESCRIPTION_OVERRIDES.get(slug)
+    if override is not None:
+        if len(override) > META_LIMIT:
+            raise SystemExit(f"Meta description override for {slug} is {len(override)} characters: {override}")
+        return override
     angle = pick(slug, "meta-angle", META_ANGLES)
     areas = [area for area in (profile.get("areas") or []) if area]
     lead = f"Cleaning services in {ctx['town']}, {ctx['county']} County: {angle}."
@@ -446,6 +480,72 @@ def build_description(slug, ctx, profile):
         return description
     first = short_clause.split(",")[0].strip()
     return f"{lead} Nearby: {first}.{WHATSAPP_TAIL}"
+
+
+def _card_links(links):
+    return " ".join(
+        f'<a class="arrow-link" href="{href}">{html.escape(label)}</a>'
+        for href, label in links
+    )
+
+
+def build_services_list_section(ctx):
+    """Six services a visitor can request, with links to the service pages."""
+    town = html.escape(ctx["town"])
+    items = [
+        (
+            "Carpet cleaning in {town}",
+            "Wall-to-wall carpets and loose rugs in homes, offices and rentals in {town}. Tell us the rough size and number of rooms.",
+            [("/carpet-cleaning/", "Carpet cleaning details")],
+        ),
+        (
+            "Sofa, settee and cushion cleaning",
+            "Fabric sofas, settees, cushions and dining chairs, cleaned at your property in {town}. Mention the number of seats.",
+            [("/sofa-cleaning/", "Sofa cleaning details")],
+        ),
+        (
+            "House and deep cleaning",
+            "Regular home cleaning or a one-off deep clean of kitchens, bathrooms and floors for households in {town}.",
+            [("/house-cleaning/", "House cleaning details")],
+        ),
+        (
+            "Move-in and move-out cleaning",
+            "A full clean when a {town} rental changes hands, for tenants handing back keys or landlords preparing for viewings.",
+            [("/house-cleaning/", "Move-out cleaning enquiries")],
+        ),
+        (
+            "Office and commercial cleaning",
+            "Scheduled cleaning for offices, shops and small businesses in {town}, planned around your working hours.",
+            [("/office-cleaning/", "Office cleaning details")],
+        ),
+        (
+            "Fumigation and parapet cleaning",
+            "Fumigation enquiries for homes and businesses, and exterior parapet washing for buildings in {town}. Access and scope are confirmed before any visit.",
+            [("/fumigation/", "Fumigation"), ("/parapet-cleaning/", "Parapet cleaning")],
+        ),
+    ]
+    cards = "".join(
+        '<article class="need-card">'
+        f"<h3>{html.escape(title.format(**ctx))}</h3>"
+        f"<p>{html.escape(text.format(**ctx))}</p>"
+        f"<p>{_card_links(links)}</p>"
+        "</article>"
+        for title, text, links in items
+    )
+    note = (
+        "Not sure which service fits? Describe the space and we\u2019ll confirm what we can arrange in "
+        f"{town}."
+    )
+    return (
+        '<section class="section">'
+        '<div class="section-heading"><div>'
+        '<p class="eyebrow"><span class="eyebrow-line"></span> WHAT YOU CAN BOOK</p>'
+        f"<h2>Cleaning services in {town}:<br><em>what you can request.</em></h2>"
+        "</div></div>"
+        f'<div class="need-grid">{cards}</div>'
+        f'<p class="areas-note">{note}</p>'
+        "</section>"
+    )
 
 
 def build_content(row, rows, profiles):
@@ -493,6 +593,14 @@ def build_content(row, rows, profiles):
         blocks.append(
             f'<div class="areas-block"><h3>Nearby towns</h3><ul class="area-chips area-links">{links}</ul></div>'
         )
+    main_links = "".join(
+        f'<li><a href="/{URL_PREFIX}/{html.escape(town_slug)}/">Cleaning in {html.escape(name)}</a></li>'
+        for town_slug, name in MAIN_TOWNS
+        if town_slug != slug
+    )
+    blocks.append(
+        f'<div class="areas-block"><h3>Main towns</h3><ul class="area-chips area-links">{main_links}</ul></div>'
+    )
 
     local_section = (
         '<section class="section local-section" id="local"><div class="section-heading"><div>'
@@ -502,9 +610,11 @@ def build_content(row, rows, profiles):
         + "".join(blocks) + "</section>"
     )
 
-    # FAQ: availability question is always first, then 4 more chosen per town
-    first, others = FAQS[0], FAQS[1:]
-    faq_items = [first] + sample(slug, "faq", others, 4)
+    # Availability is always first, then the two service questions, then 3 more.
+    pinned, others = FAQS[:PINNED_FAQ_COUNT], FAQS[PINNED_FAQ_COUNT:]
+    faq_items = list(pinned) + sample(slug, "faq", others, SAMPLED_FAQ_COUNT)
+    if len(faq_items) != PINNED_FAQ_COUNT + SAMPLED_FAQ_COUNT:
+        raise SystemExit(f"{slug} should show {PINNED_FAQ_COUNT + SAMPLED_FAQ_COUNT} FAQs, got {len(faq_items)}.")
     faq_html = "".join(
         f'<details><summary>{fmt(q, ctx)}</summary><p>{fmt(a, ctx)}</p></details>' for q, a in faq_items
     )
@@ -538,6 +648,7 @@ def build_content(row, rows, profiles):
         "about_text": fmt(pick(slug, "about", ABOUT_TEXT), ctx),
         "coverage_text": fmt(pick(slug, "cov", COVERAGE_TEXT), ctx),
         "local_section": local_section, "faq_section": faq_section, "faq_schema_tag": faq_schema_tag,
+        "services_list_section": build_services_list_section(ctx),
     }
 
 
@@ -569,19 +680,72 @@ def build_locations_html(town_rows):
     return '      <div class="location-groups">\n' + "\n".join(blocks) + "\n      </div>"
 
 
+LOC_H2 = "<h2>Cleaning services across Kenya,<br><em>town by town.</em></h2>"
+LOC_INTRO = (
+    '<p class="section-intro area-links">Cleaning Services Kenya takes enquiries in '
+    '<a href="/cleaning-services/nairobi/">Nairobi</a>, '
+    '<a href="/cleaning-services/mombasa/">Mombasa</a>, '
+    '<a href="/cleaning-services/kisumu/">Kisumu</a>, '
+    '<a href="/cleaning-services/nakuru/">Nakuru</a>, '
+    '<a href="/cleaning-services/eldoret/">Eldoret</a>, '
+    '<a href="/cleaning-services/thika/">Thika</a> '
+    "and over 80 towns. Choose yours below.</p>"
+)
 LOC_SECTION = (
     '    <section class="section locations-section" id="locations">\n'
     '      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> OUR LOCATIONS</p>'
-    '<h2>Find cleaning in<br><em>your town.</em></h2></div>'
-    '<p class="section-intro">Choose your town to enquire about residential or commercial cleaning. Availability is confirmed individually.</p></div>\n'
+    f'{LOC_H2}</div>'
+    f'{LOC_INTRO}</div>\n'
     f'      {LOC_START}\n      {LOC_END}\n    </section>\n\n'
 )
+
+
+def sync_home_meta(page: str) -> str:
+    """Keep the hand-written homepage title and description aligned with the constants."""
+    if len(HOME_TITLE) > TITLE_LIMIT:
+        raise SystemExit(f"Homepage title is {len(HOME_TITLE)} characters: {HOME_TITLE}")
+    if len(HOME_DESCRIPTION) > META_LIMIT:
+        raise SystemExit(f"Homepage meta description is {len(HOME_DESCRIPTION)} characters: {HOME_DESCRIPTION}")
+    title = html.escape(HOME_TITLE)
+    description = html.escape(HOME_DESCRIPTION, quote=True)
+    replacements = [
+        (r"<title>.*?</title>", f"<title>{title}</title>"),
+        (r'<meta name="description" content=".*?">', f'<meta name="description" content="{description}">'),
+        (r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{title}">'),
+        (r'<meta property="og:description" content=".*?">', f'<meta property="og:description" content="{description}">'),
+        (r'<meta name="twitter:title" content=".*?">', f'<meta name="twitter:title" content="{title}">'),
+        (r'<meta name="twitter:description" content=".*?">', f'<meta name="twitter:description" content="{description}">'),
+    ]
+    for pattern, replacement in replacements:
+        page, count = re.subn(pattern, replacement, page, count=1)
+        if count != 1:
+            raise SystemExit(f"Homepage is missing a head tag matching {pattern}")
+    return page
+
+
+def sync_locations_copy(page: str, town_count: int) -> str:
+    """Refresh the locations heading. update_homepage only rewrites the link list once the section exists."""
+    if town_count < 80 and ("80+" in HOME_TITLE or "over 80 towns" in LOC_INTRO):
+        raise SystemExit(
+            f"Homepage copy says 80+ towns, but towns.csv has {town_count} rows. "
+            'Use "Towns Across Kenya" instead.'
+        )
+    page = page.replace("<h2>Find cleaning in<br><em>your town.</em></h2>", LOC_H2)
+    page = page.replace(
+        '<p class="section-intro">Choose your town to enquire about residential or commercial cleaning. Availability is confirmed individually.</p>',
+        LOC_INTRO,
+    )
+    if LOC_H2 not in page or "over 80 towns" not in page:
+        raise SystemExit("Homepage locations heading was not updated.")
+    return page
 
 
 def update_homepage(town_rows, testimonials):
     if not HOME_FILE.exists():
         return False, False
     page = HOME_FILE.read_text(encoding="utf-8")
+    page = sync_home_meta(page)
+    page = sync_locations_copy(page, len(town_rows))
     page = page.replace('href="/towns/"', f'href="/{URL_PREFIX}/"')
     if LOC_START not in page and BOOKING_ANCHOR in page:
         page = page.replace(BOOKING_ANCHOR, LOC_SECTION + "    " + BOOKING_ANCHOR, 1)
@@ -733,6 +897,8 @@ def add_nairobi_fumigation_link(page: str) -> str:
 
 
 def main():
+    if PHONE_DISPLAY != "+254 740 292662" or PHONE_TEL != "+254740292662" or WHATSAPP_NUMBER != "254740292662":
+        raise SystemExit("Phone constants must stay +254 740 292662.")
     if not CSV_FILE.exists() or not TEMPLATE_FILE.exists():
         raise SystemExit("Missing towns.csv or town-template.html. Keep them in the same folder as this script.")
     template = TEMPLATE_FILE.read_text(encoding="utf-8")
@@ -789,6 +955,7 @@ def main():
             "services_intro": c["services_intro"], "home_card_text": c["home_card_text"],
             "business_card_text": c["business_card_text"], "about_text": c["about_text"],
             "coverage_text": c["coverage_text"], "local_section": c["local_section"],
+            "services_list_section": c["services_list_section"],
             "faq_section": c["faq_section"], "faq_schema_tag": c["faq_schema_tag"],
             "testimonials_section": build_testimonials_section(testimonials, row, valid_towns, slug),
         }
@@ -796,7 +963,7 @@ def main():
         page = replace_tokens(template, {k: values[k] for k in (
             "h1_html", "hero_description", "services_intro", "home_card_text", "business_card_text",
             "about_text", "coverage_text", "local_section", "faq_section", "faq_schema_tag",
-            "testimonials_section")})
+            "services_list_section", "testimonials_section")})
         page = replace_tokens(page, values)
         if slug == "nairobi":
             page = add_nairobi_fumigation_link(page)
@@ -836,14 +1003,18 @@ def main():
     seen_titles, seen_meta = {}, {}
     for town, county, slug in index_cards:
         page_html = (OUTPUT_DIR / slug / "index.html").read_text(encoding="utf-8")
-        title = re.search(r"<title>(.*?)</title>", page_html).group(1)
-        meta = re.search(r'<meta name="description" content="(.*?)">', page_html).group(1)
+        title = html.unescape(re.search(r"<title>(.*?)</title>", page_html).group(1))
+        meta = html.unescape(re.search(r'<meta name="description" content="(.*?)">', page_html).group(1))
         if title in seen_titles:
             raise SystemExit(f"Duplicate title for {slug} and {seen_titles[title]}: {title}")
         if meta in seen_meta:
             raise SystemExit(f"Duplicate meta description for {slug} and {seen_meta[meta]}")
+        if len(title) > TITLE_LIMIT:
+            raise SystemExit(f"Title for {slug} is {len(title)} characters: {title}")
         if len(meta) > META_LIMIT:
             raise SystemExit(f"Meta description for {slug} is {len(meta)} characters: {meta}")
+        if page_html.count("<h1>") != 1:
+            raise SystemExit(f"{slug} should have one h1.")
         if "WhatsApp +254 740 292662" not in meta:
             raise SystemExit(f"Meta description for {slug} dropped the WhatsApp line: {meta}")
         seen_titles[title] = slug

@@ -271,8 +271,9 @@ def render_service(page) -> str:
     if page.get("locations") == "nairobi":
         places = _nairobi_fumigation_locations(page)
     else:
+        place_h2 = page.get("place_h2_html") or "Nairobi, and towns<br><em>across Kenya.</em>"
         places = f"""<section class="section" id="locations">
-      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> WHERE WE TAKE ENQUIRIES</p><h2>Nairobi, and towns<br><em>across Kenya.</em></h2></div></div>
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> WHERE WE TAKE ENQUIRIES</p><h2>{place_h2}</h2></div></div>
       <div class="copy">{_p(page["place_paragraphs"])}</div>
       {_nairobi_area_chips()}
       {_town_chips()}
@@ -633,8 +634,9 @@ PAGES = [
     _page(
         slug="parapet-cleaning",
         crumb="Parapet cleaning",
-        title="Parapet Cleaning Services in Nairobi & Kenya | Cleaning Services Kenya",
-        description="Parapet cleaning for apartments and offices in Nairobi and across Kenya. Exterior parapet walls, quoted once access is confirmed. Call +254 740 292662.",
+        title="Parapet Cleaning Services Nairobi | Cleaning Services Kenya",
+        description="Parapet cleaning services in Nairobi and across Kenya for apartment blocks, offices and homes. Send photos for a quote. Call +254 740 292662.",
+        place_h2_html="Parapet cleaning in Nairobi<br><em>and across Kenya.</em>",
         eyebrow="PARAPET CLEANING",
         h1_html="Parapet cleaning services<br><em>in Nairobi &amp; Kenya.</em>",
         slogan_html="Exterior parapet walls, cleaned with the building's access in mind.",
@@ -650,10 +652,10 @@ PAGES = [
         sections=[
             {
                 "eyebrow": "WHAT THE JOB IS",
-                "h2_html": "The outside wall,<br><em>not the corridor mop.</em>",
+                "h2_html": "What parapet cleaning<br><em>covers.</em>",
                 "paragraphs": [
                     "Parapet cleaning services in Nairobi are usually for mid-rise and high-rise buildings: balcony fronts, rooftop parapets and the exterior walls around them. It is outdoor work. Interior <a href=\"/office-cleaning/\">office cleaning</a> and <a href=\"/house-cleaning/\">house cleaning</a> are separate bookings.",
-                    "Access has to be safe for that building. The visit might be from a balcony, from the roof, or by another route the caretaker or property manager allows. We agree the route before we set a date. We do not arrive and invent a way onto a facade.",
+                    "Access has to be arranged for that building. The visit might be from a balcony, from the roof, or by another route the caretaker or property manager allows. We agree the route before we set a date. We do not arrive and invent a way onto a facade.",
                     "This page is for booking the clean. Staff vacancies are not advertised here.",
                 ],
                 "cards": [
@@ -683,6 +685,7 @@ PAGES = [
         place_paragraphs=[
             "Parapet cleaning in Nairobi can be requested for the neighbourhoods on our <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>, including Westlands, Kilimani, Lavington, Parklands, Kileleshwa, Karen, South B and Embakasi. The building address still has to be confirmed.",
             "Parapet cleaning services in Kenya outside Nairobi follow the same rule. Mombasa, Kisumu, Nakuru, Eldoret, Thika and the other town pages are the right place to name the town. Coastal salt and upcountry dust leave different marks, so the location matters to the quote.",
+            "Parapet cleaning in <a href=\"/cleaning-services/mombasa/\">Mombasa</a>, <a href=\"/cleaning-services/nakuru/\">Nakuru</a>, <a href=\"/cleaning-services/kisumu/\">Kisumu</a>, <a href=\"/cleaning-services/eldoret/\">Eldoret</a> and <a href=\"/cleaning-services/thika/\">Thika</a> can be requested from each town page. Tell us the town, the height and who controls access.",
         ],
         steps=[
             ("Show us the building", "Photos, floors and the town are enough to start."),
@@ -696,6 +699,7 @@ PAGES = [
             ("How much do parapet cleaning services cost?", "Height, area and access set the price. We quote the building you describe. This page has no fixed fee."),
             ("Can a resident book, or only a manager?", "Either person can enquire. Shared exterior walls often need the building's permission, and we will ask for that before the visit."),
             ("Is this a vacancy listing?", "No. This page is for requesting parapet cleaning. It does not advertise jobs."),
+            ("Is parapet cleaning the same as exterior wall washing?", "They overlap. Parapet cleaning covers the low walls at roof edges and balcony fronts and usually the exterior band around them. Tell us exactly which surfaces you want washed and we'll confirm the scope."),
         ],
     ),
     _page(
@@ -742,6 +746,7 @@ PAGES = [
                 "paragraphs": [
                     "Landlords and tenants use move-in and move-out cleaning so an empty or nearly empty home is ready for the next person. Tell us the bedroom count, whether it is furnished, and the date the keys change.",
                     "Tile, terrazzo and wood floors are part of a house clean. Fitted carpets are better booked with <a href=\"/carpet-cleaning/\">carpet cleaning</a>, and fabric sofas with <a href=\"/sofa-cleaning/\">sofa cleaning</a>. Pests are a <a href=\"/fumigation/\">fumigation</a> enquiry. Mention them together if you want one conversation and separate lines on the quote.",
+                    "Buildings can also request <a href=\"/parapet-cleaning/\">parapet cleaning</a> for balcony fronts and roof edges.",
                     "How much house cleaning costs in Nairobi, or anywhere else we visit, depends on rooms, condition and the type of clean. Send those three and we reply with a figure. This page does not publish a price list.",
                 ],
                 "cards": [
@@ -795,6 +800,7 @@ PAGES = [
                     "Office cleaning services in Nairobi are planned around the people in the building. A reception, workstations, meeting rooms, a kitchenette, washrooms and bins are the usual brief. Add or remove rooms when you write.",
                     "Carpeted floors can be part of the regular clean or a separate <a href=\"/carpet-cleaning/\">carpet cleaning</a> visit when the pile needs more than a vacuum. The exterior parapet of an office block is <a href=\"/parapet-cleaning/\">parapet cleaning</a>. A pest problem in a kitchen or store is <a href=\"/fumigation/\">fumigation</a>. Name them if you want those quotes too.",
                     "Tell us if we should use products already kept on site or bring cleaning products. We confirm that when we quote, so the first visit is not a guess.",
+                    "Buildings can also request <a href=\"/parapet-cleaning/\">parapet cleaning</a> for balcony fronts and roof edges.",
                 ],
                 "cards": [
                     ("Daily or weekly", "A standing visit on the days you choose. Say the start time you prefer."),
@@ -931,6 +937,41 @@ def _validate_nairobi_fumigation(page: dict, html_text: str) -> None:
             raise SystemExit(f"Missing {required} JSON-LD.")
 
 
+_PARAPET_LINK_SENTENCE = (
+    'Buildings can also request <a href="/parapet-cleaning/">parapet cleaning</a> '
+    "for balcony fronts and roof edges."
+)
+
+
+def _validate_service_limits(page: dict, html_text: str) -> None:
+    """Fail the build when a title or meta this generator owns exceeds its limit."""
+    if html_text.count("<h1>") != 1:
+        raise SystemExit(f"{page['slug']} should have one h1.")
+    if len(page["description"]) > 155:
+        raise SystemExit(
+            f"{page['slug']} meta description is {len(page['description'])} characters: {page['description']}"
+        )
+    if page["slug"] != "parapet-cleaning":
+        return
+    title, description = page["title"], page["description"]
+    if len(title) > 60:
+        raise SystemExit(f"Parapet title is {len(title)} characters: {title}")
+    if len(description) > 155:
+        raise SystemExit(f"Parapet meta description is {len(description)} characters: {description}")
+    for needle in (
+        "What parapet cleaning",
+        "Parapet cleaning in Nairobi",
+        "Is parapet cleaning the same as exterior wall washing?",
+        'href="/cleaning-services/mombasa/"',
+        'href="/cleaning-services/nakuru/"',
+        'href="/cleaning-services/kisumu/"',
+        'href="/cleaning-services/eldoret/"',
+        'href="/cleaning-services/thika/"',
+    ):
+        if needle not in html_text:
+            raise SystemExit(f"Parapet page is missing {needle!r}.")
+
+
 def write_service_pages(base_dir: Path) -> int:
     for page in PAGES:
         dest = _output_file(base_dir, page)
@@ -938,5 +979,8 @@ def write_service_pages(base_dir: Path) -> int:
         html_text = render_service(page)
         if page["path"] == "/fumigation/nairobi/":
             _validate_nairobi_fumigation(page, html_text)
+        _validate_service_limits(page, html_text)
+        if page["slug"] in {"house-cleaning", "office-cleaning"} and _PARAPET_LINK_SENTENCE not in html_text:
+            raise SystemExit(f"{page['slug']} is missing the parapet cleaning sentence.")
         dest.write_text(html_text, encoding="utf-8")
     return len(PAGES)
