@@ -41,6 +41,7 @@ SERVICE_LINKS = [
     ("carpet-cleaning", "Carpet cleaning"),
     ("sofa-cleaning", "Sofa & upholstery"),
     ("parapet-cleaning", "Parapet cleaning"),
+    ("post-construction-cleaning", "Post-construction cleaning"),
 ]
 
 # Hand-written pages at /cleaning-services/<slug>/. Not rows in towns.csv.
@@ -104,6 +105,7 @@ FORM_SERVICES = [
     "Carpet cleaning",
     "Sofa & upholstery cleaning",
     "Parapet cleaning",
+    "Post-construction cleaning",
     "Other / not sure yet",
 ]
 
