@@ -71,3 +71,34 @@
 
 .floating-call{position:fixed;right:22px;bottom:76px;z-index:30;background:var(--sage-dark);color:white;border-radius:30px;padding:12px 17px;display:flex;align-items:center;gap:9px;box-shadow:0 8px 25px #18291d35;font-size:11px}.floating-call span{font-size:17px}.floating-call:hover{background:#25281f}
 @media(max-width:760px){.floating-call{right:13px;bottom:64px;padding:11px 14px}}
+
+.helpful-guides{padding-top:0;padding-bottom:20px}
+.helpful-guides h2{font:500 28px/1.2 var(--serif)!important;letter-spacing:0}
+.guide-byline{margin:16px 0 0;color:var(--muted);font-size:12px;font-weight:600}
+.guide-article{padding-top:20px}
+.guide-article h2{font:500 clamp(30px,3.4vw,42px)/1.2 var(--serif);letter-spacing:-.03em;margin:46px 0 14px}
+.guide-article h3{font:500 22px/1.35 var(--serif);margin:26px 0 10px}
+.guide-article .copy{max-width:760px}
+.copy ol{margin:0 0 16px;padding-left:18px}
+.copy ol li{margin:6px 0}
+.guide-toc{background:var(--white);border:1px solid var(--sand);padding:18px 22px 16px;margin:0 0 28px;max-width:760px}
+.guide-toc p{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--sage)}
+.guide-toc ol{margin:0;padding-left:18px}
+.guide-toc li{margin:6px 0;font-size:14px}
+.guide-toc a{color:var(--sage);font-weight:700;border-bottom:1px solid var(--sand)}
+.guide-table{width:100%;max-width:760px;border-collapse:collapse;margin:0 0 18px;font-size:14px;line-height:1.6}
+.guide-table th,.guide-table td{border:1px solid var(--sand);padding:10px 12px;text-align:left;vertical-align:top}
+.guide-table th{background:#ebe5d9;font-size:12px;font-weight:700}
+.guide-table caption{text-align:left;font-size:12px;color:var(--muted);margin:0 0 8px}
+.guide-cta{background:#ebe5d9;padding:28px 26px;margin:28px 0;max-width:760px}
+.guide-cta h2{font:500 32px/1.2 var(--serif)!important;margin:0 0 10px}
+.guide-cta p{margin:0 0 16px;color:#4e5148}
+.guide-index .service-content h2{font:500 26px/1.2 var(--serif);letter-spacing:0;margin:16px 0 12px}
+.coverage-copy a{color:var(--sage);font-weight:700;border-bottom:1px solid var(--sand)}
+@media(max-width:760px){.guide-table{display:block;overflow-x:auto}}
+@media print{
+  .announcement,.site-header,.site-footer,.floating-whatsapp,.floating-call,.booking-section,.final-cta,.guide-cta,.trust-strip,.hero-visual,.hero-actions,.no-print{display:none!important}
+  .hero{min-height:0;display:block;padding:0 0 8px}
+  body{background:#fff}
+  .section{padding:12px 0}
+}

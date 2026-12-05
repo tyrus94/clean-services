@@ -28,12 +28,14 @@ Output:
     robots.txt
     fumigation/, fumigation/nairobi/, carpet-cleaning/, sofa-cleaning/,
     parapet-cleaning/, house-cleaning/, office-cleaning/
+    guides/ and guides/<slug>/
 """
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 import csv, hashlib, html, json, os, random, re
 
+from guides import guide_paths, write_guides
 from page_chrome import (
     HOME_DESCRIPTION,
     HOME_TITLE,
@@ -1024,18 +1026,23 @@ def main():
     has_tst_page = write_testimonials_page(testimonials)
     write_privacy_page()
     service_count = write_service_pages(BASE_DIR)
+    guide_count = write_guides(BASE_DIR, update_sitemap=False)
 
     urls = [f"{SITE_URL}/"]
     urls.extend(f"{SITE_URL}{path}" for path in service_paths())
+    urls.extend(f"{SITE_URL}{path}" for path in guide_paths())
     urls.append(f"{SITE_URL}/{URL_PREFIX}/")
     urls.extend(f"{SITE_URL}/{URL_PREFIX}/{slug}/" for _, _, slug in index_cards)
     urls.extend(f"{SITE_URL}/{URL_PREFIX}/{slug}/" for slug, _name in NAIROBI_AREA_PAGES)
     if has_tst_page:
         urls.append(f"{SITE_URL}/testimonials/")
     urls.append(f"{SITE_URL}/privacy-policy/")
-    lastmod = date.today().isoformat()
+    today = date.today().isoformat()
+    guide_lastmod = "2026-12-05"
+    guide_urls = {f"{SITE_URL}{path}" for path in guide_paths()}
     body = "\n".join(
-        f"  <url><loc>{html.escape(url)}</loc><lastmod>{lastmod}</lastmod></url>" for url in urls
+        f"  <url><loc>{html.escape(url)}</loc><lastmod>{guide_lastmod if url in guide_urls else today}</lastmod></url>"
+        for url in urls
     )
     (BASE_DIR / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1053,6 +1060,7 @@ def main():
 
     print(f"Generated {len(index_cards)} town pages in: {OUTPUT_DIR}")
     print(f"Generated {service_count} service pages.")
+    print(f"Generated {guide_count} guide pages.")
     detailed = sum(1 for r in valid_towns if profiles.get(r["slug"], {}).get("areas"))
     print(f"Towns with neighbourhood details: {detailed}/{len(valid_towns)} (fill in town_profiles.json for the rest)")
     print(f"Testimonials loaded: {len(testimonials)}" + ("" if testimonials else " (section hidden until testimonials.csv has real rows)"))
