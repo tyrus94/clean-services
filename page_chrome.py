@@ -132,7 +132,7 @@ def json_ld_script(data) -> str:
     return f'<script type="application/ld+json">{raw}</script>'
 
 
-def seo_tags(path: str, title: str, description: str) -> str:
+def seo_tags(path: str, title: str, description: str, og_type: str = "website") -> str:
     if not path.startswith("/"):
         path = "/" + path
     if path != "/" and not path.endswith("/"):
@@ -146,7 +146,7 @@ def seo_tags(path: str, title: str, description: str) -> str:
         f'<link rel="canonical" href="{u}">\n'
         f'  <link rel="icon" href="/favicon.ico" sizes="any">\n'
         f'  <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
-        f'  <meta property="og:type" content="website">\n'
+        f'  <meta property="og:type" content="{html.escape(og_type, quote=True)}">\n'
         f'  <meta property="og:site_name" content="Cleaning Services Kenya">\n'
         f'  <meta property="og:locale" content="en_KE">\n'
         f'  <meta property="og:title" content="{t}">\n'
@@ -228,6 +228,7 @@ def header_html(whatsapp_url: str) -> str:
       <a href="/#about">Why choose us</a>
       <a href="/#process">Our process</a>
       <a href="/cleaning-services/">Locations</a>
+      <a href="/guides/">Guides</a>
       <a href="#contact">Contact</a>
       <a class="nav-call" href="tel:{PHONE_TEL}">Call us</a>
       <a class="button button-small" href="{html.escape(whatsapp_url, quote=True)}" target="_blank" rel="noopener">Book on WhatsApp <span>↗</span></a>
@@ -242,7 +243,7 @@ def footer_html(whatsapp_url: str) -> str:
     return f"""<footer class="site-footer">
     <a class="brand brand-footer" href="/"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">CLEANING SERVICES <b>KENYA</b></span></a>
     <p>Professional care. Beautifully clean spaces.</p>
-    <div class="footer-links">{service_links}<a href="/cleaning-services/">Locations</a><a href="/testimonials/">Testimonials</a><a href="/privacy-policy/">Privacy Policy</a></div>
+    <div class="footer-links">{service_links}<a href="/cleaning-services/">Locations</a><a href="/guides/">Guides</a><a href="/testimonials/">Testimonials</a><a href="/privacy-policy/">Privacy Policy</a></div>
     <small>© <span id="year"></span> Cleaning Services Kenya. All rights reserved. <span class="footer-credit">Made by <a href="/">Lumen Labs</a></span></small>
     <nav class="footer-links footer-areas" aria-label="Areas we serve in Nairobi"><span>Nairobi areas</span>{nairobi_area_links_html()}</nav>
   </footer>
@@ -251,12 +252,17 @@ def footer_html(whatsapp_url: str) -> str:
   <script src="/script.js"></script>"""
 
 
-def render_page(title, description, path, main_html, extra_ld=None, extra_body="", whatsapp_text="Hello Cleaning Services Kenya, I would like to request a cleaning quote."):
+def render_page(title, description, path, main_html, extra_ld=None, extra_body="", whatsapp_text="Hello Cleaning Services Kenya, I would like to request a cleaning quote.", og_type="website", robots=None):
     from urllib.parse import quote
     wa = f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(whatsapp_text)}"
     ld_html = "\n  ".join(
         block if isinstance(block, str) else json_ld_script(block)
         for block in (extra_ld or [])
+    )
+    robots_tag = (
+        f'  <meta name="robots" content="{html.escape(robots, quote=True)}">\n'
+        if robots
+        else ""
     )
     return f"""<!doctype html>
 <html lang="en-KE">
@@ -266,7 +272,7 @@ def render_page(title, description, path, main_html, extra_ld=None, extra_body="
   <meta name="theme-color" content="#373b32">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description, quote=True)}">
-  {seo_tags(path, title, description)}
+{robots_tag}  {seo_tags(path, title, description, og_type=og_type)}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">

@@ -141,6 +141,53 @@ def _town_chips():
     )
 
 
+# Short links back to the guides. Kept to a heading and the link text so the
+# Nairobi fumigation page stays inside its word-count check.
+HELPFUL_GUIDES = {
+    "/fumigation/": [
+        ("/guides/how-to-prepare-for-fumigation/", "How to prepare for fumigation"),
+        ("/guides/bed-bugs-and-cockroaches-kenya/", "Bed bugs and cockroaches"),
+    ],
+    "/fumigation/nairobi/": [
+        ("/guides/how-to-prepare-for-fumigation/", "How to prepare for fumigation"),
+        ("/guides/bed-bugs-and-cockroaches-kenya/", "Bed bugs and cockroaches"),
+    ],
+    "/carpet-cleaning/": [
+        ("/guides/how-often-to-clean-carpets-sofas-mattresses/", "How often to clean carpets, sofas and mattresses"),
+    ],
+    "/sofa-cleaning/": [
+        ("/guides/how-often-to-clean-carpets-sofas-mattresses/", "How often to clean carpets, sofas and mattresses"),
+    ],
+    "/house-cleaning/": [
+        ("/guides/how-often-to-clean-carpets-sofas-mattresses/", "How often to clean carpets, sofas and mattresses"),
+        ("/guides/move-out-cleaning-checklist-kenya/", "Move-out and post-construction cleaning checklist"),
+    ],
+    "/office-cleaning/": [
+        ("/guides/how-to-prepare-for-fumigation/", "How to prepare for fumigation"),
+        ("/guides/move-out-cleaning-checklist-kenya/", "Move-out and post-construction cleaning checklist"),
+    ],
+    "/parapet-cleaning/": [
+        ("/guides/move-out-cleaning-checklist-kenya/", "Move-out and post-construction cleaning checklist"),
+    ],
+}
+
+
+def _helpful(page) -> str:
+    links = HELPFUL_GUIDES.get(page["path"])
+    if not links:
+        return ""
+    items = "".join(
+        f'<li><a href="{html.escape(href, quote=True)}">{html.escape(label)}</a></li>'
+        for href, label in links
+    )
+    return (
+        '<section class="section helpful-guides" id="helpful-guides">'
+        '<div class="areas-block"><h2>Helpful guides</h2>'
+        f'<ul class="area-chips area-links">{items}</ul></div>'
+        "</section>"
+    )
+
+
 def _related(current_slug):
     items = "".join(
         f'<li><a href="/{slug}/">{html.escape(label)}</a></li>'
@@ -318,6 +365,7 @@ def render_service(page) -> str:
         + _hero(page, wa_url)
         + sections
         + places
+        + _helpful(page)
         + _steps(page["steps"])
         + _faq(page["faqs"])
         + _booking(
@@ -505,8 +553,8 @@ PAGES = [
                 "eyebrow": "ON THE DAY",
                 "h2_html": "What to expect<br><em>from the visit.</em>",
                 "paragraphs": [
-                    "The work happens at your property, and someone must open the rooms. The team follows the enquiry. A store or balcony that was not mentioned is not added at the door.",
-                    "Treatment is a spray, a mist or a fog, chosen for the pest and the building. You are told which rooms were treated. Insects and rodents can return where food is open, water stands, or a shared duct stays open. A later visit is a new enquiry.",
+                    "The work happens at your property, and someone must open the rooms. A store or balcony that was not mentioned is not added at the door.",
+                    "Treatment is a spray, a mist or a fog, chosen for the pest and the building. Insects and rodents can return where food is open, water stands, or a shared duct stays open. A later visit is a new enquiry.",
                 ],
             },
             {
