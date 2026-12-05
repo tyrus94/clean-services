@@ -13,10 +13,10 @@ SITE_URL = (os.environ.get("SITE_URL") or "https://www.cleaningserviceskenya.co.
 PHONE_DISPLAY = "+254 740 292662"
 PHONE_TEL = "+254740292662"
 WHATSAPP_NUMBER = "254740292662"
-HOME_TITLE = "Cleaning Services in Nairobi & Across Kenya | Cleaning Services Kenya"
+HOME_TITLE = "Cleaning Services Kenya | Nairobi, Mombasa & 80+ Towns"
 HOME_DESCRIPTION = (
-    "Cleaning services in Nairobi and across Kenya. House, office, fumigation, "
-    "carpet, sofa and parapet cleaning. Call or WhatsApp +254 740 292662."
+    "Cleaning Services Kenya: house, office, carpet, sofa, parapet cleaning and "
+    "fumigation in Nairobi, Mombasa and 80+ towns. WhatsApp +254 740 292662."
 )
 # Compressed copies of the Assets photos. width/height are the file's pixel size.
 IMG_FLOOR = "/Assets/floor.webp"
@@ -119,6 +119,9 @@ FEATURED_TOWNS = [
     ("nyeri", "Nyeri"),
     ("meru", "Meru"),
     ("kakamega", "Kakamega"),
+    ("malindi", "Malindi"),
+    ("kiambu", "Kiambu"),
+    ("kisii", "Kisii"),
 ]
 
 
