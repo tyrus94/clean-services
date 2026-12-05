@@ -26,8 +26,10 @@ Output:
                                plus the homepage LocalBusiness JSON-LD between SCHEMA markers)
     sitemap.xml
     robots.txt
-    fumigation/, fumigation/nairobi/, carpet-cleaning/, sofa-cleaning/,
-    parapet-cleaning/, house-cleaning/, office-cleaning/
+    fumigation/, fumigation/nairobi/, fumigation/mombasa/, carpet-cleaning/,
+    carpet-cleaning/nairobi/, sofa-cleaning/, sofa-cleaning/nairobi/,
+    parapet-cleaning/, house-cleaning/, house-cleaning/nairobi/,
+    office-cleaning/, office-cleaning/nairobi/, post-construction-cleaning/
 """
 from datetime import date
 from pathlib import Path
@@ -883,17 +885,162 @@ def write_privacy_page():
     (BASE_DIR / "privacy-policy" / "index.html").write_text(page, encoding="utf-8")
 
 
-def add_nairobi_fumigation_link(page: str) -> str:
-    """Add the city fumigation URL on the Nairobi cleaning page only."""
-    old = '<a href="/fumigation/">Fumigation in Nairobi</a><small>Pest control for homes and businesses</small>'
-    new = (
+def add_nairobi_city_links(page: str) -> str:
+    """Point the Nairobi hub at the city service pages, including fumigation."""
+    fum_old = '<a href="/fumigation/">Fumigation in Nairobi</a><small>Pest control for homes and businesses</small>'
+    fum_new = (
         '<a href="/fumigation/">Fumigation in Nairobi</a>'
         '<small>Pest control for homes and businesses. '
         '<a href="/fumigation/nairobi/">Fumigation services in Nairobi</a></small>'
     )
-    if old not in page:
+    if fum_old in page:
+        page = page.replace(fum_old, fum_new, 1)
+    elif 'href="/fumigation/nairobi/"' not in page:
         raise SystemExit("Nairobi cleaning page is missing the fumigation link to extend.")
-    return page.replace(old, new, 1)
+    for old, new in (
+        ('href="/house-cleaning/">House cleaning in Nairobi', 'href="/house-cleaning/nairobi/">House cleaning in Nairobi'),
+        ('href="/office-cleaning/">Office cleaning in Nairobi', 'href="/office-cleaning/nairobi/">Office cleaning in Nairobi'),
+        ('href="/carpet-cleaning/">Carpet cleaning in Nairobi', 'href="/carpet-cleaning/nairobi/">Carpet cleaning in Nairobi'),
+        ('href="/sofa-cleaning/">Sofa cleaning in Nairobi', 'href="/sofa-cleaning/nairobi/">Sofa cleaning in Nairobi'),
+    ):
+        if old in page:
+            page = page.replace(old, new)
+        elif new not in page:
+            raise SystemExit(f"Nairobi cleaning page is missing the link for {old}.")
+    marker = '<div><span>08</span><a href="/house-cleaning/#move-in-out">Move-in and move-out</a><small>Handovers in Nairobi</small></div>'
+    addition = (
+        '<div><span>09</span><a href="/post-construction-cleaning/">Post-construction cleaning</a>'
+        '<small>After building work and renovations in Nairobi</small></div>'
+    )
+    if marker in page and addition not in page:
+        page = page.replace(marker, marker + addition, 1)
+    return page
+
+
+def add_mombasa_fumigation_link(page: str) -> str:
+    """Send the Mombasa fumigation row to the city page."""
+    old = '<a href="/fumigation/">Fumigation in Mombasa</a>'
+    new = '<a href="/fumigation/mombasa/">Fumigation in Mombasa</a>'
+    if old in page:
+        return page.replace(old, new, 1)
+    if new not in page:
+        raise SystemExit("Mombasa cleaning page is missing the fumigation link to repoint.")
+    return page
+
+
+def add_coast_fumigation_link(page: str, town: str) -> str:
+    """Mention the Mombasa fumigation page from nearby coastal towns."""
+    old = f'<a href="/fumigation/">Fumigation in {town}</a><small>Pest control for homes and businesses</small>'
+    link = '<a href="/fumigation/mombasa/">Fumigation services in Mombasa</a>'
+    new = (
+        f'<a href="/fumigation/">Fumigation in {town}</a>'
+        f'<small>Pest control for homes and businesses. {link}</small>'
+    )
+    if old in page:
+        return page.replace(old, new, 1)
+    if link not in page:
+        raise SystemExit(f"{town} cleaning page is missing the fumigation line to extend.")
+    return page
+
+
+def add_city_service_links(page: str, slug: str) -> str:
+    if slug == "nairobi":
+        return add_nairobi_city_links(page)
+    if slug == "mombasa":
+        return add_mombasa_fumigation_link(page)
+    coast = {"mtwapa": "Mtwapa", "ukunda": "Ukunda", "kilifi": "Kilifi"}
+    if slug in coast:
+        return add_coast_fumigation_link(page, coast[slug])
+    return page
+
+
+def patch_neighbourhood_page(page: str, slug: str) -> str:
+    """Point neighbourhood carpet mentions at the Nairobi carpet page."""
+    page = page.replace(
+        'href="/carpet-cleaning/">Carpet cleaning in ',
+        'href="/carpet-cleaning/nairobi/">Carpet cleaning in ',
+    )
+    if slug == "westlands":
+        page = page.replace(
+            'href="/office-cleaning/">Office cleaning in Westlands',
+            'href="/office-cleaning/nairobi/">Office cleaning in Westlands',
+        )
+        page = page.replace(
+            "The carpet cleaning page explains the service. Then tell us which rooms.</p>",
+            'The <a href="/carpet-cleaning/nairobi/">carpet cleaning page</a> explains the service. Then tell us which rooms.</p>',
+        )
+    if slug == "nairobi-cbd":
+        page = page.replace(
+            'href="/office-cleaning/">Office cleaning in Nairobi CBD',
+            'href="/office-cleaning/nairobi/">Office cleaning in Nairobi CBD',
+        )
+    if slug == "kilimani":
+        page = page.replace(
+            "<p>Yes. Tell us how many rooms and whether the carpet is fitted or loose. It can be booked on its own. See the carpet cleaning page for what the service covers, then send the flat details.</p>",
+            '<p>Yes. Tell us how many rooms and whether the carpet is fitted or loose. It can be booked on its own. See the <a href="/carpet-cleaning/nairobi/">carpet cleaning page</a> for what the service covers, then send the flat details.</p>',
+        )
+    return page
+
+
+_POST_CONSTRUCTION_LINK = '<a href="/post-construction-cleaning/">Post-construction cleaning</a>'
+_CHROME_LINK = re.compile(
+    r'(href="/parapet-cleaning/">Parapet cleaning</a>)'
+    r'(\s*)'
+    r'(<a href="(?:/#services|#services|/cleaning-services/|#locations)">)'
+)
+
+
+def insert_post_construction_chrome(html_text: str) -> str:
+    """Add the new service to nav, footer and the enquiry form."""
+    def repl(match):
+        gap = match.group(2)
+        if "\n" in gap:
+            return match.group(1) + "\n        " + _POST_CONSTRUCTION_LINK + gap + match.group(3)
+        return match.group(1) + _POST_CONSTRUCTION_LINK + match.group(3)
+
+    html_text = _CHROME_LINK.sub(repl, html_text)
+    form_old = "<option>Parapet cleaning</option>"
+    form_new = form_old + "<option>Post-construction cleaning</option>"
+    if form_old in html_text and "Post-construction cleaning</option>" not in html_text:
+        html_text = html_text.replace(form_old, form_new)
+    selected_old = "<option selected>Parapet cleaning</option>"
+    selected_new = selected_old + "<option>Post-construction cleaning</option>"
+    if selected_old in html_text and "Post-construction cleaning</option>" not in html_text:
+        html_text = html_text.replace(selected_old, selected_new)
+    return html_text
+
+
+def apply_directory_patches(base_dir: Path | None = None) -> None:
+    """Keep hub, coast and neighbourhood links when pages are regenerated."""
+    root = base_dir or BASE_DIR
+    area_slugs = {slug for slug, _name in NAIROBI_AREA_PAGES}
+    for path in root.rglob("*.html"):
+        if any(part in {".git", "node_modules"} for part in path.parts):
+            continue
+        text = path.read_text(encoding="utf-8")
+        updated = insert_post_construction_chrome(text)
+        if path == root / "index.html":
+            home_old = '        <div><span>08</span><a href="/parapet-cleaning/">Parapet cleaning</a><small>Exterior parapet walls on buildings</small></div>'
+            home_new = (
+                home_old
+                + '\n        <div><span>09</span><a href="/post-construction-cleaning/">Post-construction cleaning</a>'
+                + '<small>After building work and renovations</small></div>'
+            )
+            if home_old in updated and "After building work and renovations</small>" not in updated:
+                updated = updated.replace(home_old, home_new, 1)
+        if path == root / URL_PREFIX / "index.html":
+            chip_old = '<li><a href="/parapet-cleaning/">Parapet cleaning</a></li>'
+            chip_new = chip_old + '<li><a href="/post-construction-cleaning/">Post-construction cleaning</a></li>'
+            if chip_old in updated and 'href="/post-construction-cleaning/">Post-construction cleaning</a></li>' not in updated:
+                updated = updated.replace(chip_old, chip_new, 1)
+        parts = path.relative_to(root).parts
+        if len(parts) == 3 and parts[0] == URL_PREFIX and parts[2] == "index.html":
+            slug = parts[1]
+            updated = add_city_service_links(updated, slug)
+            if slug in area_slugs:
+                updated = patch_neighbourhood_page(updated, slug)
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
 
 
 def main():
@@ -965,8 +1112,7 @@ def main():
             "about_text", "coverage_text", "local_section", "faq_section", "faq_schema_tag",
             "services_list_section", "testimonials_section")})
         page = replace_tokens(page, values)
-        if slug == "nairobi":
-            page = add_nairobi_fumigation_link(page)
+        page = add_city_service_links(page, slug)
         dest = OUTPUT_DIR / slug / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding="utf-8")
@@ -1059,6 +1205,7 @@ def main():
     print("Homepage locations and testimonials updated." if loc_ok else "Note: homepage not updated.")
     if (BASE_DIR / "towns").exists():
         print("Note: an old 'towns' folder still exists. Delete it; vercel.json redirects /towns/* to /cleaning-services/*.")
+    apply_directory_patches(BASE_DIR)
     print(f"Canonical host: {SITE_URL}")
 
 
