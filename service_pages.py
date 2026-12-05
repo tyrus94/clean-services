@@ -4,6 +4,8 @@ Copy stays inside what the site already supports: enquiries by phone or
 WhatsApp, availability confirmed per address, and no published prices.
 """
 import html
+import json
+import re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -132,8 +134,9 @@ def _related(current_slug):
     )
 
 
-def _booking(selected, intro):
+def _booking(selected, intro, location_placeholder="Town / neighbourhood"):
     wa = f"https://wa.me/{WHATSAPP_NUMBER}"
+    location = html.escape(location_placeholder, quote=True)
     return f"""<section class="section booking-section" id="contact">
       <div class="booking-intro">
         <p class="eyebrow"><span class="eyebrow-line"></span> LET'S GET STARTED</p>
@@ -152,7 +155,7 @@ def _booking(selected, intro):
         </div>
         <label>What service are you looking for?<select name="service" required>{service_options(selected)}</select></label>
         <div class="form-row">
-          <label>Where is the property?<input name="location" type="text" placeholder="Town / neighbourhood" required></label>
+          <label>Where is the property?<input name="location" type="text" placeholder="{location}" required></label>
           <label>Preferred date<input name="date" type="date"></label>
         </div>
         <label>Tell us a little more <span class="optional">(optional)</span><textarea name="details" rows="3" placeholder="Property size, rooms, special requests..."></textarea></label>
@@ -163,8 +166,36 @@ def _booking(selected, intro):
     </section>"""
 
 
+def _crumb_items(page):
+    return page.get("crumbs") or [("Home", "/"), (page["crumb"], page["path"])]
+
+
+_DEFAULT_TRUST = """    <section class="trust-strip" aria-label="How enquiries work">
+      <div><span>01</span><strong>Phone or WhatsApp</strong></div>
+      <div><span>02</span><strong>Quote for your space</strong></div>
+      <div><span>03</span><strong>We come to you</strong></div>
+      <div><span>04</span><strong>Nairobi and beyond</strong></div>
+    </section>"""
+
+
+def _trust(page) -> str:
+    items = page.get("trust_items")
+    if not items:
+        return _DEFAULT_TRUST
+    rows = "\n".join(
+        f"      <div><span>{html.escape(num)}</span><strong>{html.escape(label)}</strong></div>"
+        for num, label in items
+    )
+    return (
+        '    <section class="trust-strip" aria-label="How enquiries work">\n'
+        f"{rows}\n"
+        "    </section>"
+    )
+
+
 def _hero(page, wa_url):
-    crumbs = breadcrumb_nav([("Home", "/"), (page["crumb"], page["path"])])
+    crumbs = breadcrumb_nav(_crumb_items(page))
+    trust = _trust(page)
     return f"""<section class="hero">
       <div class="hero-copy">
         {crumbs}
@@ -183,12 +214,7 @@ def _hero(page, wa_url):
         <div class="vertical-label">CLEAN SPACES, CALMER DAYS</div>
       </div>
     </section>
-    <section class="trust-strip" aria-label="How enquiries work">
-      <div><span>01</span><strong>Phone or WhatsApp</strong></div>
-      <div><span>02</span><strong>Quote for your space</strong></div>
-      <div><span>03</span><strong>We come to you</strong></div>
-      <div><span>04</span><strong>Nairobi and beyond</strong></div>
-    </section>"""
+{trust}"""
 
 
 def _section(sec):
@@ -210,6 +236,12 @@ def _section(sec):
 
 
 def _service_ld(page):
+    if "area_served" in page:
+        area = page["area_served"]
+    else:
+        area = [{"@type": "Country", "name": "Kenya"}] + [
+            {"@type": "City", "name": name} for _, name in TOWN_LINKS
+        ]
     return {
         "@context": "https://schema.org",
         "@type": "Service",
@@ -217,17 +249,29 @@ def _service_ld(page):
         "serviceType": page["service_type"],
         "url": SITE_URL + page["path"],
         "description": page["description"],
-        "areaServed": [{"@type": "Country", "name": "Kenya"}]
-        + [{"@type": "City", "name": name} for _, name in TOWN_LINKS],
+        "areaServed": area,
         "provider": organization_ref(),
     }
+
+
+def _nairobi_fumigation_locations(page):
+    """Neighbourhood, city and service links for the Nairobi fumigation page."""
+    return f"""<section class="section" id="locations">
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> NAIROBI NEIGHBOURHOODS</p><h2>Where in the city<br><em>the property sits.</em></h2></div></div>
+      <div class="copy">{_p(page["place_paragraphs"])}</div>
+      {_nairobi_area_chips()}
+      {_related(page["slug"])}
+    </section>"""
 
 
 def render_service(page) -> str:
     wa_text = page["whatsapp_text"]
     wa_url = f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(wa_text)}"
     sections = "".join(_section(sec) for sec in page["sections"])
-    places = f"""<section class="section" id="locations">
+    if page.get("locations") == "nairobi":
+        places = _nairobi_fumigation_locations(page)
+    else:
+        places = f"""<section class="section" id="locations">
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> WHERE WE TAKE ENQUIRIES</p><h2>Nairobi, and towns<br><em>across Kenya.</em></h2></div></div>
       <div class="copy">{_p(page["place_paragraphs"])}</div>
       {_nairobi_area_chips()}
@@ -241,14 +285,18 @@ def render_service(page) -> str:
         + places
         + _steps(page["steps"])
         + _faq(page["faqs"])
-        + _booking(page["form_service"], page["booking_intro"])
+        + _booking(
+            page["form_service"],
+            page["booking_intro"],
+            page.get("location_placeholder", "Town / neighbourhood"),
+        )
         + f"""<section class="final-cta"><div><p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A FRESH START IS ONE MESSAGE AWAY</p><h2>Ready to talk about<br><em>{html.escape(page["cta_em"])}?</em></h2></div><div class="final-actions"><a class="button button-light" href="{html.escape(wa_url, quote=True)}" target="_blank" rel="noopener">Book on WhatsApp <span>↗</span></a><a href="tel:{PHONE_TEL}" class="final-call">Or call {PHONE_DISPLAY}</a></div></section>
   </main>"""
     )
     extra_ld = [
         SCHEMA_TODO,
         _service_ld(page),
-        breadcrumb_ld([("Home", "/"), (page["crumb"], page["path"])]),
+        breadcrumb_ld(_crumb_items(page)),
         _faq_ld(page["faqs"]),
     ]
     return render_page(
@@ -262,7 +310,7 @@ def render_service(page) -> str:
 
 
 def _page(**kwargs):
-    kwargs["path"] = f"/{kwargs['slug']}/"
+    kwargs.setdefault("path", f"/{kwargs['slug']}/")
     return kwargs
 
 
@@ -320,6 +368,7 @@ PAGES = [
         ],
         place_paragraphs=[
             "Fumigation services in Nairobi are the enquiries we plan around most often. Choose a neighbourhood below, or start from the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>, and say that you want fumigation rather than a general clean.",
+            "For a page about the city on its own, see <a href=\"/fumigation/nairobi/\">fumigation services in Nairobi</a>.",
             "Fumigation enquiries from Mombasa, Kisumu and other towns are welcome too. Use the town page so the message lands with the right place name.",
         ],
         steps=[
@@ -334,6 +383,130 @@ PAGES = [
             ("How much do fumigation services cost in Kenya?", "We quote after we know the rooms, the pest and whether a follow-up is needed. There is no single price on this page."),
             ("Do you sell fumigation machines?", "No. We provide the fumigation visit. We do not sell machines or publish machine prices."),
             ("Can you fumigate an office or a shop?", "Send the workplace details and the hours you can give us access. We will say whether that timing works."),
+        ],
+    ),
+    _page(
+        slug="fumigation-nairobi",
+        path="/fumigation/nairobi/",
+        crumb="Nairobi",
+        crumbs=[
+            ("Home", "/"),
+            ("Fumigation", "/fumigation/"),
+            ("Nairobi", "/fumigation/nairobi/"),
+        ],
+        title="Fumigation Services in Nairobi | Cleaning Services Kenya",
+        description="Fumigation services in Nairobi for homes and businesses. Cockroaches, bed bugs, termites, rodents and mosquitoes. Call or WhatsApp +254 740 292662.",
+        eyebrow="FUMIGATION SERVICES IN NAIROBI",
+        h1_html="Fumigation services<br><em>in Nairobi.</em>",
+        slogan_html="Pest control planned around the building you occupy.",
+        lead="Cleaning Services Kenya arranges fumigation services in Nairobi for homes and businesses. Send the neighbourhood, the pest and the property type.",
+        image=IMG_TEAM,
+        image_alt="A team of professional cleaners ready to work",
+        schema_name="Fumigation services in Nairobi",
+        service_type="Fumigation",
+        form_service="Fumigation & pest control",
+        whatsapp_text="Hello Cleaning Services Kenya, I would like to enquire about fumigation services in Nairobi.",
+        booking_intro="Send the neighbourhood, the pest and the type of property. Your enquiry opens in WhatsApp for you to review before it is sent. You can also call +254 740 292662.",
+        location_placeholder="Nairobi neighbourhood",
+        locations="nairobi",
+        cta_em="fumigation in Nairobi",
+        trust_items=(
+            ("01", "Phone or WhatsApp"),
+            ("02", "We confirm the property"),
+            ("03", "We come to you"),
+            ("04", "Across Nairobi"),
+        ),
+        area_served={
+            "@type": "City",
+            "name": "Nairobi",
+            "containedInPlace": {
+                "@type": "AdministrativeArea",
+                "name": "Nairobi County, Kenya",
+            },
+        },
+        sections=[
+            {
+                "id": "nairobi-enquiry",
+                "eyebrow": "THE CITY ENQUIRY",
+                "h2_html": "A visit arranged<br><em>for one building.</em>",
+                "paragraphs": [
+                    "Fumigation services in Nairobi are for a building already lived or worked in. Tell us the neighbourhood, the rooms and the pest.",
+                    "Shared drains, refuse rooms and ceiling voids let cockroaches and rodents move between flats. One kitchen treatment does not change a shaft the whole block still uses. Mention a neighbour or a ground-floor shop if that seems to be the source.",
+                    "Pest control and fumigation services in Nairobi are booked apart from a clean. <a href=\"/house-cleaning/\">House cleaning</a> and <a href=\"/office-cleaning/\">office cleaning</a> remove dirt. They do not replace a treatment. Name both if you want both. Outside the city, use the <a href=\"/fumigation/\">fumigation page</a>. For a general clean, use the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>.",
+                ],
+            },
+            {
+                "id": "pests",
+                "eyebrow": "PESTS IN THE CITY",
+                "h2_html": "What people are seeing<br><em>in Nairobi.</em>",
+                "paragraphs": [
+                    "A fumigation company in Nairobi plans the visit from what you have seen: the pest, the rooms, and whether it is a home or a workplace.",
+                ],
+                "cards": [
+                    ("Cockroaches", "Kitchens, drains and the gap behind the fridge. In blocks they often use a service duct. Say if you see them by day or only after dark."),
+                    ("Bed bugs", "Bedrooms and guest rooms: mattress seams, the frame and the nearest sofa. Say how many rooms, and if the bed can be moved."),
+                    ("Termites", "Wings on a sill, mud on a wall, or timber that sounds thin. Say if it is a frame, a roof or the compound."),
+                    ("Rodents", "Droppings, gnawed packets or scratching at night. Say rats or mice, and if it is a home, a store or a restaurant."),
+                    ("Mosquitoes", "Night activity by a balcony, a blocked gutter or standing water. Say if it is indoors, in the compound, or both."),
+                ],
+            },
+            {
+                "id": "properties",
+                "eyebrow": "PROPERTY TYPES",
+                "h2_html": "Flats, maisonettes,<br><em>offices and more.</em>",
+                "paragraphs": [
+                    "Timing follows the building. Mention a compound or staff quarter, including in Karen, Runda or Lavington, if you want it included.",
+                ],
+                "cards": [
+                    ("Flats", "One kitchen, a store and often a balcony. Tell us the floor, who has the keys, and whether the refuse area is included."),
+                    ("Maisonettes", "A kitchen downstairs and bedrooms above. Say which floor is affected. Name both pests if the floors differ."),
+                    ("Offices", "Reception, a kitchenette and a store. Offer a time before staff arrive or after they leave."),
+                    ("Restaurants", "The kitchen, the dry store and the waste area. Choose a time when service has stopped, and count the food rooms."),
+                    ("Schools", "Classrooms, a kitchen and any dormitory. Pick a time when those rooms are not in lessons, and name the blocks."),
+                ],
+            },
+            {
+                "id": "what-to-expect",
+                "eyebrow": "ON THE DAY",
+                "h2_html": "What to expect<br><em>from the visit.</em>",
+                "paragraphs": [
+                    "The work happens at your property, and someone must open the rooms. The team follows the enquiry. A store or balcony that was not mentioned is not added at the door.",
+                    "Treatment is a spray, a mist or a fog, chosen for the pest and the building. You are told which rooms were treated. Insects and rodents can return where food is open, water stands, or a shared duct stays open. A later visit is a new enquiry.",
+                ],
+            },
+            {
+                "id": "prepare",
+                "eyebrow": "BEFORE WE ARRIVE",
+                "h2_html": "How to prepare<br><em>the property.</em>",
+                "paragraphs": [
+                    "Do this before the visit.",
+                ],
+                "bullets": [
+                    "Clear the kitchen counter and the cupboard under the sink",
+                    "Put open food into closed containers",
+                    "List every room where you have seen activity, including the store and the balcony",
+                    "For bed bugs, move the bed a short way off the wall",
+                    "Say if pets live there and which room they can stay in",
+                    "For a restaurant or a school, pick a time when those rooms are not in use",
+                ],
+            },
+        ],
+        place_paragraphs=[
+            "Name the neighbourhood. Open its page below and say the job is fumigation. The visit is still confirmed for that property.",
+            "For a general clean, see the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>. Other towns use the <a href=\"/fumigation/\">fumigation page</a>. Related visits: <a href=\"/house-cleaning/\">house cleaning</a>, <a href=\"/office-cleaning/\">office cleaning</a>, <a href=\"/carpet-cleaning/\">carpet cleaning</a>, <a href=\"/sofa-cleaning/\">sofa cleaning</a> and <a href=\"/parapet-cleaning/\">parapet cleaning</a>.",
+        ],
+        steps=[
+            ("Tell us what you see", "Neighbourhood, pest, property and rooms. A photo helps."),
+            ("We confirm the property", "We reply on whether we can reach that part of Nairobi. Nothing is booked until you accept."),
+            ("We come to you", "Someone on site opens the rooms you named."),
+        ],
+        faqs=[
+            ("Do you offer fumigation services in Nairobi?", "Yes. Send the neighbourhood, the pest and the property type. We confirm the property before a visit is booked."),
+            ("What should a fumigation company in Nairobi be told first?", "The pest, the rooms and a time they can be opened. A photo helps."),
+            ("Which pests can the visit cover?", "Cockroaches, bed bugs, termites, rodents and mosquitoes. Say which, and where. Rodents are not planned the same way as cockroaches."),
+            ("Can a restaurant, office or school request a visit?", "Yes. Pest control and fumigation services in Nairobi cover homes and workplaces. Offer a time when those rooms are not in use."),
+            ("How should we prepare?", "Clear the kitchen, put open food away, list the active rooms, and have someone there to open them."),
+            ("Which neighbourhoods can enquire?", "Use the neighbourhood pages linked below. Other estates can ask too. Each property is confirmed in the reply."),
         ],
     ),
     _page(
@@ -665,9 +838,105 @@ def service_paths():
     return [page["path"] for page in PAGES]
 
 
+def _output_file(base_dir: Path, page: dict) -> Path:
+    parts = [part for part in page["path"].strip("/").split("/") if part]
+    return base_dir.joinpath(*parts, "index.html")
+
+
+def _content_words(html_text: str) -> int:
+    """Words in the page body, without the enquiry form or closing banner."""
+    main = re.search(r"<main>(.*)</main>", html_text, re.S).group(1)
+    main = re.sub(
+        r'<section class="section booking-section" id="contact">.*?</section>',
+        " ",
+        main,
+        count=1,
+        flags=re.S,
+    )
+    main = re.sub(r'<section class="final-cta">.*?</section>', " ", main, count=1, flags=re.S)
+    text = re.sub(r"<[^>]+>", " ", main)
+    text = html.unescape(text)
+    return len(re.findall(r"[A-Za-z0-9]+(?:'[A-Za-z0-9]+)?", text))
+
+
+_BANNED = re.compile(
+    r"\b(?:prices?|costs?|fees?|rates?|ksh|guarante\w*|safe|safety|certif\w*|licen[cs]\w*|"
+    r"health|diseases?|malaria|chemicals?|permethrin|deltamethrin|poison\w*|toxic)\b|"
+    r"non-toxic",
+    re.I,
+)
+
+
+def _validate_nairobi_fumigation(page: dict, html_text: str) -> None:
+    description = page["description"]
+    if len(description) > 155:
+        raise SystemExit(f"Nairobi fumigation meta description is {len(description)} characters.")
+    if page["title"] != "Fumigation Services in Nairobi | Cleaning Services Kenya":
+        raise SystemExit("Nairobi fumigation title changed.")
+    words = _content_words(html_text)
+    if not 700 <= words <= 1000:
+        raise SystemExit(f"Nairobi fumigation page is {words} words; keep it between 700 and 1000.")
+    if html_text.count("<h1>") != 1:
+        raise SystemExit("Nairobi fumigation page should have one H1.")
+    canonical = f'<link rel="canonical" href="{SITE_URL}/fumigation/nairobi/">'
+    if canonical not in html_text:
+        raise SystemExit("Nairobi fumigation page is missing its canonical URL.")
+    for slug, name in NAIROBI_AREA_PAGES:
+        href = f'href="/cleaning-services/{slug}/"'
+        if href not in html_text:
+            raise SystemExit(f"Missing neighbourhood link for {name}.")
+    for href in (
+        'href="/fumigation/"',
+        'href="/cleaning-services/nairobi/"',
+        'href="/house-cleaning/"',
+        'href="/office-cleaning/"',
+        'href="/carpet-cleaning/"',
+        'href="/sofa-cleaning/"',
+        'href="/parapet-cleaning/"',
+    ):
+        if href not in html_text:
+            raise SystemExit(f"Missing internal link {href}.")
+    if PHONE_DISPLAY not in html_text or f"tel:{PHONE_TEL}" not in html_text or f"wa.me/{WHATSAPP_NUMBER}" not in html_text:
+        raise SystemExit("Nairobi fumigation page is missing the published phone number.")
+    odd_phones = {
+        number
+        for number in re.findall(r"\+254\d{9}|\+254 \d{3} \d{6}", html_text)
+        if number not in {PHONE_TEL, PHONE_DISPLAY}
+    }
+    if odd_phones:
+        raise SystemExit(f"Unexpected phone number on the Nairobi fumigation page: {odd_phones}")
+    visible = re.search(r"<main>(.*)</main>", html_text, re.S).group(1)
+    visible = re.sub(r"<[^>]+>", " ", visible)
+    banned = _BANNED.search(html.unescape(visible))
+    if banned:
+        raise SystemExit(f"Nairobi fumigation copy uses a disallowed term: {banned.group(0)}")
+    blocks = re.findall(
+        r'<script type="application/ld\+json">(.*?)</script>',
+        html_text,
+        flags=re.S,
+    )
+    kinds = []
+    for raw in blocks:
+        data = json.loads(raw)
+        kinds.append(data.get("@type"))
+        if data.get("@type") == "Service":
+            area = data.get("areaServed")
+            name = area.get("name") if isinstance(area, dict) else None
+            if name != "Nairobi":
+                raise SystemExit(f"Service areaServed should be Nairobi, got {area!r}.")
+        if data.get("@type") == "FAQPage" and not data.get("mainEntity"):
+            raise SystemExit("FAQPage schema has no questions.")
+    for required in ("Service", "FAQPage", "BreadcrumbList"):
+        if required not in kinds:
+            raise SystemExit(f"Missing {required} JSON-LD.")
+
+
 def write_service_pages(base_dir: Path) -> int:
     for page in PAGES:
-        dest = base_dir / page["slug"] / "index.html"
+        dest = _output_file(base_dir, page)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(render_service(page), encoding="utf-8")
+        html_text = render_service(page)
+        if page["path"] == "/fumigation/nairobi/":
+            _validate_nairobi_fumigation(page, html_text)
+        dest.write_text(html_text, encoding="utf-8")
     return len(PAGES)
