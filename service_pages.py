@@ -9,6 +9,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
+from service_landing_pages import LANDING_PAGES
 from page_chrome import (
     FEATURED_TOWNS,
     IMAGE_DIMS,
@@ -98,15 +99,33 @@ def _faq_ld(faqs):
     }
 
 
-def _nairobi_area_chips():
+def _nairobi_area_chips(note=None):
     items = "".join(
         f'<li><a href="/cleaning-services/{slug}/">{html.escape(name)}</a></li>'
         for slug, name in NAIROBI_AREA_PAGES
     )
+    if note is None:
+        note = (
+            "Open an area to enquire there. The visit is at the property, "
+            "and availability is confirmed before anything is booked."
+        )
     return (
         '<div class="areas-block"><h3>Nairobi neighbourhoods</h3>'
         f'<ul class="area-chips area-links">{items}</ul>'
-        '<p class="areas-note">Open an area to enquire there. The visit is at the property, and availability is confirmed before anything is booked.</p></div>'
+        f'<p class="areas-note">{html.escape(note)}</p></div>'
+    )
+
+
+def _chip_block(links, heading, note=None):
+    items = "".join(
+        f'<li><a href="{html.escape(href, quote=True)}">{html.escape(name)}</a></li>'
+        for href, name in links
+    )
+    note_html = f'<p class="areas-note">{html.escape(note)}</p>' if note else ""
+    return (
+        f'<div class="areas-block"><h3>{html.escape(heading)}</h3>'
+        f'<ul class="area-chips area-links">{items}</ul>'
+        f"{note_html}</div>"
     )
 
 
@@ -301,12 +320,27 @@ def _service_ld(page):
     }
 
 
-def _nairobi_fumigation_locations(page):
-    """Neighbourhood, city and service links for the Nairobi fumigation page."""
+def _locations_block(page) -> str:
+    """Neighbourhood or town links for a city or national landing page."""
+    mode = page.get("locations")
+    if mode == "nairobi":
+        eyebrow = page.get("locations_eyebrow", "NAIROBI NEIGHBOURHOODS")
+        h2 = page.get("locations_h2_html", "Where in the city<br><em>the property sits.</em>")
+        chips = _nairobi_area_chips(page.get("locations_note"))
+    elif mode == "listed":
+        eyebrow = page["locations_eyebrow"]
+        h2 = page["locations_h2_html"]
+        chips = _chip_block(
+            page["location_links"],
+            page.get("location_links_heading", "Towns and areas"),
+            page.get("locations_note"),
+        )
+    else:
+        raise ValueError(f"Unsupported locations mode: {mode}")
     return f"""<section class="section" id="locations">
-      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> NAIROBI NEIGHBOURHOODS</p><h2>Where in the city<br><em>the property sits.</em></h2></div></div>
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> {html.escape(eyebrow)}</p><h2>{h2}</h2></div></div>
       <div class="copy">{_p(page["place_paragraphs"])}</div>
-      {_nairobi_area_chips()}
+      {chips}
       {_related(page["slug"])}
     </section>"""
 
@@ -315,8 +349,8 @@ def render_service(page) -> str:
     wa_text = page["whatsapp_text"]
     wa_url = f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(wa_text)}"
     sections = "".join(_section(sec) for sec in page["sections"])
-    if page.get("locations") == "nairobi":
-        places = _nairobi_fumigation_locations(page)
+    if page.get("locations") in {"nairobi", "listed"}:
+        places = _locations_block(page)
     else:
         place_h2 = page.get("place_h2_html") or "Nairobi, and towns<br><em>across Kenya.</em>"
         places = f"""<section class="section" id="locations">
@@ -417,8 +451,8 @@ PAGES = [
         ],
         place_paragraphs=[
             "Fumigation services in Nairobi are the enquiries we plan around most often. Choose a neighbourhood below, or start from the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>, and say that you want fumigation rather than a general clean.",
-            "For a page about the city on its own, see <a href=\"/fumigation/nairobi/\">fumigation services in Nairobi</a>.",
-            "Fumigation enquiries from Mombasa, Kisumu and other towns are welcome too. Use the town page so the message lands with the right place name.",
+            "For a page about the city on its own, see <a href=\"/fumigation/nairobi/\">fumigation services in Nairobi</a>. See <a href=\"/fumigation/mombasa/\">Fumigation in Mombasa</a> for the coast.",
+            "Fumigation enquiries from Kisumu and other towns are welcome too. Use the town page so the message lands with the right place name.",
         ],
         steps=[
             ("Describe the pest", "Tell us what you have seen, which rooms, and whether anyone sleeps or cooks there."),
@@ -481,7 +515,7 @@ PAGES = [
                 "paragraphs": [
                     "Fumigation services in Nairobi are for a building already lived or worked in. Tell us the neighbourhood, the rooms and the pest.",
                     "Shared drains, refuse rooms and ceiling voids let cockroaches and rodents move between flats. One kitchen treatment does not change a shaft the whole block still uses. Mention a neighbour or a ground-floor shop if that seems to be the source.",
-                    "Pest control and fumigation services in Nairobi are booked apart from a clean. <a href=\"/house-cleaning/\">House cleaning</a> and <a href=\"/office-cleaning/\">office cleaning</a> remove dirt. They do not replace a treatment. Name both if you want both. Outside the city, use the <a href=\"/fumigation/\">fumigation page</a>. For a general clean, use the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>.",
+                    "Pest control and fumigation services in Nairobi are booked apart from a clean. <a href=\"/house-cleaning/\">House cleaning</a> and <a href=\"/office-cleaning/\">office cleaning</a> remove dirt. They do not replace a treatment. Name both if you want both. Outside the city, see <a href=\"/fumigation/mombasa/\">fumigation in Mombasa</a> or the <a href=\"/fumigation/\">fumigation page</a>. For a general clean, use the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>.",
                 ],
             },
             {
@@ -519,8 +553,8 @@ PAGES = [
                 "eyebrow": "ON THE DAY",
                 "h2_html": "What to expect<br><em>from the visit.</em>",
                 "paragraphs": [
-                    "The work happens at your property, and someone must open the rooms. The team follows the enquiry. A store or balcony that was not mentioned is not added at the door.",
-                    "Treatment is a spray, a mist or a fog, chosen for the pest and the building. You are told which rooms were treated. Insects and rodents can return where food is open, water stands, or a shared duct stays open. A later visit is a new enquiry.",
+                    "The work happens at your property, and someone must open the rooms. A store or balcony that was not mentioned is not added at the door.",
+                    "Treatment is a spray, a mist or a fog, chosen for the pest and the building. Insects and rodents can return where food is open, water stands, or a shared duct stays open. A later visit is a new enquiry.",
                 ],
             },
             {
@@ -601,6 +635,7 @@ PAGES = [
             },
         ],
         place_paragraphs=[
+            "In Nairobi? See <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning in Nairobi</a>.",
             "Carpet cleaning in Nairobi covers the neighbourhoods on our <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>: Westlands, Kilimani, Lavington, Karen, South B, Kileleshwa, Parklands and Embakasi. If you searched for carpet cleaning near you, the neighbourhood is the detail that lets us confirm the visit.",
             "The same enquiry works for Mombasa, Kisumu, Nakuru, Eldoret, Thika and the other towns linked below. Salt air on the coast and red soil upcountry mark carpets in different ways, so the town belongs in the message.",
         ],
@@ -662,6 +697,7 @@ PAGES = [
             },
         ],
         place_paragraphs=[
+            "In Nairobi? See <a href=\"/sofa-cleaning/nairobi/\">sofa cleaning in Nairobi</a>.",
             "Sofa set cleaning in Nairobi is booked from the neighbourhood pages below, or from the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>. Tell us the material, how many seats are in the set, and the area. We confirm the visit before it is booked.",
             "People also ask about sofa cleaning in Thika, Mombasa, Kisumu, Nakuru and Eldoret. Open that town's page, or write the town in the form. We confirm the address either way. The living-room carpet can be added from the <a href=\"/carpet-cleaning/\">carpet cleaning</a> page.",
         ],
@@ -784,7 +820,7 @@ PAGES = [
                 "paragraphs": [
                     "A deep clean is a heavier reset. Bathrooms, kitchen grease, skirtings, fans and the corners a quick tidy misses. Ask us to include inside cupboards if that is what you want. We will only open storage you have asked us to open.",
                     "It suits a home before visitors, a place that has gone a long time between cleans, or a handover that needs more than a surface wipe. Deep cleaning is still a house-cleaning enquiry. Name it in the form so the quote matches.",
-                    "If painters or builders have just left, say so. A post-construction clean, with dust, paint flecks and residue, is heavier than a lived-in deep clean and is quoted as its own job.",
+                    "If painters or builders have just left, say so. A <a href=\"/post-construction-cleaning/\">post-construction cleaning</a> visit, with dust, paint flecks and residue, is heavier than a lived-in deep clean and is quoted as its own job.",
                 ],
             },
             {
@@ -806,6 +842,7 @@ PAGES = [
             },
         ],
         place_paragraphs=[
+            "In Nairobi? See <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a>.",
             "House cleaning services in Nairobi cover the neighbourhoods named on the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>: Westlands, Kilimani, Lavington, Karen, South B, Kileleshwa, Parklands and Embakasi. If you searched for house cleaning near you, write the estate as well as the city.",
             "The same house-cleaning enquiry is open for Mombasa, Kisumu, Nakuru, Eldoret, Thika, Ruiru and every other town linked below. <a href=\"/office-cleaning/\">Office cleaning</a> is the page to use when the property is a workplace rather than a home.",
         ],
@@ -868,6 +905,7 @@ PAGES = [
             },
         ],
         place_paragraphs=[
+            "In Nairobi? See <a href=\"/office-cleaning/nairobi/\">office cleaning in Nairobi</a>.",
             "For office cleaning in Nairobi, name the neighbourhood. Our <a href=\"/cleaning-services/nairobi/\">Nairobi page</a> already lists Westlands, Kilimani, Lavington, Parklands, Kileleshwa, Karen, South B and Embakasi. Other estates are fine to ask about.",
             "Office cleaning in Mombasa, Kisumu, Nakuru, Eldoret, Thika and the rest of the town list works the same way. Open the town page or write the town in the form so the reply is about the right place.",
         ],
@@ -886,6 +924,8 @@ PAGES = [
         ],
     ),
 ]
+
+PAGES.extend(LANDING_PAGES)
 
 
 def service_paths():
@@ -1020,6 +1060,102 @@ def _validate_service_limits(page: dict, html_text: str) -> None:
             raise SystemExit(f"Parapet page is missing {needle!r}.")
 
 
+def _validate_landing(page: dict, html_text: str) -> None:
+    """Titles, length, schema and links for the city and post-construction pages."""
+    path = page["path"]
+    title = page["title"]
+    description = page["description"]
+    if len(title) > 60:
+        raise SystemExit(f"{path} title is {len(title)} characters.")
+    if len(description) > 155:
+        raise SystemExit(f"{path} meta description is {len(description)} characters.")
+    if html_text.count("<h1>") != 1:
+        raise SystemExit(f"{path} should have one H1.")
+    canonical = f'<link rel="canonical" href="{SITE_URL}{path}">'
+    if canonical not in html_text:
+        raise SystemExit(f"{path} is missing its canonical URL.")
+    if not path.endswith("/"):
+        raise SystemExit(f"{path} should use a trailing slash.")
+    words = _content_words(html_text)
+    if not 900 <= words <= 1300:
+        raise SystemExit(f"{path} is {words} words; keep it between 900 and 1300.")
+    if PHONE_DISPLAY not in html_text or f"tel:{PHONE_TEL}" not in html_text or f"wa.me/{WHATSAPP_NUMBER}" not in html_text:
+        raise SystemExit(f"{path} is missing the shared phone number.")
+    odd_phones = {
+        number
+        for number in re.findall(r"\+254\d{9}|\+254 \d{3} \d{6}", html_text)
+        if number not in {PHONE_TEL, PHONE_DISPLAY}
+    }
+    if odd_phones:
+        raise SystemExit(f"Unexpected phone number on {path}: {odd_phones}")
+    if "buzeki" in html_text.lower():
+        raise SystemExit(f"{path} mentions a site that must not appear.")
+    visible = re.search(r"<main>(.*)</main>", html_text, re.S).group(1)
+    visible = re.sub(r"<[^>]+>", " ", visible)
+    banned = _BANNED.search(html.unescape(visible))
+    if banned:
+        raise SystemExit(f"{path} uses a disallowed term: {banned.group(0)}")
+    for href in page.get("required_hrefs", []):
+        if f'href="{href}"' not in html_text:
+            raise SystemExit(f"{path} is missing internal link {href}.")
+    for href, anchor in page.get("required_anchors", []):
+        needle = f'<a href="{href}">{anchor}</a>'
+        if needle not in html_text:
+            raise SystemExit(f"{path} is missing anchor {anchor!r} to {href}.")
+    blocks = re.findall(
+        r'<script type="application/ld\+json">(.*?)</script>',
+        html_text,
+        flags=re.S,
+    )
+    kinds = []
+    for raw in blocks:
+        if raw.lstrip().startswith("<!--"):
+            continue
+        data = json.loads(raw)
+        kinds.append(data.get("@type"))
+        if data.get("@type") == "Service":
+            if data.get("name") != page["schema_name"]:
+                raise SystemExit(f"{path} Service name is {data.get('name')!r}.")
+            if data.get("description") != description:
+                raise SystemExit(f"{path} Service description does not match the meta description.")
+            if data.get("url") != SITE_URL + path:
+                raise SystemExit(f"{path} Service url is wrong.")
+            provider = data.get("provider") or {}
+            if provider.get("@id") != f"{SITE_URL}/#organization":
+                raise SystemExit(f"{path} Service provider is not the organisation.")
+            if provider.get("telephone") != PHONE_TEL:
+                raise SystemExit(f"{path} Service provider phone is not the shared number.")
+            area = data.get("areaServed")
+            areas = area if isinstance(area, list) else [area]
+            names = {item.get("name") for item in areas if isinstance(item, dict)}
+            expected = set(page.get("area_names") or [])
+            if names != expected:
+                raise SystemExit(f"{path} areaServed names are {names!r}, expected {expected!r}.")
+            county = page.get("area_county")
+            if county:
+                contained = {
+                    (item.get("containedInPlace") or {}).get("name")
+                    for item in areas
+                    if isinstance(item, dict)
+                }
+                if county not in contained:
+                    raise SystemExit(f"{path} containedInPlace is missing {county}.")
+        if data.get("@type") == "FAQPage":
+            seen = [
+                (item.get("name"), (item.get("acceptedAnswer") or {}).get("text"))
+                for item in data.get("mainEntity") or []
+            ]
+            if seen != list(page["faqs"]):
+                raise SystemExit(f"{path} FAQPage text does not match the visible FAQ.")
+        if data.get("@type") == "BreadcrumbList":
+            crumbs = [item.get("name") for item in data.get("itemListElement") or []]
+            if crumbs != [name for name, _ in _crumb_items(page)]:
+                raise SystemExit(f"{path} breadcrumb is {crumbs!r}.")
+    for required in ("Service", "FAQPage", "BreadcrumbList"):
+        if required not in kinds:
+            raise SystemExit(f"{path} is missing {required} JSON-LD.")
+
+
 def write_service_pages(base_dir: Path) -> int:
     for page in PAGES:
         dest = _output_file(base_dir, page)
@@ -1030,5 +1166,7 @@ def write_service_pages(base_dir: Path) -> int:
         _validate_service_limits(page, html_text)
         if page["slug"] in {"house-cleaning", "office-cleaning"} and _PARAPET_LINK_SENTENCE not in html_text:
             raise SystemExit(f"{page['slug']} is missing the parapet cleaning sentence.")
+        if page.get("required_hrefs"):
+            _validate_landing(page, html_text)
         dest.write_text(html_text, encoding="utf-8")
     return len(PAGES)

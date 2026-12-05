@@ -685,7 +685,7 @@ GUIDES = [
                         "Clear the desks and store paperwork in boxes or cupboards.",
                         "Plan the visit for a weekend or after closing, and tell staff in advance so nobody walks back in early.",
                         "Empty open food from a kitchenette or a shop store.",
-                        "A restaurant should agree which prep surfaces to clear. Pair the visit with <a href=\"/office-cleaning/\">office cleaning</a> only after the technician says the rooms can be cleaned.",
+                        "A restaurant should agree which prep surfaces to clear. Pair the visit with <a href=\"/office-cleaning/\">office cleaning</a> only after the technician says the rooms can be cleaned. In Nairobi, that follow-up is <a href=\"/office-cleaning/nairobi/\">office cleaning in Nairobi</a>.",
                     ]),
                     ("cta", "If the checklist has raised questions about your flat, maisonette or shop, send the details and request a quote. Say which pest you have seen and which rooms are involved."),
                 ],
@@ -723,7 +723,7 @@ GUIDES = [
                 "blocks": [
                     ("p", [
                         "Cleaning Services Kenya arranges <a href=\"/fumigation/nairobi/\">fumigation services in Nairobi</a> and <a href=\"/fumigation/\">fumigation services</a> in other towns. The preparation is the same. What changes is the building: a high-rise flat, a townhouse, a shop on a busy street, or a mabati house with a store at the back.",
-                        "If the property is outside Nairobi, say the town when you enquire. Pages for <a href=\"/cleaning-services/mombasa/\">Mombasa</a>, <a href=\"/cleaning-services/nakuru/\">Nakuru</a>, <a href=\"/cleaning-services/kisumu/\">Kisumu</a> and <a href=\"/cleaning-services/eldoret/\">Eldoret</a> are a starting point, and the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning services</a> page links the city estates. Availability is confirmed for the address, not assumed from the town name.",
+                        "If the property is outside Nairobi, say the town when you enquire. On the coast, use the same list before <a href=\"/fumigation/mombasa/\">fumigation in Mombasa</a>. Pages for <a href=\"/cleaning-services/mombasa/\">Mombasa</a>, <a href=\"/cleaning-services/nakuru/\">Nakuru</a>, <a href=\"/cleaning-services/kisumu/\">Kisumu</a> and <a href=\"/cleaning-services/eldoret/\">Eldoret</a> are a starting point, and the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning services</a> page links the city estates. Availability is confirmed for the address, not assumed from the town name.",
                     ]),
                 ],
             },
@@ -754,6 +754,8 @@ GUIDES = [
             "/cleaning-services/nakuru/",
             "/cleaning-services/kisumu/",
             "/cleaning-services/eldoret/",
+            "/fumigation/mombasa/",
+            "/office-cleaning/nairobi/",
         ],
     },
     {
@@ -905,7 +907,7 @@ GUIDES = [
                 "blocks": [
                     ("p", [
                         "Shared walls, drains and ducts let both pests move. Coordinating with the caretaker or the landlord is often the difference between a quiet month and a repeat visit. Ask neighbours, without accusing anyone, whether they have seen the same thing. A management committee can agree a block-wide inspection when several units are affected.",
-                        "This comes up often in <a href=\"/cleaning-services/south-c/\">South C</a>, <a href=\"/cleaning-services/nairobi-west/\">Nairobi West</a>, <a href=\"/cleaning-services/parklands/\">Parklands</a>, <a href=\"/cleaning-services/kileleshwa/\">Kileleshwa</a>, <a href=\"/cleaning-services/ongata-rongai/\">Ongata Rongai</a> and <a href=\"/cleaning-services/kitengela/\">Kitengela</a>, where flats and townhouses sit close together. On the coast, humidity in <a href=\"/cleaning-services/mombasa/\">Mombasa</a> makes kitchens and stores damp more quickly. The signs are the same. The building is what changes.",
+                        "This comes up often in <a href=\"/cleaning-services/south-c/\">South C</a>, <a href=\"/cleaning-services/nairobi-west/\">Nairobi West</a>, <a href=\"/cleaning-services/parklands/\">Parklands</a>, <a href=\"/cleaning-services/kileleshwa/\">Kileleshwa</a>, <a href=\"/cleaning-services/ongata-rongai/\">Ongata Rongai</a> and <a href=\"/cleaning-services/kitengela/\">Kitengela</a>, where flats and townhouses sit close together. On the coast, humidity in <a href=\"/cleaning-services/mombasa/\">Mombasa</a> makes kitchens and stores damp more quickly, and the same visit is booked as <a href=\"/fumigation/mombasa/\">fumigation in Mombasa</a>. The signs are the same. The building is what changes.",
                     ]),
                 ],
             },
@@ -935,6 +937,7 @@ GUIDES = [
             "/cleaning-services/ongata-rongai/",
             "/cleaning-services/kitengela/",
             "/cleaning-services/mombasa/",
+            "/fumigation/mombasa/",
         ],
     },
     {
@@ -1102,7 +1105,7 @@ GUIDES = [
                 "h2": "Carpet and sofa cleaning near you",
                 "blocks": [
                     ("p", [
-                        "Start with <a href=\"/cleaning-services/nairobi/\">Nairobi</a> if the property is in the city, then the estate: <a href=\"/cleaning-services/westlands/\">Westlands</a>, <a href=\"/cleaning-services/kilimani/\">Kilimani</a>, <a href=\"/cleaning-services/lavington/\">Lavington</a>, <a href=\"/cleaning-services/karen/\">Karen</a> and <a href=\"/cleaning-services/runda/\">Runda</a> are common requests for carpet and sofa work. Outside the city, <a href=\"/cleaning-services/mombasa/\">Mombasa</a> and <a href=\"/cleaning-services/nakuru/\">Nakuru</a> follow the same enquiry. Name the town either way. Availability is confirmed for the address.",
+                        "Start with <a href=\"/cleaning-services/nairobi/\">Nairobi</a> if the property is in the city. The visits themselves are <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning in Nairobi</a> and <a href=\"/sofa-cleaning/nairobi/\">sofa cleaning in Nairobi</a>, and the estate pages people use are <a href=\"/cleaning-services/westlands/\">Westlands</a>, <a href=\"/cleaning-services/kilimani/\">Kilimani</a>, <a href=\"/cleaning-services/lavington/\">Lavington</a>, <a href=\"/cleaning-services/karen/\">Karen</a> and <a href=\"/cleaning-services/runda/\">Runda</a>. Outside the city, <a href=\"/cleaning-services/mombasa/\">Mombasa</a> and <a href=\"/cleaning-services/nakuru/\">Nakuru</a> follow the same enquiry. Name the town either way. Availability is confirmed for the address.",
                     ]),
                 ],
             },
@@ -1133,6 +1136,8 @@ GUIDES = [
             "/cleaning-services/runda/",
             "/cleaning-services/mombasa/",
             "/cleaning-services/nakuru/",
+            "/carpet-cleaning/nairobi/",
+            "/sofa-cleaning/nairobi/",
         ],
     },
     {
@@ -1261,7 +1266,7 @@ GUIDES = [
                     ]),
                     ("h3", "Tips for new builds in Kenya"),
                     ("p", [
-                        "Ask the contractor when snagging ends, and do not start the final clean while sanding is still going on upstairs. Protect new finishes, and tell the cleaners about delicate surfaces such as marble or timber. A mabati roof and a concrete parapet both shed dust into the gutters during the build. House work is booked as <a href=\"/house-cleaning/\">post-construction cleaning</a>. An office fit-out is <a href=\"/office-cleaning/\">office cleaning after a fit-out</a>. Say which one it is, and whether <a href=\"/house-cleaning/\">deep cleaning services</a> for the whole floor are part of the same visit.",
+                        "Ask the contractor when snagging ends, and do not start the final clean while sanding is still going on upstairs. Protect new finishes, and tell the cleaners about delicate surfaces such as marble or timber. A mabati roof and a concrete parapet both shed dust into the gutters during the build. House work is booked as <a href=\"/post-construction-cleaning/\">post-construction cleaning</a>. An office fit-out is <a href=\"/office-cleaning/\">office cleaning after a fit-out</a>. In Nairobi, the office visit is <a href=\"/office-cleaning/nairobi/\">office cleaning in Nairobi</a>. Say which one it is, and whether <a href=\"/house-cleaning/\">deep cleaning services</a> for the whole floor are part of the same visit.",
                     ]),
                 ],
             },
@@ -1281,7 +1286,7 @@ GUIDES = [
                 "h2": "Move-out and post-construction cleaning near you",
                 "blocks": [
                     ("p", [
-                        "In Nairobi, start with the <a href=\"/cleaning-services/nairobi/\">Nairobi</a> page, then the estate: <a href=\"/cleaning-services/kilimani/\">Kilimani</a>, <a href=\"/cleaning-services/kileleshwa/\">Kileleshwa</a>, <a href=\"/cleaning-services/westlands/\">Westlands</a> and <a href=\"/cleaning-services/ruaka/\">Ruaka</a>. New builds and handovers are also common in <a href=\"/cleaning-services/kitengela/\">Kitengela</a>, <a href=\"/cleaning-services/athi-river/\">Athi River</a>, <a href=\"/cleaning-services/thika/\">Thika</a>, <a href=\"/cleaning-services/ruiru/\">Ruiru</a> and <a href=\"/cleaning-services/juja/\">Juja</a>. On the coast, use <a href=\"/cleaning-services/mombasa/\">Mombasa</a>. For carpets and sofas that are part of the same move, the guide on <a href=\"/guides/how-often-to-clean-carpets-sofas-mattresses/\">how often to clean carpets, sofas and mattresses</a> sits alongside this list.",
+                        "In Nairobi, start with <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a> or the <a href=\"/cleaning-services/nairobi/\">Nairobi</a> page, then the estate: <a href=\"/cleaning-services/kilimani/\">Kilimani</a>, <a href=\"/cleaning-services/kileleshwa/\">Kileleshwa</a>, <a href=\"/cleaning-services/westlands/\">Westlands</a> and <a href=\"/cleaning-services/ruaka/\">Ruaka</a>. New builds and handovers are also common in <a href=\"/cleaning-services/kitengela/\">Kitengela</a>, <a href=\"/cleaning-services/athi-river/\">Athi River</a>, <a href=\"/cleaning-services/thika/\">Thika</a>, <a href=\"/cleaning-services/ruiru/\">Ruiru</a> and <a href=\"/cleaning-services/juja/\">Juja</a>. On the coast, use <a href=\"/cleaning-services/mombasa/\">Mombasa</a>. For carpets and sofas that are part of the same move, the guide on <a href=\"/guides/how-often-to-clean-carpets-sofas-mattresses/\">how often to clean carpets, sofas and mattresses</a> sits alongside this list.",
                     ]),
                 ],
             },
@@ -1317,8 +1322,10 @@ GUIDES = [
         "required_links": [
             ("/house-cleaning/", "move-out cleaning"),
             ("/house-cleaning/", "deep cleaning services"),
-            ("/house-cleaning/", "post-construction cleaning"),
+            ("/post-construction-cleaning/", "post-construction cleaning"),
             ("/office-cleaning/", "office cleaning after a fit-out"),
+            ("/office-cleaning/nairobi/", "office cleaning in Nairobi"),
+            ("/house-cleaning/nairobi/", "house cleaning in Nairobi"),
             ("/parapet-cleaning/", "parapet and gutter cleaning"),
             ("/guides/how-to-prepare-for-fumigation/", "how to prepare for fumigation"),
         ],
