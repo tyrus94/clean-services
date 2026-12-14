@@ -50,7 +50,7 @@ from page_chrome import (
     breadcrumb_ld,
     breadcrumb_nav,
     json_ld_script,
-    ensure_gtm,
+    ensure_tracking,
     nairobi_area_links_html,
     organization_ref,
     render_page,
@@ -1042,7 +1042,7 @@ def apply_directory_patches(base_dir: Path | None = None) -> None:
             updated = add_city_service_links(updated, slug)
             if slug in area_slugs:
                 updated = patch_neighbourhood_page(updated, slug)
-        updated = ensure_gtm(updated)
+        updated = ensure_tracking(updated)
         if updated != text:
             path.write_text(updated, encoding="utf-8")
 

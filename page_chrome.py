@@ -253,9 +253,10 @@ def footer_html(whatsapp_url: str) -> str:
 
 
 # Official Google Tag Manager container install. The loader is the standard
-# async snippet (not a direct gtag.js tag). It is the first thing in <head>;
-# the charset meta that follows still sits inside the first 1024 bytes.
+# async snippet. It is the first thing in <head>. The GA4 tag sits immediately
+# after it. The charset meta that follows still sits inside the first 1024 bytes.
 # https://developers.google.com/tag-platform/tag-manager/web
+# https://developers.google.com/tag-platform/gtagjs
 GTM_ID = "GTM-WP85JCRV"
 GTM_HEAD = """  <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -268,6 +269,17 @@ GTM_BODY = """  <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WP85JCRV"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->"""
+
+# Direct GA4 measurement, alongside the container. Standard gtag.js install.
+GA4_ID = "G-E9D11JBEPJ"
+GA4_HEAD = """  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E9D11JBEPJ"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E9D11JBEPJ');
+  </script>"""
 
 
 def ensure_gtm(page: str) -> str:
@@ -282,6 +294,21 @@ def ensure_gtm(page: str) -> str:
     page = page.replace(head, head + GTM_HEAD + "\n", 1)
     page = page.replace(body, body + GTM_BODY + "\n", 1)
     assert_gtm_once(page)
+    return page
+
+
+def ensure_tracking(page: str) -> str:
+    """Insert GTM and the direct GA4 tag once. GTM stays first; GA4 follows it."""
+    page = ensure_gtm(page)
+    if GA4_ID in page:
+        assert_ga4_once(page)
+        return page
+    needle = GTM_HEAD + "\n"
+    if page.count(needle) != 1:
+        raise ValueError("GTM head snippet missing; cannot place the GA4 tag next to it")
+    page = page.replace(needle, needle + GA4_HEAD + "\n", 1)
+    assert_gtm_once(page)
+    assert_ga4_once(page)
     return page
 
 
@@ -306,6 +333,22 @@ def assert_gtm_once(page: str) -> None:
         raise ValueError("charset meta must stay inside the first 1024 bytes")
 
 
+def assert_ga4_once(page: str) -> None:
+    if page.count(GA4_ID) != 2:
+        raise ValueError(f"expected {GA4_ID} exactly twice, found {page.count(GA4_ID)}")
+    if page.count(f"https://www.googletagmanager.com/gtag/js?id={GA4_ID}") != 1:
+        raise ValueError("expected one gtag.js loader")
+    if page.count(f"gtag('config', '{GA4_ID}')") != 1:
+        raise ValueError("expected one gtag config call")
+    if GA4_HEAD not in page:
+        raise ValueError("GA4 snippet does not match the shared gtag.js install")
+    head, rest = page.split("</head>", 1)
+    if GA4_HEAD not in head or GA4_HEAD in rest:
+        raise ValueError("GA4 tag must be in <head> only")
+    if GTM_HEAD + "\n" + GA4_HEAD not in head:
+        raise ValueError("GA4 tag must sit immediately after the GTM head snippet")
+
+
 def render_page(title, description, path, main_html, extra_ld=None, extra_body="", whatsapp_text="Hello Cleaning Services Kenya, I would like to request a cleaning quote.", og_type="website", robots=None):
     from urllib.parse import quote
     wa = f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(whatsapp_text)}"
@@ -322,6 +365,7 @@ def render_page(title, description, path, main_html, extra_ld=None, extra_body="
 <html lang="en-KE">
 <head>
 {GTM_HEAD}
+{GA4_HEAD}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#373b32">
@@ -344,4 +388,5 @@ def render_page(title, description, path, main_html, extra_ld=None, extra_body="
 </html>
 """
     assert_gtm_once(page)
+    assert_ga4_once(page)
     return page
