@@ -252,6 +252,60 @@ def footer_html(whatsapp_url: str) -> str:
   <script src="/script.js"></script>"""
 
 
+# Official Google Tag Manager container install. The loader is the standard
+# async snippet (not a direct gtag.js tag). It is the first thing in <head>;
+# the charset meta that follows still sits inside the first 1024 bytes.
+# https://developers.google.com/tag-platform/tag-manager/web
+GTM_ID = "GTM-WP85JCRV"
+GTM_HEAD = """  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WP85JCRV');</script>
+  <!-- End Google Tag Manager -->"""
+GTM_BODY = """  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WP85JCRV"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->"""
+
+
+def ensure_gtm(page: str) -> str:
+    """Insert the container snippet once. Leave a page that already has it unchanged."""
+    if GTM_ID in page:
+        assert_gtm_once(page)
+        return page
+    head = "<head>\n"
+    body = "<body>\n"
+    if page.count(head) != 1 or page.count(body) != 1:
+        raise ValueError("expected exactly one <head> and one <body>")
+    page = page.replace(head, head + GTM_HEAD + "\n", 1)
+    page = page.replace(body, body + GTM_BODY + "\n", 1)
+    assert_gtm_once(page)
+    return page
+
+
+def assert_gtm_once(page: str) -> None:
+    if page.count(GTM_ID) != 2:
+        raise ValueError(f"expected {GTM_ID} exactly twice, found {page.count(GTM_ID)}")
+    if page.count("https://www.googletagmanager.com/gtm.js") != 1:
+        raise ValueError("expected one gtm.js loader")
+    if page.count(f"https://www.googletagmanager.com/ns.html?id={GTM_ID}") != 1:
+        raise ValueError("expected one GTM noscript iframe")
+    if GTM_HEAD not in page or GTM_BODY not in page:
+        raise ValueError("GTM snippet does not match the shared container install")
+    head, rest = page.split("</head>", 1)
+    if GTM_HEAD not in head or GTM_BODY in head:
+        raise ValueError("GTM loader must be in <head> only")
+    if GTM_BODY not in rest or rest.count(GTM_BODY) != 1:
+        raise ValueError("GTM noscript must appear once in <body>")
+    if not rest.split("<body>\n", 1)[1].startswith(GTM_BODY):
+        raise ValueError("GTM noscript must be the first thing in <body>")
+    charset_at = page.find('<meta charset="utf-8">')
+    if charset_at < 0 or charset_at > 1024:
+        raise ValueError("charset meta must stay inside the first 1024 bytes")
+
+
 def render_page(title, description, path, main_html, extra_ld=None, extra_body="", whatsapp_text="Hello Cleaning Services Kenya, I would like to request a cleaning quote.", og_type="website", robots=None):
     from urllib.parse import quote
     wa = f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(whatsapp_text)}"
@@ -264,9 +318,10 @@ def render_page(title, description, path, main_html, extra_ld=None, extra_body="
         if robots
         else ""
     )
-    return f"""<!doctype html>
+    page = f"""<!doctype html>
 <html lang="en-KE">
 <head>
+{GTM_HEAD}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#373b32">
@@ -280,6 +335,7 @@ def render_page(title, description, path, main_html, extra_ld=None, extra_body="
   {ld_html}
 </head>
 <body>
+{GTM_BODY}
   {header_html(wa)}
   {main_html}
   {footer_html(wa)}
@@ -287,3 +343,5 @@ def render_page(title, description, path, main_html, extra_ld=None, extra_body="
 </body>
 </html>
 """
+    assert_gtm_once(page)
+    return page
