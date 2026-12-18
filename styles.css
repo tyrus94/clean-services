@@ -102,3 +102,11 @@
   body{background:#fff}
   .section{padding:12px 0}
 }
+.quote-type{border:1px solid #e3ddd3;margin:0 0 17px;padding:12px 12px 4px;background:#faf8f3}
+.quote-type legend{font-size:10px;font-weight:700;letter-spacing:.04em;color:#454940;padding:0 4px}
+.quote-type-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+.booking-form .quote-type-option{display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 12px;border:1px solid #e3ddd3;background:#fffdf9;font-size:12px;font-weight:600;line-height:1.35;cursor:pointer}
+.booking-form .quote-type-option input{width:auto;display:inline-block;margin:2px 0 0;padding:0;accent-color:var(--sage-dark)}
+.booking-form .quote-type-option span{display:block}
+.contract-fields[hidden]{display:none}
+@media(max-width:760px){.quote-type-options{grid-template-columns:1fr}}

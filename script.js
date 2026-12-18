@@ -23,6 +23,52 @@ document.querySelectorAll('[data-service]').forEach(link => {
   });
 });
 
+function buildBookingMessage(fields) {
+  const lines = [
+    'Hello Cleaning Services Kenya, I would like to request a cleaning quote.',
+    '',
+    `Name: ${fields.name}`,
+    `My phone number: ${fields.phone}`,
+    `Service: ${fields.service}`,
+  ];
+  const contractType = String(fields.contractType || '').trim();
+  if (contractType) {
+    const commercial = contractType.indexOf('Commercial') === 0;
+    lines.push(`Lead type: ${commercial ? 'COMMERCIAL CONTRACT' : 'RESIDENTIAL ONE-OFF'}`);
+    lines.push(`Contract: ${contractType}`);
+    if (commercial) {
+      lines.push(`Visit frequency: ${String(fields.frequency || '').trim() || 'Not specified'}`);
+      lines.push(`Business type: ${String(fields.businessType || '').trim() || 'Not specified'}`);
+    }
+  }
+  lines.push(`Property location: ${fields.location}`);
+  if (fields.otherLocation) {
+    lines.push(`Other town / location: ${fields.otherLocation}`);
+  }
+  lines.push(
+    `Preferred date: ${fields.date || 'Not specified'}`,
+    `Additional details: ${fields.details || 'None provided'}`,
+    '',
+    'Please let me know availability and the next steps. Thank you.'
+  );
+  return lines.join('\n');
+}
+
+function syncContractFields(form) {
+  const extra = form.querySelector('[data-contract-fields]');
+  if (!extra) return;
+  const picked = form.querySelector('input[name="contract_type"]:checked');
+  const commercial = picked && String(picked.value).indexOf('Commercial') === 0;
+  extra.hidden = !commercial;
+}
+
+document.querySelectorAll('form#booking').forEach(form => {
+  form.querySelectorAll('input[name="contract_type"]').forEach(input => {
+    input.addEventListener('change', () => syncContractFields(form));
+  });
+  syncContractFields(form);
+});
+
 const bookingForm = document.getElementById('booking');
 if (bookingForm) bookingForm.addEventListener('submit', event => {
   event.preventDefault();
@@ -41,24 +87,18 @@ if (bookingForm) bookingForm.addEventListener('submit', event => {
     return;
   }
   if (error) error.textContent = '';
-  const lines = [
-    'Hello Cleaning Services Kenya, I would like to request a cleaning quote.',
-    '',
-    `Name: ${name}`,
-    `My phone number: ${phone}`,
-    `Service: ${service}`,
-    `Property location: ${location}`,
-  ];
-  if (otherLocation) {
-    lines.push(`Other town / location: ${otherLocation}`);
-  }
-  lines.push(
-    `Preferred date: ${date || 'Not specified'}`,
-    `Additional details: ${details || 'None provided'}`,
-    '',
-    'Please let me know availability and the next steps. Thank you.'
-  );
-  const message = lines.join('\n');
+  const message = buildBookingMessage({
+    name,
+    phone,
+    service,
+    location,
+    otherLocation,
+    date,
+    details,
+    contractType: formData.get('contract_type'),
+    frequency: formData.get('frequency'),
+    businessType: formData.get('business_type'),
+  });
 
   window.open(`https://wa.me/254740292662?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
 });

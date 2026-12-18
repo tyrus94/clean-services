@@ -200,9 +200,62 @@ def _related(current_slug):
     )
 
 
-def _booking(selected, intro, location_placeholder="Town / neighbourhood"):
+_CONTRACT_RESIDENTIAL = "Residential — One-off"
+_CONTRACT_COMMERCIAL = "Commercial — Monthly/Quarterly Contract"
+_FREQUENCIES = ("Monthly", "Quarterly", "One-off commercial visit", "Not sure yet")
+_BUSINESS_TYPES = (
+    "Office",
+    "Restaurant",
+    "Hotel",
+    "Airbnb / short stay",
+    "Apartment block",
+    "Other commercial",
+)
+
+
+def _is_pest_quote(page) -> bool:
+    path = page["path"]
+    return (
+        path == "/commercial-pest-control/"
+        or path.startswith("/pest-control/")
+        or path.startswith("/fumigation/")
+    )
+
+
+def _option_list(placeholder, labels, selected):
+    rows = [f'<option value="">{html.escape(placeholder)}</option>']
+    for label in labels:
+        sel = " selected" if label == selected else ""
+        rows.append(f"<option{sel}>{html.escape(label)}</option>")
+    return "".join(rows)
+
+
+def _pest_contract_fields(contract_default, business_default) -> str:
+    residential = contract_default != "commercial"
+    res_checked = " checked" if residential else ""
+    com_checked = "" if residential else " checked"
+    hidden = " hidden" if residential else ""
+    return f"""        <fieldset class="quote-type">
+          <legend>Property / contract type</legend>
+          <div class="quote-type-options">
+            <label class="quote-type-option"><input type="radio" name="contract_type" value="{html.escape(_CONTRACT_RESIDENTIAL, quote=True)}"{res_checked}> <span>{html.escape(_CONTRACT_RESIDENTIAL)}</span></label>
+            <label class="quote-type-option"><input type="radio" name="contract_type" value="{html.escape(_CONTRACT_COMMERCIAL, quote=True)}"{com_checked}> <span>{html.escape(_CONTRACT_COMMERCIAL)}</span></label>
+          </div>
+        </fieldset>
+        <div class="contract-fields" data-contract-fields{hidden}>
+          <div class="form-row">
+            <label>Visit frequency <span class="optional">(commercial)</span><select name="frequency">{_option_list("Select frequency", _FREQUENCIES, "")}</select></label>
+            <label>Business type <span class="optional">(commercial)</span><select name="business_type">{_option_list("Select business type", _BUSINESS_TYPES, business_default)}</select></label>
+          </div>
+        </div>
+"""
+
+
+def _booking(selected, intro, location_placeholder="Town / neighbourhood", pest_form=False, contract_default="residential", business_default=""):
     wa = f"https://wa.me/{WHATSAPP_NUMBER}"
     location = html.escape(location_placeholder, quote=True)
+    contract_html = _pest_contract_fields(contract_default, business_default) if pest_form else ""
+    form_open = '<form class="booking-form" id="booking" data-pest-quote="true">' if pest_form else '<form class="booking-form" id="booking">'
     return f"""<section class="section booking-section" id="contact">
       <div class="booking-intro">
         <p class="eyebrow"><span class="eyebrow-line"></span> LET'S GET STARTED</p>
@@ -213,14 +266,14 @@ def _booking(selected, intro, location_placeholder="Town / neighbourhood"):
           <div><span class="contact-symbol">◉</span><p><small>CHAT WITH OUR TEAM</small><a href="{wa}" target="_blank" rel="noopener">WhatsApp us</a></p></div>
         </div>
       </div>
-      <form class="booking-form" id="booking">
+      {form_open}
         <div class="form-top"><span>YOUR CLEANING ENQUIRY</span><span>KENYA</span></div>
         <div class="form-row">
           <label>Your name<input name="name" type="text" placeholder="How should we address you?" required></label>
           <label>Phone number<input name="phone" type="tel" placeholder="Your contact number" required></label>
         </div>
         <label>What service are you looking for?<select name="service" required>{service_options(selected)}</select></label>
-        <div class="form-row">
+{contract_html}        <div class="form-row">
           <label>Where is the property?<input name="location" type="text" placeholder="{location}" required></label>
           <label>Preferred date<input name="date" type="date"></label>
         </div>
@@ -372,6 +425,9 @@ def render_service(page) -> str:
             page["form_service"],
             page["booking_intro"],
             page.get("location_placeholder", "Town / neighbourhood"),
+            pest_form=page.get("pest_form", _is_pest_quote(page)),
+            contract_default=page.get("contract_default", "residential"),
+            business_default=page.get("business_default", ""),
         )
         + f"""<section class="final-cta"><div><p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A FRESH START IS ONE MESSAGE AWAY</p><h2>Ready to talk about<br><em>{html.escape(page["cta_em"])}?</em></h2></div><div class="final-actions"><a class="button button-light" href="{html.escape(wa_url, quote=True)}" target="_blank" rel="noopener">Book on WhatsApp <span>↗</span></a><a href="tel:{PHONE_TEL}" class="final-call">Or call {PHONE_DISPLAY}</a></div></section>
   </main>"""
@@ -926,6 +982,16 @@ PAGES = [
 ]
 
 PAGES.extend(LANDING_PAGES)
+
+from pest_pages import PEST_PAGES  # noqa: E402
+
+_PEST_GUIDES = [
+    ("/guides/how-to-prepare-for-fumigation/", "How to prepare for fumigation"),
+    ("/guides/bed-bugs-and-cockroaches-kenya/", "Bed bugs and cockroaches"),
+]
+for _pest_page in PEST_PAGES:
+    HELPFUL_GUIDES.setdefault(_pest_page["path"], _PEST_GUIDES)
+PAGES.extend(PEST_PAGES)
 
 
 def service_paths():

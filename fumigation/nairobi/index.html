@@ -139,13 +139,26 @@
           <div><span class="contact-symbol">◉</span><p><small>CHAT WITH OUR TEAM</small><a href="https://wa.me/254740292662" target="_blank" rel="noopener">WhatsApp us</a></p></div>
         </div>
       </div>
-      <form class="booking-form" id="booking">
+      <form class="booking-form" id="booking" data-pest-quote="true">
         <div class="form-top"><span>YOUR CLEANING ENQUIRY</span><span>KENYA</span></div>
         <div class="form-row">
           <label>Your name<input name="name" type="text" placeholder="How should we address you?" required></label>
           <label>Phone number<input name="phone" type="tel" placeholder="Your contact number" required></label>
         </div>
         <label>What service are you looking for?<select name="service" required><option value="">Select a service</option><option>Residential cleaning</option><option>House cleaning</option><option>Commercial cleaning</option><option>Office cleaning</option><option>Deep cleaning</option><option>Move-in / move-out cleaning</option><option>Regular maintenance cleaning</option><option selected>Fumigation &amp; pest control</option><option>Carpet cleaning</option><option>Sofa &amp; upholstery cleaning</option><option>Parapet cleaning</option><option>Post-construction cleaning</option><option>Other / not sure yet</option></select></label>
+        <fieldset class="quote-type">
+          <legend>Property / contract type</legend>
+          <div class="quote-type-options">
+            <label class="quote-type-option"><input type="radio" name="contract_type" value="Residential — One-off" checked> <span>Residential — One-off</span></label>
+            <label class="quote-type-option"><input type="radio" name="contract_type" value="Commercial — Monthly/Quarterly Contract"> <span>Commercial — Monthly/Quarterly Contract</span></label>
+          </div>
+        </fieldset>
+        <div class="contract-fields" data-contract-fields hidden>
+          <div class="form-row">
+            <label>Visit frequency <span class="optional">(commercial)</span><select name="frequency"><option value="">Select frequency</option><option>Monthly</option><option>Quarterly</option><option>One-off commercial visit</option><option>Not sure yet</option></select></label>
+            <label>Business type <span class="optional">(commercial)</span><select name="business_type"><option value="">Select business type</option><option>Office</option><option>Restaurant</option><option>Hotel</option><option>Airbnb / short stay</option><option>Apartment block</option><option>Other commercial</option></select></label>
+          </div>
+        </div>
         <div class="form-row">
           <label>Where is the property?<input name="location" type="text" placeholder="Nairobi neighbourhood" required></label>
           <label>Preferred date<input name="date" type="date"></label>
