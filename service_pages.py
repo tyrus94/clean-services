@@ -25,10 +25,13 @@ from page_chrome import (
     WHATSAPP_NUMBER,
     breadcrumb_ld,
     breadcrumb_nav,
+    faq_ld,
     organization_ref,
     render_page,
     service_options,
+    website_ref,
 )
+from site_catalog import all_services
 
 # TODO(owner): add Offer.price or priceRange on each Service node only after real prices are confirmed.
 SCHEMA_TODO = (
@@ -84,19 +87,42 @@ def _faq(faqs):
     )
 
 
-def _faq_ld(faqs):
-    return {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": question,
-                "acceptedAnswer": {"@type": "Answer", "text": answer},
-            }
-            for question, answer in faqs
-        ],
-    }
+def _faq_ld(faqs, path):
+    return faq_ld(faqs, path)
+
+
+HUB_QUOTE_PATHS = {
+    "/house-cleaning/": ("house", "deep-house", "move-in-out"),
+    "/sofa-cleaning/": ("sofa", "mattress"),
+    "/carpet-cleaning/": ("carpet",),
+    "/office-cleaning/": ("office",),
+    "/fumigation/": ("fumigation",),
+    "/parapet-cleaning/": ("parapet",),
+}
+
+
+def _quote_table(page) -> str:
+    ids = HUB_QUOTE_PATHS.get(page["path"])
+    if not ids:
+        return ""
+    catalog = {item["id"]: item for item in all_services()}
+    rows = [catalog[item_id] for item_id in ids]
+    body = "".join(
+        "<tr>"
+        f"<td>{html.escape(item['name'])}</td>"
+        f"<td>{html.escape(item['quote_inputs'])}</td>"
+        f"<td>{html.escape(item['quote_note'])}</td>"
+        "</tr>"
+        for item in rows
+    )
+    return (
+        '<section class="section" id="quote-reference">'
+        '<div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> QUOTE REFERENCE</p>'
+        "<h2>What to send,<br><em>and what the quote follows.</em></h2></div></div>"
+        '<table class="guide-table"><caption>No KES tariff is published on this site. Figures below are quote inputs, not prices.</caption>'
+        "<thead><tr><th>Service</th><th>What to send</th><th>Quote note</th></tr></thead>"
+        f"<tbody>{body}</tbody></table></section>"
+    )
 
 
 def _nairobi_area_chips(note=None):
@@ -308,15 +334,18 @@ def _service_ld(page):
         area = [{"@type": "Country", "name": "Kenya"}] + [
             {"@type": "City", "name": name} for _, name in TOWN_LINKS
         ]
+    url = SITE_URL + page["path"]
     return {
         "@context": "https://schema.org",
         "@type": "Service",
+        "@id": f"{url}#service",
         "name": page["schema_name"],
         "serviceType": page["service_type"],
-        "url": SITE_URL + page["path"],
+        "url": url,
         "description": page["description"],
         "areaServed": area,
         "provider": organization_ref(),
+        "isPartOf": {"@id": f"{SITE_URL}/#website"},
     }
 
 
@@ -366,6 +395,7 @@ def render_service(page) -> str:
         + sections
         + places
         + _helpful(page)
+        + _quote_table(page)
         + _steps(page["steps"])
         + _faq(page["faqs"])
         + _booking(
@@ -378,9 +408,10 @@ def render_service(page) -> str:
     )
     extra_ld = [
         SCHEMA_TODO,
+        {**website_ref(), "@context": "https://schema.org"},
         _service_ld(page),
         breadcrumb_ld(_crumb_items(page)),
-        _faq_ld(page["faqs"]),
+        _faq_ld(page["faqs"], page["path"]),
     ]
     return render_page(
         page["title"],
@@ -463,7 +494,7 @@ PAGES = [
             ("What is fumigation?", "It is a pest-control treatment for a room or a whole property, using a spray, mist or fog chosen for the insect and the building. It is booked separately from an ordinary house clean."),
             ("Do you offer fumigation services in Nairobi?", "Yes. Send the neighbourhood, the pest and the type of property. We confirm that we can reach the address before anything is booked."),
             ("Do you treat cockroaches and bed bugs?", "Those are two of the most common reasons people enquire. Name the pest in your message so the quote matches the job."),
-            ("How much do fumigation services cost in Kenya?", "We quote after we know the rooms, the pest and whether a follow-up is needed. There is no single price on this page."),
+            ("How much do fumigation services cost in Kenya?", "4 details set the quote: the rooms, the pest, how heavy the problem is and whether a follow-up is needed. There is no single price on this page."),
             ("Do you sell fumigation machines?", "No. We provide the fumigation visit. We do not sell machines or publish machine prices."),
             ("Can you fumigate an office or a shop?", "Send the workplace details and the hours you can give us access. We will say whether that timing works."),
         ],
@@ -648,7 +679,7 @@ PAGES = [
             ("Do you offer carpet cleaning in Nairobi?", "Yes. Send the neighbourhood and what needs cleaning. We confirm the address before a visit is agreed."),
             ("Can you clean office carpets?", "Share the floor area and a time when we can work around staff. Office carpet is a normal enquiry."),
             ("Do you clean loose rugs as well as fitted carpet?", "Yes. Tell us the size and whether the rug can be cleaned where it lies."),
-            ("How much do carpet cleaning services cost?", "The quote depends on the area, the soil and any stain work. Send those details and we will price that carpet."),
+            ("How much do carpet cleaning services cost?", "3 details set the quote: the area, the soil and any stain work. Send those details and we will price that carpet."),
             ("Can you also clean the sofa?", "Ask for both. Sofa and upholstery cleaning is quoted on its own page and can be booked for the same day when the schedule allows."),
         ],
     ),
@@ -708,11 +739,11 @@ PAGES = [
         ],
         faqs=[
             ("Do you offer sofa cleaning in Nairobi?", "Yes. Send the neighbourhood, the material and the number of seats. We confirm the visit before it is booked."),
-            ("Can you clean a whole sofa set?", "Yes. A sofa set, including larger 7-seaters, is a normal request. The seat count belongs in the enquiry."),
-            ("Do you clean leather couches?", "Leather can be booked. It is quoted separately from fabric because the work is different."),
-            ("Do you offer mattress cleaning?", "Yes, on its own or with the sofa. Tell us how many mattresses and the sizes."),
-            ("How much does sofa cleaning cost in Kenya?", "The price depends on seats, material and staining. Send those details for a quote. We do not list a single sofa price here."),
-            ("Which towns can request sofa cleaning?", "Nairobi, Thika, Mombasa, Kisumu, Nakuru, Eldoret and the other towns on our location list. Your exact address is confirmed in the reply."),
+            ("Can you clean a whole sofa set?", "Yes. 7-seater sofa sets are a normal request. The seat count belongs in the enquiry."),
+            ("Do you clean leather couches?", "Yes. Leather can be booked. It is quoted separately from fabric because the work is different."),
+            ("Do you offer mattress cleaning?", "Yes. Mattress cleaning can be booked on its own or with the sofa. Tell us how many mattresses and the sizes."),
+            ("How much does sofa cleaning cost in Kenya?", "3 details set the quote: seats, material and staining. Send those details. We do not list a single sofa price here."),
+            ("Which towns can request sofa cleaning?", "Yes. Nairobi, Thika, Mombasa, Kisumu, Nakuru, Eldoret and every other town on our location list can enquire. Your exact address is confirmed in the reply."),
         ],
     ),
     _page(
@@ -780,7 +811,7 @@ PAGES = [
             ("What is parapet cleaning?", "It is the cleaning of parapet walls: the low walls at roof edges and balcony fronts, and often the exterior band around them. It is outside work, planned around safe access."),
             ("Do you offer parapet cleaning in Nairobi?", "Yes. Send the neighbourhood, the height and how the wall can be reached. We confirm the building before we book."),
             ("Do you work outside Nairobi?", "Enquiries from other Kenyan towns are welcome. Use the town pages below and write parapet cleaning as the service."),
-            ("How much do parapet cleaning services cost?", "Height, area and access set the price. We quote the building you describe. This page has no fixed fee."),
+            ("How much do parapet cleaning services cost?", "3 details set the quote: height, area and access. We quote the building you describe. This page has no fixed fee."),
             ("Can a resident book, or only a manager?", "Either person can enquire. Shared exterior walls often need the building's permission, and we will ask for that before the visit."),
             ("Is this a vacancy listing?", "No. This page is for requesting parapet cleaning. It does not advertise jobs."),
             ("Is parapet cleaning the same as exterior wall washing?", "They overlap. Parapet cleaning covers the low walls at roof edges and balcony fronts and usually the exterior band around them. Tell us exactly which surfaces you want washed and we'll confirm the scope."),
@@ -856,7 +887,7 @@ PAGES = [
             ("What is included in a regular clean?", "The rooms you name: typically kitchen, bathrooms, floors and dusting. Cupboards and inside the oven are included when you ask for them."),
             ("What is a deep clean?", "A heavier, one-off clean of the same home: grease, bathrooms, skirtings and the details a weekly visit does not always reach."),
             ("Do you do move-out cleaning?", "Yes. Tell us the key date, the bedroom count and whether the house is empty."),
-            ("How much is house cleaning in Nairobi?", "The quote follows the number of rooms, the condition and the type of clean. Send those details. We do not list a flat house-cleaning price."),
+            ("How much is house cleaning in Nairobi?", "3 details set the quote: the number of rooms, the condition and the type of clean. Send those details. We do not list a flat house-cleaning price."),
             ("Can you clean tiles?", "Hard floors, including tile, are part of house cleaning. Fitted carpet is booked as carpet cleaning."),
         ],
     ),
@@ -919,7 +950,7 @@ PAGES = [
             ("Can you clean before we open or after we close?", "Share the hours you want. We accept the slot only when we can staff it."),
             ("Do you clean shops and small offices?", "Yes. Counters, floors and washrooms in a small commercial space are a normal brief."),
             ("Do you bring cleaning products?", "Tell us your preference. We confirm in the quote whether products come with us or are already on site."),
-            ("How much do office cleaning services cost?", "Floor area, washrooms and visits per week set the price. Send those details for a quote."),
+            ("How much do office cleaning services cost?", "3 details set the quote: floor area, washrooms and visits per week. Send those details."),
             ("Can the same team clean the parapet outside?", "Exterior parapet cleaning is quoted separately. Mention it if the building needs both."),
         ],
     ),

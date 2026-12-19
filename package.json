@@ -1,0 +1,8 @@
+{
+  "name": "clean-services",
+  "private": true,
+  "scripts": {
+    "build": "python3 generate_pages.py",
+    "test": "python3 -m unittest discover -s tests -v"
+  }
+}

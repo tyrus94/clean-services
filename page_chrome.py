@@ -163,12 +163,35 @@ def seo_tags(path: str, title: str, description: str, og_type: str = "website") 
     )
 
 
+def website_ref():
+    return {
+        "@type": "WebSite",
+        "@id": f"{SITE_URL}/#website",
+        "name": "Cleaning Services Kenya",
+        "url": f"{SITE_URL}/",
+        "inLanguage": "en-KE",
+        "publisher": {"@id": f"{SITE_URL}/#organization"},
+    }
+
+
+def page_canonical(path: str) -> str:
+    if not path.startswith("/"):
+        path = "/" + path
+    if path != "/" and not path.endswith("/"):
+        path += "/"
+    return SITE_URL + path
+
+
 def breadcrumb_ld(items):
     """items: list of (name, path)."""
+    page_path = items[-1][1] if items else "/"
+    canonical = page_canonical(page_path)
     return {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
+        "@id": f"{canonical}#breadcrumb",
         "name": "Breadcrumb",
+        "isPartOf": {"@id": f"{SITE_URL}/#website"},
         "itemListElement": [
             {
                 "@type": "ListItem",
@@ -177,6 +200,27 @@ def breadcrumb_ld(items):
                 "item": SITE_URL + path,
             }
             for index, (name, path) in enumerate(items)
+        ],
+    }
+
+
+def faq_ld(faqs, path: str):
+    canonical = page_canonical(path)
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": f"{canonical}#faq",
+        "url": canonical,
+        "isPartOf": {"@id": f"{SITE_URL}/#website"},
+        "about": {"@id": f"{SITE_URL}/#organization"},
+        "publisher": {"@id": f"{SITE_URL}/#organization"},
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": question,
+                "acceptedAnswer": {"@type": "Answer", "text": answer},
+            }
+            for question, answer in faqs
         ],
     }
 

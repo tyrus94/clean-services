@@ -1,0 +1,56 @@
+# Cleaning Services Kenya
+
+> Cleaning Services Kenya (https://www.cleaningserviceskenya.co.ke) is a service-area cleaning company. Teams clean at the customer's property in Nairobi, Mombasa and 84 towns across Kenya. Book by phone or WhatsApp on +254 740 292662.
+
+This file is a short Markdown index for AI search and citation tools. The full reference is https://www.cleaningserviceskenya.co.ke/llms-full.txt.
+
+## Core services
+
+- [Sofa cleaning](https://www.cleaningserviceskenya.co.ke/sofa-cleaning/): Fabric and leather sofas, sofa sets, cushions and dining chairs, cleaned at the property.
+- [Carpet cleaning](https://www.cleaningserviceskenya.co.ke/carpet-cleaning/): Fitted carpets and loose rugs in homes and offices, cleaned in place.
+- [Mattress cleaning](https://www.cleaningserviceskenya.co.ke/sofa-cleaning/#mattress-cleaning): Mattress cleaning on its own or with a sofa visit. Bed size and mattress count are required.
+- [Deep house cleaning](https://www.cleaningserviceskenya.co.ke/house-cleaning/#deep-cleaning): A heavier one-off clean of kitchens, bathrooms, skirtings and details a weekly visit may miss.
+- [Office cleaning](https://www.cleaningserviceskenya.co.ke/office-cleaning/): Offices, studios and shops: desks, washrooms, kitchenettes and regular or one-off visits.
+- [Post-construction cleaning](https://www.cleaningserviceskenya.co.ke/post-construction-cleaning/): Cleaning after building or renovation work: builders' dust, paint marks, stickers and debris.
+- [Move-in / move-out cleaning](https://www.cleaningserviceskenya.co.ke/house-cleaning/#move-in-out): Handover cleans so an empty or nearly empty home is ready for the next occupant.
+
+## Other published services
+
+- [House cleaning](https://www.cleaningserviceskenya.co.ke/house-cleaning/): Regular home cleaning for houses, apartments and rentals, including kitchens, bathrooms and floors.
+- [Fumigation and pest control](https://www.cleaningserviceskenya.co.ke/fumigation/): Pest treatments for homes and businesses, including cockroaches, bed bugs and other named pests.
+- [Parapet cleaning](https://www.cleaningserviceskenya.co.ke/parapet-cleaning/): Exterior cleaning of parapet walls at roof edges and balcony fronts.
+
+## Service locations
+
+- [84 town pages](https://www.cleaningserviceskenya.co.ke/cleaning-services/): location directory covering Central, Coast, Rift Valley, Western, South Rift and Eastern Kenya.
+- [Nairobi neighbourhoods](https://www.cleaningserviceskenya.co.ke/cleaning-services/nairobi/): 15 neighbourhood pages, including Westlands, Kilimani, Karen and Embakasi.
+- [Nairobi](https://www.cleaningserviceskenya.co.ke/cleaning-services/nairobi/): city page for homes and workplaces in Nairobi County.
+- [Mombasa](https://www.cleaningserviceskenya.co.ke/cleaning-services/mombasa/): coastal city page, with nearby Kilifi County towns listed in the directory.
+
+## Key URLs
+
+- [Home](https://www.cleaningserviceskenya.co.ke/): Homepage for Cleaning Services Kenya, with services, locations and WhatsApp booking.
+- [house-cleaning](https://www.cleaningserviceskenya.co.ke/house-cleaning/): House cleaning, deep cleaning and move-in or move-out cleans.
+- [house-cleaning/nairobi](https://www.cleaningserviceskenya.co.ke/house-cleaning/nairobi/): House cleaning enquiries for Nairobi neighbourhoods.
+- [office-cleaning](https://www.cleaningserviceskenya.co.ke/office-cleaning/): Office, studio and shop cleaning, regular or one-off.
+- [office-cleaning/nairobi](https://www.cleaningserviceskenya.co.ke/office-cleaning/nairobi/): Office cleaning enquiries in Nairobi.
+- [sofa-cleaning](https://www.cleaningserviceskenya.co.ke/sofa-cleaning/): Sofa, upholstery and mattress cleaning, including 7-seater sets.
+- [sofa-cleaning/nairobi](https://www.cleaningserviceskenya.co.ke/sofa-cleaning/nairobi/): Sofa cleaning enquiries in Nairobi.
+- [carpet-cleaning](https://www.cleaningserviceskenya.co.ke/carpet-cleaning/): Fitted carpet and loose rug cleaning in homes and offices.
+- [carpet-cleaning/nairobi](https://www.cleaningserviceskenya.co.ke/carpet-cleaning/nairobi/): Carpet cleaning enquiries in Nairobi.
+- [post-construction-cleaning](https://www.cleaningserviceskenya.co.ke/post-construction-cleaning/): After-build and renovation cleaning for homes, units and fit-outs.
+- [fumigation](https://www.cleaningserviceskenya.co.ke/fumigation/): Fumigation and pest control for homes and businesses.
+- [fumigation/nairobi](https://www.cleaningserviceskenya.co.ke/fumigation/nairobi/): Fumigation enquiries in Nairobi.
+- [fumigation/mombasa](https://www.cleaningserviceskenya.co.ke/fumigation/mombasa/): Fumigation enquiries in Mombasa.
+- [parapet-cleaning](https://www.cleaningserviceskenya.co.ke/parapet-cleaning/): Exterior parapet wall cleaning.
+- [cleaning-services](https://www.cleaningserviceskenya.co.ke/cleaning-services/): Directory of town location pages across Kenya.
+- [cleaning-services/nairobi](https://www.cleaningserviceskenya.co.ke/cleaning-services/nairobi/): Nairobi city cleaning page.
+- [guides](https://www.cleaningserviceskenya.co.ke/guides/): Practical guides for fumigation, pests, upholstery and move-out cleaning.
+- [testimonials](https://www.cleaningserviceskenya.co.ke/testimonials/): Published client testimonials from towns across Kenya.
+- [llms.txt](https://www.cleaningserviceskenya.co.ke/llms.txt): Short Markdown index for AI search and citation crawlers.
+- [llms-full.txt](https://www.cleaningserviceskenya.co.ke/llms-full.txt): Full Markdown reference with service scopes, quote factors and locations.
+
+## Contact
+
+- Phone and WhatsApp: +254 740 292662
+- Website: https://www.cleaningserviceskenya.co.ke/
