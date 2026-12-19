@@ -26,6 +26,9 @@ Output:
                                plus the homepage LocalBusiness JSON-LD between SCHEMA markers)
     sitemap.xml
     robots.txt
+    llms.txt
+    llms-full.txt
+    2aa2b1395d2819471b263828252b27a6.txt
     fumigation/, fumigation/nairobi/, fumigation/mombasa/, fumigation/<town>/,
     pest-control/, pest-control/<city>/, pest-control/<pest>/,
     commercial-pest-control/, carpet-cleaning/,
@@ -51,14 +54,19 @@ from page_chrome import (
     WHATSAPP_NUMBER,
     breadcrumb_ld,
     breadcrumb_nav,
+    faq_ld,
     json_ld_script,
     ensure_tracking,
     nairobi_area_links_html,
     organization_ref,
     render_page,
     seo_tags,
+    website_ref,
 )
+from llms_txt import write_discovery_files
+from schema_links import link_site_json_ld
 from service_pages import service_paths, write_service_pages
+from site_catalog import CORE_SERVICES, QUOTE_POLICY
 
 BASE_DIR = Path(__file__).resolve().parent
 CSV_FILE = BASE_DIR / "towns.csv"
@@ -201,17 +209,17 @@ NEEDS = {
 }
 
 FAQS = [
-    ("Do you offer cleaning services in {town}?", "Send us an enquiry with your location in {town} and a few property details. Our team will confirm whether we can serve your area before anything is booked."),
-    ("Do you clean carpets, sofas and cushions in {town}?", "Yes, carpet, rug, sofa, settee and cushion cleaning are services you can request in {town}. Tell us the number of pieces or rooms and we'll confirm availability and a quote."),
-    ("Can I book a deep clean or a move-out clean in {town}?", "Yes. Share the property type, number of rooms and your preferred date. We'll confirm whether your location in {town} can be covered before anything is booked."),
-    ("How do I request a cleaning quote in {town}?", "Use the form on this page or message us on WhatsApp. Tell us the property type, rough size and the service you want, and we'll discuss a quote."),
-    ("Can you clean both homes and businesses in {town}?", "We take enquiries for residential and commercial cleaning. Mention which one applies when you get in touch."),
-    ("Do you do move-in and move-out cleaning in {town}?", "Yes, it's one of the services you can enquire about. Tell us the property size and the date you need it done."),
-    ("Can I book regular cleaning instead of a one-off?", "You can ask for a regular schedule (for example weekly or fortnightly) and we'll confirm what works for your location."),
-    ("What should I tell you when I enquire?", "Your neighbourhood in {town}, the type and size of the property, the service you want and your preferred date. Any special requests help too."),
-    ("Is a WhatsApp enquiry a confirmed booking?", "No. It's an enquiry. Our team replies to confirm availability, price and next steps before a booking is made."),
-    ("Do you serve areas around {town}?", "Enquiries from {county} County and nearby towns such as {nearby} are welcome. We'll confirm whether your exact location is covered."),
-    ("Can I choose the day and time?", "Share your preferred date in the form. We'll confirm what's possible for {town} when we reply."),
+    ("Do you offer cleaning services in {town}?", "Yes. Send your location in {town} and a few property details. Our team confirms whether we can serve your area before anything is booked."),
+    ("Do you clean carpets, sofas and cushions in {town}?", "Yes. Carpet, rug, sofa, settee and cushion cleaning can be requested in {town}. Tell us the number of pieces or rooms and we will confirm availability and a quote."),
+    ("Can I book a deep clean or a move-out clean in {town}?", "Yes. Share the property type, number of rooms and your preferred date. We confirm whether your location in {town} can be covered before anything is booked."),
+    ("How do I request a cleaning quote in {town}?", "Use the form on this page or WhatsApp +254 740 292662. Tell us the property type, rough size and the service you want, and we will discuss a quote."),
+    ("Can you clean both homes and businesses in {town}?", "Yes. Residential and commercial cleaning enquiries are both accepted in {town}. Mention which one applies when you get in touch."),
+    ("Do you do move-in and move-out cleaning in {town}?", "Yes. Move-in and move-out cleaning is one of the services you can enquire about in {town}. Tell us the property size and the date you need it done."),
+    ("Can I book regular cleaning instead of a one-off?", "Yes. Ask for a regular schedule, for example weekly or fortnightly, and we will confirm what works for your location."),
+    ("What should I tell you when I enquire?", "4 details help most: your neighbourhood in {town}, the type and size of the property, the service you want and your preferred date. Any special requests help too."),
+    ("Is a WhatsApp enquiry a confirmed booking?", "No. 1 WhatsApp message is an enquiry. Our team replies to confirm availability, price and next steps before a booking is made."),
+    ("Do you serve areas around {town}?", "Yes. Enquiries from {county} County and nearby towns such as {nearby} are welcome. We confirm whether your exact location is covered."),
+    ("Can I choose the day and time?", "Yes. Share your preferred date in the form. We confirm what is possible for {town} when we reply."),
 ]
 
 # Titles name the service and the brand. Nairobi keeps its own phrasing.
@@ -631,15 +639,10 @@ def build_content(row, rows, profiles):
         f'<h2>Cleaning in <em>{html.escape(town)}:</em><br>common questions</h2></div>'
         f'<div class="faq-list">{faq_html}</div></section>'
     )
-    faq_schema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {"@type": "Question", "name": q.format(**ctx),
-             "acceptedAnswer": {"@type": "Answer", "text": a.format(**ctx)}}
-            for q, a in faq_items
-        ],
-    }
+    faq_schema = faq_ld(
+        [(q.format(**ctx), a.format(**ctx)) for q, a in faq_items],
+        f"/{URL_PREFIX}/{slug}/",
+    )
     faq_schema_tag = '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
     title = build_title(slug, ctx)
@@ -772,13 +775,50 @@ def update_homepage(town_rows, testimonials):
     if "<html lang=\"en\">" in page:
         page = page.replace("<html lang=\"en\">", "<html lang=\"en-KE\">", 1)
     page = upsert_home_schema(page, town_rows)
+    cite = home_reference_html(len(town_rows))
+    if "<!-- CITE:START -->" in page:
+        page = re.sub(
+            r"<!-- CITE:START -->.*?<!-- CITE:END -->",
+            cite,
+            page,
+            count=1,
+            flags=re.S,
+        )
+    elif BOOKING_ANCHOR in page:
+        page = page.replace(BOOKING_ANCHOR, cite + "\n\n    " + BOOKING_ANCHOR, 1)
     HOME_FILE.write_text(page, encoding="utf-8")
     return True, True
 
 
+def home_faqs(town_count: int):
+    area_count = len(__import__("page_chrome").NAIROBI_AREA_PAGES)
+    return [
+        (
+            "What cleaning services does Cleaning Services Kenya offer?",
+            "9 services are listed on this site: house cleaning, office cleaning, deep cleaning, move-in and move-out cleaning, fumigation, carpet cleaning, sofa and mattress cleaning, parapet cleaning, and post-construction cleaning.",
+        ),
+        (
+            "Which towns does Cleaning Services Kenya cover?",
+            f"{town_count} town pages and {area_count} Nairobi neighbourhood pages are published. Availability is confirmed for the exact address before a visit is booked.",
+        ),
+        (
+            "How much does cleaning cost in Kenya?",
+            "No KES tariff is published on this site. The quote follows the property details for that service, such as rooms, seats, floor area, condition and access. Call or WhatsApp +254 740 292662.",
+        ),
+        (
+            "How do I book a clean?",
+            "3 steps: tell us what you need, agree a quote, then confirm the visit. A WhatsApp enquiry is not a confirmed booking.",
+        ),
+        (
+            "What phone number should I use?",
+            "+254 740 292662 is the phone and WhatsApp number for Cleaning Services Kenya.",
+        ),
+    ]
+
+
 def home_schema(town_rows):
-    node = {"@context": "https://schema.org", **organization_ref()}
-    node.update({
+    org = organization_ref()
+    org.update({
         "image": OG_IMAGE,
         "description": HOME_DESCRIPTION,
         "areaServed": [
@@ -793,7 +833,47 @@ def home_schema(town_rows):
             for row in town_rows
         ],
     })
-    return node
+    website = website_ref()
+    crumbs = breadcrumb_ld([("Home", "/")])
+    crumbs.pop("@context", None)
+    faq = faq_ld(home_faqs(len(town_rows)), "/")
+    faq.pop("@context", None)
+    return {
+        "@context": "https://schema.org",
+        "@graph": [org, website, crumbs, faq],
+    }
+
+
+def home_reference_html(town_count: int) -> str:
+    rows = "".join(
+        "<tr>"
+        f"<td>{html.escape(service['name'])}</td>"
+        f"<td>{html.escape(service['quote_inputs'])}</td>"
+        f"<td>{html.escape(service['quote_note'])}</td>"
+        "</tr>"
+        for service in CORE_SERVICES
+    )
+    faq_html = "".join(
+        f"<details><summary>{html.escape(question)}</summary><p>{html.escape(answer)}</p></details>"
+        for question, answer in home_faqs(town_count)
+    )
+    return (
+        "<!-- CITE:START -->\n"
+        '    <section class="section" id="service-reference">\n'
+        '      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> SERVICE REFERENCE</p>'
+        "<h2>What each core service<br><em>covers, and how quotes work.</em></h2></div>"
+        f'<p class="section-intro">{html.escape(QUOTE_POLICY)}</p></div>\n'
+        '      <table class="guide-table"><caption>Quote inputs used on this site. No KES tariff is published.</caption>'
+        "<thead><tr><th>Service</th><th>What to send</th><th>Quote note</th></tr></thead>"
+        f"<tbody>{rows}</tbody></table>\n"
+        f'      <p class="section-intro">{town_count} town pages and {len(__import__("page_chrome").NAIROBI_AREA_PAGES)} Nairobi neighbourhood pages are listed on this site.</p>\n'
+        "    </section>\n"
+        '    <section class="section faq-section" id="faq">\n'
+        '      <div class="center-heading"><p class="eyebrow"><span class="eyebrow-line"></span> GOOD TO KNOW</p>'
+        "<h2>Questions we hear<br><em>before a quote.</em></h2></div>"
+        f'<div class="faq-list">{faq_html}</div></section>\n'
+        "    <!-- CITE:END -->"
+    )
 
 
 def upsert_home_schema(page, town_rows):
@@ -1080,12 +1160,14 @@ def main():
         schema = {
             "@context": "https://schema.org",
             "@type": "Service",
+            "@id": f"{SITE_URL}{path}#service",
             "name": f"Cleaning services in {town}",
             "serviceType": ["Residential cleaning", "Commercial cleaning", "Deep cleaning", "House cleaning", "Office cleaning"],
             "url": f"{SITE_URL}{path}",
             "areaServed": {"@type": "City", "name": town,
                            "containedInPlace": {"@type": "AdministrativeArea", "name": f"{county} County, Kenya"}},
             "provider": organization_ref(),
+            "isPartOf": {"@id": f"{SITE_URL}/#website"},
             "description": c["description"],
         }
         options = build_town_options(valid_towns, current_town=town)
@@ -1212,13 +1294,7 @@ def main():
         f"{body}\n</urlset>\n",
         encoding="utf-8",
     )
-    (BASE_DIR / "robots.txt").write_text(
-        "User-agent: *\n"
-        "Allow: /\n"
-        "\n"
-        f"Sitemap: {SITE_URL}/sitemap.xml\n",
-        encoding="utf-8",
-    )
+    write_discovery_files(BASE_DIR)
 
     print(f"Generated {len(index_cards)} town pages in: {OUTPUT_DIR}")
     print(f"Generated {service_count} service pages.")
@@ -1230,6 +1306,8 @@ def main():
     if (BASE_DIR / "towns").exists():
         print("Note: an old 'towns' folder still exists. Delete it; vercel.json redirects /towns/* to /cleaning-services/*.")
     apply_directory_patches(BASE_DIR)
+    linked = link_site_json_ld(BASE_DIR)
+    print(f"JSON-LD @id links updated on {linked} pages.")
     print(f"Canonical host: {SITE_URL}")
 
 
