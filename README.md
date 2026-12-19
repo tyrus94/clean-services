@@ -55,6 +55,8 @@ python generate_pages.py
 
 Canonical URLs, Open Graph tags, `sitemap.xml` and `robots.txt` use `https://www.cleaningserviceskenya.co.ke` unless you override `SITE_URL`. The script also writes the service pages at `/fumigation/`, `/fumigation/nairobi/`, `/fumigation/mombasa/`, `/carpet-cleaning/`, `/carpet-cleaning/nairobi/`, `/sofa-cleaning/`, `/sofa-cleaning/nairobi/`, `/parapet-cleaning/`, `/house-cleaning/`, `/house-cleaning/nairobi/`, `/office-cleaning/`, `/office-cleaning/nairobi/` and `/post-construction-cleaning/`, and the guides at `/guides/` (`python guides.py` writes the guides on their own).
 
+`python generate_pages.py` or `npm run build` also writes `/llms.txt` and `/llms-full.txt` from `towns.csv`, `town_profiles.json`, `testimonials.csv` and `site_catalog.py`. Those files stay evergreen and do not invent KES tariffs. `robots.txt` allows the named AI-search crawlers. The IndexNow key is the site-root file `2aa2b1395d2819471b263828252b27a6.txt`.
+
 `vercel.json` sets `trailingSlash: true`, so `/fumigation` redirects to `/fumigation/`. Paths with a file extension, including `/sitemap.xml` and `/robots.txt`, are left as they are.
 
 This is a service-area business: cleaning happens at the customer's property, and the only contact details are the phone number and WhatsApp. Do not add a street address, geo coordinates, or opening hours. Do not invent prices or review stars. HTML comments marked `TODO(owner)` are the remaining facts (prices, a logo, and social profiles).

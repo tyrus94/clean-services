@@ -291,7 +291,7 @@ LANDING_PAGES = [
             ("Do you clean sofa sets in Nairobi?", "Yes. Tell us the neighbourhood and the set, for example a 3-2-1 or an L-shape, and send a photo."),
             ("Is the sofa cleaned at home?", "Yes. The visit is at your property, so leave space around the set and have someone there."),
             ("Can you clean leather or suede-type fabric?", "Say the fabric when you enquire, and include a close-up photo. We confirm in the reply what can be done for that piece."),
-            ("Can mattresses be done on the same visit?", "Yes. List the number of mattresses and their sizes with the sofa details."),
+            ("Can mattresses be done on the same visit?", "Yes. List the mattress count and sizes with the sofa details."),
             ("Can an office or Airbnb book sofa cleaning?", "Yes. Give the number of seats or units and a time when the space is empty."),
             ("How soon can the sofa be used again?", "Ask when you book. It depends on the fabric and the weather, and we'll tell you for your set."),
         ],
@@ -424,7 +424,7 @@ LANDING_PAGES = [
         ],
         faqs=[
             ("Do you offer house cleaning in Nairobi?", "Yes. Send the neighbourhood, the number of bedrooms and bathrooms, and the kind of clean you want."),
-            ("Can I book a regular weekly clean?", "Yes. Say the day and how often. We confirm in the reply whether that schedule works for your area."),
+            ("Can I book a regular weekly clean?", "Yes. 1 weekly visit is a normal request. Say the day and how often. We confirm in the reply whether that schedule works for your area."),
             ("What is the difference between regular cleaning and a deep clean?", "Regular cleaning keeps the house tidy week to week. A deep clean goes further, into kitchen grease, bathroom build-up, inside cupboards and window tracks. Say which you need."),
             ("Can you clean an empty house before I move in or after I move out?", "Yes. Give the handover date and who will open the unit, for example the caretaker or agent."),
             ("Do I need to be home?", "Someone has to let the team in. If that's a caretaker or a house help, tell us when you enquire."),
@@ -886,7 +886,7 @@ LANDING_PAGES = [
         faqs=[
             ("What is post-construction cleaning?", "A clean after building or renovation work. It removes builders' dust, paint and cement marks, and debris left on surfaces, so the property is ready to live in, let or hand over."),
             ("When should the clean be booked?", "Once the builders have finished and water and power are on. Tell us the handover date so the clean happens before it."),
-            ("Can you clean several new units in one block?", "Yes. Give the number of units, their sizes and the access arrangements. Developers and landlords can send one enquiry for the block."),
+            ("Can you clean several new units in one block?", "Yes. 1 enquiry can cover the block. Give the unit count, sizes and access arrangements."),
             ("Do you clean after a kitchen or bathroom renovation in an occupied home?", "Yes. Say which rooms were worked on and where the dust spread."),
             ("What decides the quote?", "The size of the property, how much residue is left and the access. Photos help us reply accurately."),
             ("Which areas can enquire?", "Nairobi and its surrounding towns, and towns across Kenya. Each property is confirmed in the reply."),

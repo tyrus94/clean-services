@@ -150,6 +150,7 @@ def _article(guide):
 def _org():
     return {
         "@type": "Organization",
+        "@id": f"{SITE_URL}/#organization",
         "name": BRAND,
         "url": f"{SITE_URL}/",
     }
@@ -159,6 +160,7 @@ def _article_graph(guide):
     url = SITE_URL + guide["path"]
     article = {
         "@type": "Article",
+        "@id": f"{url}#article",
         "headline": guide["h1"][:110],
         "description": guide["description"],
         "image": OG_IMAGE,
@@ -168,10 +170,16 @@ def _article_graph(guide):
         "publisher": {**_org(), "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.svg"}},
         "mainEntityOfPage": url,
         "inLanguage": "en-KE",
+        "isPartOf": {"@id": f"{SITE_URL}/#website"},
         "about": {"@type": "Service", "name": guide["about"]},
     }
     faq = {
         "@type": "FAQPage",
+        "@id": f"{url}#faq",
+        "url": url,
+        "isPartOf": {"@id": f"{SITE_URL}/#website"},
+        "about": {"@id": f"{SITE_URL}/#organization"},
+        "publisher": {"@id": f"{SITE_URL}/#organization"},
         "mainEntity": [
             {
                 "@type": "Question",
@@ -182,7 +190,15 @@ def _article_graph(guide):
         ],
     }
     crumbs = _strip(breadcrumb_ld([("Home", "/"), ("Guides", "/guides/"), (guide["crumb"], guide["path"])]))
-    return {"@context": "https://schema.org", "@graph": [article, faq, crumbs]}
+    website = {
+        "@type": "WebSite",
+        "@id": f"{SITE_URL}/#website",
+        "name": BRAND,
+        "url": f"{SITE_URL}/",
+        "publisher": {"@id": f"{SITE_URL}/#organization"},
+    }
+    org = _org()
+    return {"@context": "https://schema.org", "@graph": [org, website, article, faq, crumbs]}
 
 
 def _strip(node):
@@ -264,11 +280,19 @@ def _index_graph():
         "description": INDEX_DESCRIPTION,
         "url": f"{SITE_URL}/guides/",
         "inLanguage": "en-KE",
-        "isPartOf": {"@type": "WebSite", "name": BRAND, "url": f"{SITE_URL}/"},
+        "isPartOf": {"@id": f"{SITE_URL}/#website"},
+        "publisher": {"@id": f"{SITE_URL}/#organization"},
         "mainEntity": {"@id": f"{SITE_URL}/guides/#list"},
     }
     crumbs = _strip(breadcrumb_ld([("Home", "/"), ("Guides", "/guides/")]))
-    return {"@context": "https://schema.org", "@graph": [collection, crumbs, item_list]}
+    website = {
+        "@type": "WebSite",
+        "@id": f"{SITE_URL}/#website",
+        "name": BRAND,
+        "url": f"{SITE_URL}/",
+        "publisher": {"@id": f"{SITE_URL}/#organization"},
+    }
+    return {"@context": "https://schema.org", "@graph": [_org(), website, collection, crumbs, item_list]}
 
 
 def render_index() -> str:
@@ -734,7 +758,7 @@ GUIDES = [
             ("What should I do with food before fumigation?", "Pack it into sealed containers or move it out of the treated area, and ask the technician about anything left in the kitchen."),
             ("Will one fumigation visit get rid of the pests?", "It depends on the pest and how far it has spread. Bed bugs and cockroaches often need a follow-up visit."),
             ("Should I clean before or after fumigation?", "Declutter and tidy before. Do a deep clean after, once the technician says it's OK."),
-            ("How much does fumigation cost in Kenya?", "It depends on the property size, the pest and the location, so request a free quote."),
+            ("How much does fumigation cost in Kenya?", "3 details set the figure: property size, the pest and the location. Request a quote with those details."),
         ],
         "required_links": [
             ("/fumigation/", "fumigation services"),
@@ -1111,8 +1135,8 @@ GUIDES = [
             },
         ],
         "faqs": [
-            ("How often should carpets be deep cleaned in Kenya?", "As a general guide, roughly every 6 to 12 months, and more often in dusty areas or homes with pets and children."),
-            ("How often should I clean my sofa set?", "Vacuum it weekly and deep clean it about once or twice a year, depending on use."),
+            ("How often should carpets be deep cleaned in Kenya?", "6 to 12 months is the general guide, and more often in dusty areas or homes with pets and children."),
+            ("How often should I clean my sofa set?", "1 weekly vacuum and 1 or 2 deep cleans a year is the general guide, depending on use."),
             ("How long does a carpet take to dry after cleaning?", "It depends on the method, the carpet and the weather. Ventilation helps, and drying is slower in the rainy season. Ask the cleaner."),
             ("Can you clean leather sofas?", "Leather needs different care from fabric. Tell us the material when you request a quote."),
             ("Is it worth cleaning a mattress professionally?", "A professional clean can lift stains and odours that home care can't reach. Use a protector between cleans."),
