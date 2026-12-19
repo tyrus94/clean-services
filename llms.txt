@@ -42,6 +42,19 @@ This file is a short Markdown index for AI search and citation tools. The full r
 - [fumigation](https://www.cleaningserviceskenya.co.ke/fumigation/): Fumigation and pest control for homes and businesses.
 - [fumigation/nairobi](https://www.cleaningserviceskenya.co.ke/fumigation/nairobi/): Fumigation enquiries in Nairobi.
 - [fumigation/mombasa](https://www.cleaningserviceskenya.co.ke/fumigation/mombasa/): Fumigation enquiries in Mombasa.
+- [pest-control](https://www.cleaningserviceskenya.co.ke/pest-control/): Pest control for homes and workplaces, including one-off visits and commercial contracts.
+- [commercial-pest-control](https://www.cleaningserviceskenya.co.ke/commercial-pest-control/): Monthly or quarterly commercial pest-control contracts.
+- [pest-control/bed-bug-treatment](https://www.cleaningserviceskenya.co.ke/pest-control/bed-bug-treatment/): Bed bug treatment enquiries for homes, rentals and guest rooms.
+- [pest-control/cockroach-control](https://www.cleaningserviceskenya.co.ke/pest-control/cockroach-control/): Cockroach control for kitchens, drains and restaurants.
+- [pest-control/termite-control](https://www.cleaningserviceskenya.co.ke/pest-control/termite-control/): Termite control for timber doors, frames and roof members.
+- [pest-control/rodent-control](https://www.cleaningserviceskenya.co.ke/pest-control/rodent-control/): Rodent control for homes, shops and stores.
+- [fumigation/nakuru](https://www.cleaningserviceskenya.co.ke/fumigation/nakuru/): Fumigation enquiries in Nakuru.
+- [fumigation/kisumu](https://www.cleaningserviceskenya.co.ke/fumigation/kisumu/): Fumigation enquiries in Kisumu.
+- [fumigation/eldoret](https://www.cleaningserviceskenya.co.ke/fumigation/eldoret/): Fumigation enquiries in Eldoret.
+- [fumigation/thika](https://www.cleaningserviceskenya.co.ke/fumigation/thika/): Fumigation enquiries in Thika.
+- [fumigation/ruiru](https://www.cleaningserviceskenya.co.ke/fumigation/ruiru/): Fumigation enquiries in Ruiru.
+- [fumigation/kitengela](https://www.cleaningserviceskenya.co.ke/fumigation/kitengela/): Fumigation enquiries in Kitengela.
+- [fumigation/ongata-rongai](https://www.cleaningserviceskenya.co.ke/fumigation/ongata-rongai/): Fumigation enquiries in Ongata Rongai.
 - [parapet-cleaning](https://www.cleaningserviceskenya.co.ke/parapet-cleaning/): Exterior parapet wall cleaning.
 - [cleaning-services](https://www.cleaningserviceskenya.co.ke/cleaning-services/): Directory of town location pages across Kenya.
 - [cleaning-services/nairobi](https://www.cleaningserviceskenya.co.ke/cleaning-services/nairobi/): Nairobi city cleaning page.

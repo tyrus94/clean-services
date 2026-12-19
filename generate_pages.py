@@ -29,7 +29,9 @@ Output:
     llms.txt
     llms-full.txt
     2aa2b1395d2819471b263828252b27a6.txt
-    fumigation/, fumigation/nairobi/, fumigation/mombasa/, carpet-cleaning/,
+    fumigation/, fumigation/nairobi/, fumigation/mombasa/, fumigation/<town>/,
+    pest-control/, pest-control/<city>/, pest-control/<pest>/,
+    commercial-pest-control/, carpet-cleaning/,
     carpet-cleaning/nairobi/, sofa-cleaning/, sofa-cleaning/nairobi/,
     parapet-cleaning/, house-cleaning/, house-cleaning/nairobi/,
     office-cleaning/, office-cleaning/nairobi/, post-construction-cleaning/
@@ -1270,8 +1272,20 @@ def main():
     today = date.today().isoformat()
     guide_lastmod = "2026-12-05"
     guide_urls = {f"{SITE_URL}{path}" for path in guide_paths()}
+    sitemap_path = BASE_DIR / "sitemap.xml"
+    previous_lastmod = {}
+    if sitemap_path.exists():
+        previous_lastmod = dict(
+            re.findall(
+                r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>",
+                sitemap_path.read_text(encoding="utf-8"),
+            )
+        )
     body = "\n".join(
-        f"  <url><loc>{html.escape(url)}</loc><lastmod>{guide_lastmod if url in guide_urls else today}</lastmod></url>"
+        "  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod></url>".format(
+            loc=html.escape(url),
+            lastmod=guide_lastmod if url in guide_urls else previous_lastmod.get(url, today),
+        )
         for url in urls
     )
     (BASE_DIR / "sitemap.xml").write_text(
