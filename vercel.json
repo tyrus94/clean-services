@@ -1,5 +1,6 @@
 {
   "trailingSlash": true,
+  "outputDirectory": ".",
   "headers": [
     {
       "source": "/llms.txt",
