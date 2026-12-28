@@ -7,7 +7,7 @@
 - Name: Cleaning Services Kenya
 - Website: https://www.cleaningserviceskenya.co.ke/
 - Phone / WhatsApp: +254 740 292662
-- Coverage: 84 town pages and 15 Nairobi neighbourhood pages
+- Coverage: 84 town pages, 14 Nairobi neighbourhood pages and 1 Kiambu County area page
 - Published testimonials: 199
 - Booking: a WhatsApp or form message is an enquiry. Nothing is booked until the team confirms availability.
 
@@ -54,7 +54,7 @@ The figures below are the quote inputs already used on the service pages. They a
 
 ### Mattress cleaning
 
-- URL: https://www.cleaningserviceskenya.co.ke/sofa-cleaning/#mattress-cleaning
+- URL: https://www.cleaningserviceskenya.co.ke/mattress-cleaning/
 - Summary: Mattress cleaning on its own or with a sofa visit. Bed size and mattress count are required.
 - Quote inputs: Number of mattresses and bed sizes
 - Mattress cleaning as a standalone visit or as an add-on to sofa cleaning
@@ -63,7 +63,7 @@ The figures below are the quote inputs already used on the service pages. They a
 
 ### Deep house cleaning
 
-- URL: https://www.cleaningserviceskenya.co.ke/house-cleaning/#deep-cleaning
+- URL: https://www.cleaningserviceskenya.co.ke/deep-cleaning/
 - Summary: A heavier one-off clean of kitchens, bathrooms, skirtings and details a weekly visit may miss.
 - Quote inputs: Number of rooms, condition and type of clean
 - Bathrooms, kitchen grease, skirtings, fans and missed corners
@@ -93,7 +93,7 @@ The figures below are the quote inputs already used on the service pages. They a
 
 ### Move-in / move-out cleaning
 
-- URL: https://www.cleaningserviceskenya.co.ke/house-cleaning/#move-in-out
+- URL: https://www.cleaningserviceskenya.co.ke/move-in-move-out-cleaning/
 - Summary: Handover cleans so an empty or nearly empty home is ready for the next occupant.
 - Quote inputs: Bedroom count, furnished or empty status, and the key date
 - Move-in cleans before a tenant or owner unpacks
@@ -133,11 +133,11 @@ Cleaning Services Kenya publishes 84 town pages. Each enquiry is confirmed for t
 
 ### Central (22 towns)
 
-- [Nairobi](https://www.cleaningserviceskenya.co.ke/cleaning-services/nairobi/): Nairobi, Nairobi County, Central. Neighbourhoods named on the site: Westlands, Kilimani, Kileleshwa, Lavington, Karen, South B, South C, Runda, Kiambu Road, Nairobi CBD, Parklands, Embakasi, Kasarani, Ruaka, Nairobi West.
+- [Nairobi](https://www.cleaningserviceskenya.co.ke/cleaning-services/nairobi/): Nairobi, Nairobi County, Central. Neighbourhoods named on the site: Westlands, Kilimani, Kileleshwa, Lavington, Karen, South B, South C, Runda, Kiambu Road, Nairobi CBD, Parklands, Embakasi, Kasarani, Nairobi West.
 - [Ruiru](https://www.cleaningserviceskenya.co.ke/cleaning-services/ruiru/): Ruiru, Kiambu County, Central. Neighbourhoods named on the site: Membley, Kamakis, Mwihoko, Githurai 45.
 - [Kikuyu](https://www.cleaningserviceskenya.co.ke/cleaning-services/kikuyu/): Kikuyu, Kiambu County, Central. Neighbourhoods named on the site: Thogoto, Kinoo, Zambezi, Gikambura.
 - [Thika](https://www.cleaningserviceskenya.co.ke/cleaning-services/thika/): Thika, Kiambu County, Central. Neighbourhoods named on the site: Makongeni, Section 9, Landless, Ngoingwa.
-- [Karuri](https://www.cleaningserviceskenya.co.ke/cleaning-services/karuri/): Karuri, Kiambu County, Central. Neighbourhoods named on the site: Banana, Ndenderu.
+- [Karuri](https://www.cleaningserviceskenya.co.ke/cleaning-services/karuri/): Karuri, Kiambu County, Central. Neighbourhoods named on the site: Banana, Ndenderu, Muchatha, Gachie.
 - [Juja](https://www.cleaningserviceskenya.co.ke/cleaning-services/juja/): Juja, Kiambu County, Central. Neighbourhoods named on the site: Kalimoni, Witeithie, Gachororo.
 - [Kiambu](https://www.cleaningserviceskenya.co.ke/cleaning-services/kiambu/): Kiambu, Kiambu County, Central.
 - [Limuru](https://www.cleaningserviceskenya.co.ke/cleaning-services/limuru/): Limuru, Kiambu County, Central.
@@ -233,7 +233,7 @@ Cleaning Services Kenya publishes 84 town pages. Each enquiry is confirmed for t
 - [Maua](https://www.cleaningserviceskenya.co.ke/cleaning-services/maua/): Maua, Meru County, Eastern.
 - [Mwingi](https://www.cleaningserviceskenya.co.ke/cleaning-services/mwingi/): Mwingi, Kitui County, Eastern.
 
-### Nairobi neighbourhood pages (15)
+### Nairobi neighbourhood pages (14)
 
 - [Westlands](https://www.cleaningserviceskenya.co.ke/cleaning-services/westlands/): neighbourhood page for Westlands, Nairobi.
 - [Kilimani](https://www.cleaningserviceskenya.co.ke/cleaning-services/kilimani/): neighbourhood page for Kilimani, Nairobi.
@@ -248,8 +248,11 @@ Cleaning Services Kenya publishes 84 town pages. Each enquiry is confirmed for t
 - [Embakasi](https://www.cleaningserviceskenya.co.ke/cleaning-services/embakasi/): neighbourhood page for Embakasi, Nairobi.
 - [Parklands](https://www.cleaningserviceskenya.co.ke/cleaning-services/parklands/): neighbourhood page for Parklands, Nairobi.
 - [Kasarani](https://www.cleaningserviceskenya.co.ke/cleaning-services/kasarani/): neighbourhood page for Kasarani, Nairobi.
-- [Ruaka](https://www.cleaningserviceskenya.co.ke/cleaning-services/ruaka/): neighbourhood page for Ruaka, Nairobi.
 - [Nairobi West](https://www.cleaningserviceskenya.co.ke/cleaning-services/nairobi-west/): neighbourhood page for Nairobi West, Nairobi.
+
+### Kiambu County area pages (1)
+
+- [Ruaka](https://www.cleaningserviceskenya.co.ke/cleaning-services/ruaka/): area page for Ruaka, Kiambu County. Ruaka is listed with Karuri, not as a Nairobi neighbourhood.
 
 ## Key URLs
 
@@ -282,7 +285,11 @@ Cleaning Services Kenya publishes 84 town pages. Each enquiry is confirmed for t
 - https://www.cleaningserviceskenya.co.ke/parapet-cleaning/ — Exterior parapet wall cleaning.
 - https://www.cleaningserviceskenya.co.ke/cleaning-services/ — Directory of town location pages across Kenya.
 - https://www.cleaningserviceskenya.co.ke/cleaning-services/nairobi/ — Nairobi city cleaning page.
-- https://www.cleaningserviceskenya.co.ke/guides/ — Practical guides for fumigation, pests, upholstery and move-out cleaning.
+- https://www.cleaningserviceskenya.co.ke/mattress-cleaning/ — Mattress cleaning for stains, dust, odour and steam, on its own or with a sofa visit.
+- https://www.cleaningserviceskenya.co.ke/deep-cleaning/ — A thorough one-off deep clean for homes, distinct from routine house cleaning.
+- https://www.cleaningserviceskenya.co.ke/move-in-move-out-cleaning/ — Handover cleaning for tenants, landlords and property managers.
+- https://www.cleaningserviceskenya.co.ke/guides/ — Practical guides for fumigation, pests, upholstery, move-out cleaning and quote factors.
+- https://www.cleaningserviceskenya.co.ke/guides/cleaning-services-prices-kenya/ — What changes a cleaning quote for each service. No fixed tariff is published.
 - https://www.cleaningserviceskenya.co.ke/testimonials/ — Published client testimonials from towns across Kenya.
 - https://www.cleaningserviceskenya.co.ke/llms.txt — Short Markdown index for AI search and citation crawlers.
 - https://www.cleaningserviceskenya.co.ke/llms-full.txt — Full Markdown reference with service scopes, quote factors and locations.

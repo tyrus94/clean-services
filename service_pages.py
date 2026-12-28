@@ -13,8 +13,11 @@ from service_landing_pages import LANDING_PAGES
 from page_chrome import (
     FEATURED_TOWNS,
     IMAGE_DIMS,
+    IMG_DEEP,
     IMG_FLOOR,
     IMG_HOME,
+    IMG_MATTRESS,
+    IMG_MOVE,
     IMG_TEAM,
     IMG_WORK,
     NAIROBI_AREA_PAGES,
@@ -98,6 +101,9 @@ HUB_QUOTE_PATHS = {
     "/office-cleaning/": ("office",),
     "/fumigation/": ("fumigation",),
     "/parapet-cleaning/": ("parapet",),
+    "/mattress-cleaning/": ("mattress",),
+    "/deep-cleaning/": ("deep-house",),
+    "/move-in-move-out-cleaning/": ("move-in-out",),
 }
 
 
@@ -183,10 +189,23 @@ HELPFUL_GUIDES = {
     ],
     "/sofa-cleaning/": [
         ("/guides/how-often-to-clean-carpets-sofas-mattresses/", "How often to clean carpets, sofas and mattresses"),
+        ("/guides/cleaning-services-prices-kenya/", "What changes a cleaning quote"),
+    ],
+    "/mattress-cleaning/": [
+        ("/guides/how-often-to-clean-carpets-sofas-mattresses/", "How often to clean carpets, sofas and mattresses"),
+        ("/guides/cleaning-services-prices-kenya/", "What changes a cleaning quote"),
     ],
     "/house-cleaning/": [
         ("/guides/how-often-to-clean-carpets-sofas-mattresses/", "How often to clean carpets, sofas and mattresses"),
         ("/guides/move-out-cleaning-checklist-kenya/", "Move-out and post-construction cleaning checklist"),
+        ("/guides/cleaning-services-prices-kenya/", "What changes a cleaning quote"),
+    ],
+    "/deep-cleaning/": [
+        ("/guides/cleaning-services-prices-kenya/", "What changes a cleaning quote"),
+    ],
+    "/move-in-move-out-cleaning/": [
+        ("/guides/move-out-cleaning-checklist-kenya/", "Move-out and post-construction cleaning checklist"),
+        ("/guides/cleaning-services-prices-kenya/", "What changes a cleaning quote"),
     ],
     "/office-cleaning/": [
         ("/guides/how-to-prepare-for-fumigation/", "How to prepare for fumigation"),
@@ -362,17 +381,32 @@ def _hero(page, wa_url):
 {trust}"""
 
 
+def _table(caption, headers, rows):
+    head = "".join(f"<th>{html.escape(cell)}</th>" for cell in headers)
+    body = "".join(
+        "<tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>" for row in rows
+    )
+    cap = f"<caption>{html.escape(caption)}</caption>" if caption else ""
+    return f'<table class="guide-table">{cap}<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+
+
 def _section(sec):
     sid = f' id="{html.escape(sec["id"], quote=True)}"' if sec.get("id") else ""
     cards = _cards(sec["cards"]) if sec.get("cards") else ""
     paragraphs = sec.get("paragraphs") or []
     bullets = ""
     if sec.get("bullets"):
-        bullets = "<ul>" + "".join(f"<li>{html.escape(item)}</li>" for item in sec["bullets"]) + "</ul>"
+        bullets = "<ul>" + "".join(f"<li>{item}</li>" for item in sec["bullets"]) + "</ul>"
+    extra = ""
+    if sec.get("table"):
+        caption, headers, rows = sec["table"]
+        extra += _table(caption, headers, rows)
+    if sec.get("checklist"):
+        extra += "<ul>" + "".join(f"<li>{item}</li>" for item in sec["checklist"]) + "</ul>"
     if bullets and paragraphs:
-        copy = f"<p>{paragraphs[0]}</p>{bullets}" + "".join(f"<p>{part}</p>" for part in paragraphs[1:])
+        copy = f"<p>{paragraphs[0]}</p>{bullets}" + "".join(f"<p>{part}</p>" for part in paragraphs[1:]) + extra
     else:
-        copy = _p(paragraphs) + bullets
+        copy = _p(paragraphs) + bullets + extra
     return f"""<section class="section"{sid}>
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> {html.escape(sec["eyebrow"])}</p><h2>{sec["h2_html"]}</h2></div></div>
       <div class="copy">{copy}</div>
@@ -777,7 +811,7 @@ PAGES = [
                 "eyebrow": "MATTRESSES",
                 "h2_html": "Mattress cleaning<br><em>with the same visit.</em>",
                 "paragraphs": [
-                    "Mattress cleaning is a common add-on when the sofa is already being done, or on its own when a bed needs attention. Clients have asked us to refresh mattresses along with carpets. Tell us the bed size and how many mattresses.",
+                    "Mattress cleaning is a common add-on when the sofa is already being done, or on its own when a bed needs attention. The dedicated page is <a href=\"/mattress-cleaning/\">mattress cleaning</a>. Tell us the bed size and how many mattresses.",
                     "If the reason is bed bugs rather than stains or dust, start with <a href=\"/fumigation/\">fumigation</a> and mention the mattress. A clean and a pest treatment solve different problems, and we will quote the one you actually need.",
                     "Sofa cleaning prices in Kenya follow the seats, the material and the staining. A mattress adds its own line. We send the figure after we have those details. Nothing on this page is a fixed tariff.",
                 ],
@@ -905,7 +939,7 @@ PAGES = [
                 "eyebrow": "DEEP CLEANING",
                 "h2_html": "When the house needs<br><em>more than upkeep.</em>",
                 "paragraphs": [
-                    "A deep clean is a heavier reset. Bathrooms, kitchen grease, skirtings, fans and the corners a quick tidy misses. Ask us to include inside cupboards if that is what you want. We will only open storage you have asked us to open.",
+                    "A deep clean is a heavier reset. Bathrooms, kitchen grease, skirtings, fans and the corners a quick tidy misses. The full brief is on <a href=\"/deep-cleaning/\">deep cleaning</a>. Ask us to include inside cupboards if that is what you want. We will only open storage you have asked us to open.",
                     "It suits a home before visitors, a place that has gone a long time between cleans, or a handover that needs more than a surface wipe. Deep cleaning is still a house-cleaning enquiry. Name it in the form so the quote matches.",
                     "If painters or builders have just left, say so. A <a href=\"/post-construction-cleaning/\">post-construction cleaning</a> visit, with dust, paint flecks and residue, is heavier than a lived-in deep clean and is quoted as its own job.",
                 ],
@@ -915,7 +949,7 @@ PAGES = [
                 "eyebrow": "MOVE-IN AND MOVE-OUT",
                 "h2_html": "A clear house<br><em>when the keys change.</em>",
                 "paragraphs": [
-                    "Landlords and tenants use move-in and move-out cleaning so an empty or nearly empty home is ready for the next person. Tell us the bedroom count, whether it is furnished, and the date the keys change.",
+                    "Landlords and tenants use move-in and move-out cleaning so an empty or nearly empty home is ready for the next person. See <a href=\"/move-in-move-out-cleaning/\">move-in and move-out cleaning</a> for the handover brief. Tell us the bedroom count, whether it is furnished, and the date the keys change.",
                     "Tile, terrazzo and wood floors are part of a house clean. Fitted carpets are better booked with <a href=\"/carpet-cleaning/\">carpet cleaning</a>, and fabric sofas with <a href=\"/sofa-cleaning/\">sofa cleaning</a>. Pests are a <a href=\"/fumigation/\">fumigation</a> enquiry. Mention them together if you want one conversation and separate lines on the quote.",
                     "Buildings can also request <a href=\"/parapet-cleaning/\">parapet cleaning</a> for balcony fronts and roof edges.",
                     "How much house cleaning costs in Nairobi, or anywhere else we visit, depends on rooms, condition and the type of clean. Send those three and we reply with a figure. This page does not publish a price list.",
@@ -1013,6 +1047,10 @@ PAGES = [
 ]
 
 PAGES.extend(LANDING_PAGES)
+
+from extra_service_pages import EXTRA_PAGES  # noqa: E402
+
+PAGES.extend(EXTRA_PAGES)
 
 from pest_pages import PEST_PAGES  # noqa: E402
 

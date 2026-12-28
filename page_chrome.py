@@ -23,11 +23,19 @@ IMG_FLOOR = "/Assets/floor.webp"
 IMG_HOME = "/Assets/home.webp"
 IMG_WORK = "/Assets/work.webp"
 IMG_TEAM = "/Assets/team.webp"
+IMG_MATTRESS = "/Assets/mattress.webp"
+IMG_DEEP = "/Assets/deep-clean.webp"
+IMG_MOVE = "/Assets/move-clean.webp"
+IMG_QUOTE = "/Assets/quote-notes.webp"
 IMAGE_DIMS = {
     IMG_FLOOR: (1400, 933),
     IMG_HOME: (1000, 1500),
     IMG_WORK: (1400, 915),
     IMG_TEAM: (1000, 1500),
+    IMG_MATTRESS: (1400, 933),
+    IMG_DEEP: (1000, 1500),
+    IMG_MOVE: (1400, 933),
+    IMG_QUOTE: (1400, 927),
 }
 OG_IMAGE = f"{SITE_URL}/Assets/og.jpg"
 OG_IMAGE_WIDTH = 1200
@@ -60,8 +68,14 @@ NAIROBI_AREA_PAGES = [
     ("embakasi", "Embakasi"),
     ("parklands", "Parklands"),
     ("kasarani", "Kasarani"),
-    ("ruaka", "Ruaka"),
     ("nairobi-west", "Nairobi West"),
+]
+
+# Hand-written Kiambu County area pages at /cleaning-services/<slug>/.
+# Not rows in towns.csv. Kept out of NAIROBI_AREA_PAGES, protected from town
+# regen, and listed under Kiambu County in the directory and sitemap.
+KIAMBU_AREA_PAGES = [
+    ("ruaka", "Ruaka"),
 ]
 
 
@@ -100,6 +114,7 @@ FORM_SERVICES = [
     "Office cleaning",
     "Deep cleaning",
     "Move-in / move-out cleaning",
+    "Mattress cleaning",
     "Regular maintenance cleaning",
     "Fumigation & pest control",
     "Carpet cleaning",

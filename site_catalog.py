@@ -41,7 +41,7 @@ CORE_SERVICES = [
     {
         "id": "mattress",
         "name": "Mattress cleaning",
-        "path": "/sofa-cleaning/#mattress-cleaning",
+        "path": "/mattress-cleaning/",
         "summary": "Mattress cleaning on its own or with a sofa visit. Bed size and mattress count are required.",
         "scope": [
             "Mattress cleaning as a standalone visit or as an add-on to sofa cleaning",
@@ -54,7 +54,7 @@ CORE_SERVICES = [
     {
         "id": "deep-house",
         "name": "Deep house cleaning",
-        "path": "/house-cleaning/#deep-cleaning",
+        "path": "/deep-cleaning/",
         "summary": "A heavier one-off clean of kitchens, bathrooms, skirtings and details a weekly visit may miss.",
         "scope": [
             "Bathrooms, kitchen grease, skirtings, fans and missed corners",
@@ -96,7 +96,7 @@ CORE_SERVICES = [
     {
         "id": "move-in-out",
         "name": "Move-in / move-out cleaning",
-        "path": "/house-cleaning/#move-in-out",
+        "path": "/move-in-move-out-cleaning/",
         "summary": "Handover cleans so an empty or nearly empty home is ready for the next occupant.",
         "scope": [
             "Move-in cleans before a tenant or owner unpacks",
@@ -181,7 +181,11 @@ KEY_URLS = [
     ("/parapet-cleaning/", "Exterior parapet wall cleaning."),
     ("/cleaning-services/", "Directory of town location pages across Kenya."),
     ("/cleaning-services/nairobi/", "Nairobi city cleaning page."),
-    ("/guides/", "Practical guides for fumigation, pests, upholstery and move-out cleaning."),
+    ("/mattress-cleaning/", "Mattress cleaning for stains, dust, odour and steam, on its own or with a sofa visit."),
+    ("/deep-cleaning/", "A thorough one-off deep clean for homes, distinct from routine house cleaning."),
+    ("/move-in-move-out-cleaning/", "Handover cleaning for tenants, landlords and property managers."),
+    ("/guides/", "Practical guides for fumigation, pests, upholstery, move-out cleaning and quote factors."),
+    ("/guides/cleaning-services-prices-kenya/", "What changes a cleaning quote for each service. No fixed tariff is published."),
     ("/testimonials/", "Published client testimonials from towns across Kenya."),
     ("/llms.txt", "Short Markdown index for AI search and citation crawlers."),
     ("/llms-full.txt", "Full Markdown reference with service scopes, quote factors and locations."),
