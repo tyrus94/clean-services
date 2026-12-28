@@ -175,7 +175,7 @@ def render_llms_full_txt(base_dir: Path | None = None) -> str:
         "",
         QUOTE_POLICY,
         "",
-        "The figures below are the quote inputs already used on the service pages. They are not KES amounts.",
+        "The details below are the quote inputs already used on the service pages.",
         "",
         "| Service | What to send | What the quote follows | Published KES tariff |",
         "| --- | --- | --- | --- |",

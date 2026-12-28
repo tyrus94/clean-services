@@ -22,7 +22,7 @@ CORE_SERVICES = [
             "On-site cleaning in the living room; furniture is not taken to a shop",
         ],
         "quote_inputs": "Seat count, material (fabric or leather) and staining",
-        "quote_note": "A mattress adds its own line. Photos help. No single sofa price is published.",
+        "quote_note": "A mattress adds its own line. Photos help.",
     },
     {
         "id": "carpet",
@@ -36,7 +36,7 @@ CORE_SERVICES = [
             "Move-in carpet cleans that can be paired with a house clean",
         ],
         "quote_inputs": "Area, soil level and any stain work",
-        "quote_note": "Fibre type (wool, polypropylene or blend) changes how the carpet takes water. No rate card is published.",
+        "quote_note": "Fibre type (wool, polypropylene or blend) changes how the carpet takes water.",
     },
     {
         "id": "mattress",
@@ -49,7 +49,7 @@ CORE_SERVICES = [
             "Stain, dust and odour refresh; bed-bug cases start as a fumigation enquiry",
         ],
         "quote_inputs": "Number of mattresses and bed sizes",
-        "quote_note": "Quoted as its own line. No mattress tariff is published.",
+        "quote_note": "Quoted as its own line. Send the bed size and the number of mattresses.",
     },
     {
         "id": "deep-house",
@@ -63,7 +63,7 @@ CORE_SERVICES = [
             "Distinct from post-construction cleaning after painters or builders",
         ],
         "quote_inputs": "Number of rooms, condition and type of clean",
-        "quote_note": "Deep cleaning is still a house-cleaning enquiry. No flat house-cleaning price is published.",
+        "quote_note": "Deep cleaning is still a house-cleaning enquiry. Send rooms, condition and the type of clean.",
     },
     {
         "id": "office",
@@ -77,7 +77,7 @@ CORE_SERVICES = [
             "Carpet, parapet or fumigation quoted as separate lines when requested",
         ],
         "quote_inputs": "Floor area, number of washrooms and visits per week",
-        "quote_note": "A one-room shop is a different quote from a full floor. No printed office tariff is published.",
+        "quote_note": "A one-room shop is a different quote from a full floor.",
     },
     {
         "id": "post-construction",
@@ -105,7 +105,7 @@ CORE_SERVICES = [
             "Carpets, sofas and pests named separately when those jobs are also needed",
         ],
         "quote_inputs": "Bedroom count, furnished or empty status, and the key date",
-        "quote_note": "Quoted as a house-cleaning job. No move-out tariff is published.",
+        "quote_note": "Quoted as a house-cleaning job. Send bedrooms, furnishing and the key date.",
     },
 ]
 
@@ -122,7 +122,7 @@ OTHER_SERVICES = [
             "Apartments, family houses and rentals",
         ],
         "quote_inputs": "Number of rooms, condition and type of clean",
-        "quote_note": "Cupboards and inside the oven are included when requested. No flat house-cleaning price is published.",
+        "quote_note": "Cupboards and inside the oven are included when requested. Send rooms, condition and the type of clean.",
     },
     {
         "id": "fumigation",
@@ -135,7 +135,7 @@ OTHER_SERVICES = [
             "Homes, offices, shops and restaurants, booked separately from an ordinary clean",
         ],
         "quote_inputs": "Number of rooms, the pest, how heavy the problem is, and whether a follow-up is wanted",
-        "quote_note": "No flat fumigation rate is published. Machines are not sold.",
+        "quote_note": "Send the rooms, the pest and how heavy the problem is. Machines are not sold.",
     },
     {
         "id": "parapet",
@@ -147,7 +147,7 @@ OTHER_SERVICES = [
             "Access planning with the resident or building manager",
         ],
         "quote_inputs": "Area, height and access",
-        "quote_note": "No flat national parapet fee is published.",
+        "quote_note": "Send the area, the height and how the wall can be reached.",
     },
 ]
 
@@ -205,8 +205,8 @@ AI_CRAWLERS = [
 INDEXNOW_KEY = "2aa2b1395d2819471b263828252b27a6"
 
 QUOTE_POLICY = (
-    "Cleaning Services Kenya does not publish a KES price list or a flat national tariff. "
-    "Each quote is confirmed after the property details for that service are known. "
+    "Each quote depends on the property details for that service, such as rooms, seats, "
+    "floor area, condition and access. Send these on WhatsApp and our team will confirm your quote. "
     "Call or WhatsApp +254 740 292662."
 )
 

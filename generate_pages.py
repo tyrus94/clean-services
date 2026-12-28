@@ -721,8 +721,31 @@ LOC_INTRO = (
     '<a href="/cleaning-services/nakuru/">Nakuru</a>, '
     '<a href="/cleaning-services/eldoret/">Eldoret</a>, '
     '<a href="/cleaning-services/thika/">Thika</a> '
-    "and over 80 towns. Choose yours below.</p>"
+    'and over 80 towns. Choose yours below, or open the '
+    '<a href="/cleaning-services/">cleaning services locations hub</a>.</p>'
 )
+HOME_TOWN_LINKS = (
+    ("nairobi", "Nairobi"),
+    ("mombasa", "Mombasa"),
+    ("kisumu", "Kisumu"),
+    ("nakuru", "Nakuru"),
+    ("eldoret", "Eldoret"),
+)
+HOME_COVERAGE_COPY = (
+    "Cleaning Services Kenya is a cleaning company serving homes and businesses in Kenya, "
+    "with enquiries taken in "
+    + ", ".join(
+        f'<a href="/cleaning-services/{slug}/">{name}</a>'
+        for slug, name in HOME_TOWN_LINKS[:-1]
+    )
+    + f' and <a href="/cleaning-services/{HOME_TOWN_LINKS[-1][0]}/">{HOME_TOWN_LINKS[-1][1]}</a>'
+    + " and towns across the country."
+)
+HOME_PAGE_LINK = (
+    'For cleaning services across Kenya, start at the '
+    '<a href="/">Cleaning Services Kenya homepage</a>.'
+)
+STRONG_TOWN_SLUGS = ("nairobi", "mombasa", "eldoret", "kisumu", "thika")
 LOC_SECTION = (
     '    <section class="section locations-section" id="locations">\n'
     '      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> OUR LOCATIONS</p>'
@@ -763,11 +786,17 @@ def sync_locations_copy(page: str, town_count: int) -> str:
             'Use "Towns Across Kenya" instead.'
         )
     page = page.replace("<h2>Find cleaning in<br><em>your town.</em></h2>", LOC_H2)
+    page = re.sub(
+        r'<p class="section-intro(?: area-links)?">Cleaning Services Kenya takes enquiries in .*?</p>',
+        LOC_INTRO,
+        page,
+        count=1,
+    )
     page = page.replace(
         '<p class="section-intro">Choose your town to enquire about residential or commercial cleaning. Availability is confirmed individually.</p>',
         LOC_INTRO,
     )
-    if LOC_H2 not in page or "over 80 towns" not in page:
+    if LOC_H2 not in page or "over 80 towns" not in page or "cleaning services locations hub" not in page:
         raise SystemExit("Homepage locations heading was not updated.")
     return page
 
@@ -803,7 +832,7 @@ def update_homepage(town_rows, testimonials):
             '    <section class="section" id="nairobi-areas">\n'
             '      <div class="section-heading">\n'
             '        <div><p class="eyebrow"><span class="eyebrow-line"></span> NAIROBI NEIGHBOURHOODS</p><h2>Areas we serve<br><em>in Nairobi.</em></h2></div>\n'
-            '        <p class="section-intro">These neighbourhoods have their own pages. The Nairobi city page still covers the city as a whole. If your estate is not listed, name it when you enquire and we will confirm we can reach it.</p>\n'
+            '        <p class="section-intro">These neighbourhoods have their own pages. The Nairobi city page still covers the city as a whole. If your estate is not listed, name it when you enquire and we will confirm we can reach it. See our <a href="/cleaning-services/nairobi/">cleaning services in Nairobi</a> page for neighbourhood coverage.</p>\n'
             '      </div>\n'
             f'      <ul class="area-chips area-links">{area_chips}</ul>\n'
             '    </section>\n'
@@ -816,6 +845,7 @@ def update_homepage(town_rows, testimonials):
         page,
         count=1,
     )
+    page = sync_home_seo(page)
     if "<html lang=\"en\">" in page:
         page = page.replace("<html lang=\"en\">", "<html lang=\"en-KE\">", 1)
     page = upsert_home_schema(page, town_rows)
@@ -834,6 +864,47 @@ def update_homepage(town_rows, testimonials):
     return True, True
 
 
+def sync_home_seo(page: str) -> str:
+    """Keep homepage SEO headings and national copy stable across regenerations."""
+    replacements = [
+        (
+            "<h2>Every space deserves<br><em>a little extra care.</em></h2>",
+            "<h2>House, office, carpet, sofa<br><em>and fumigation services.</em></h2>",
+        ),
+        (
+            "<h2>Good care, wherever<br><em>you call home.</em></h2>",
+            "<h2>Cleaning services in Kenya<br><em>for homes and businesses.</em></h2>",
+        ),
+        (
+            "<p>Cleaning Services Kenya is here for homes and businesses across Kenya. Get in touch to confirm availability in your area and discuss the right service for your space.</p>",
+            f"<p>{HOME_COVERAGE_COPY}</p>",
+        ),
+    ]
+    for old, new in replacements:
+        if old in page:
+            page = page.replace(old, new, 1)
+        elif new not in page:
+            raise SystemExit(f"Homepage SEO copy is missing both the old and new text: {old[:80]}")
+    if HOME_COVERAGE_COPY not in page:
+        raise SystemExit("Homepage coverage copy was not applied.")
+    if 'href="/cleaning-services/">cleaning services locations hub</a>' not in page:
+        raise SystemExit("Homepage locations section is missing the locations hub link.")
+    return page
+
+
+def add_homepage_link(page: str) -> str:
+    if HOME_PAGE_LINK in page:
+        return page
+    needle = '<p class="hero-description">'
+    if needle not in page:
+        raise SystemExit("Cannot place the homepage link: hero description is missing.")
+    return page.replace(
+        needle,
+        f'<p class="hero-description">{HOME_PAGE_LINK}</p>\n        {needle}',
+        1,
+    )
+
+
 def home_faqs(town_count: int):
     area_count = len(__import__("page_chrome").NAIROBI_AREA_PAGES)
     return [
@@ -847,7 +918,7 @@ def home_faqs(town_count: int):
         ),
         (
             "How much does cleaning cost in Kenya?",
-            "No KES tariff is published on this site. The quote follows the property details for that service, such as rooms, seats, floor area, condition and access. Call or WhatsApp +254 740 292662.",
+            "Each quote depends on the property details for that service, such as rooms, seats, floor area, condition and access. Send these on WhatsApp and our team will confirm your quote.",
         ),
         (
             "How do I book a clean?",
@@ -905,9 +976,9 @@ def home_reference_html(town_count: int) -> str:
         "<!-- CITE:START -->\n"
         '    <section class="section" id="service-reference">\n'
         '      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> SERVICE REFERENCE</p>'
-        "<h2>What each core service<br><em>covers, and how quotes work.</em></h2></div>"
+        "<h2>What to tell us<br><em>for a cleaning quote.</em></h2></div>"
         f'<p class="section-intro">{html.escape(QUOTE_POLICY)}</p></div>\n'
-        '      <table class="guide-table"><caption>Quote inputs used on this site. No KES tariff is published.</caption>'
+        '      <table class="guide-table"><caption>Send these details for each service. The quote follows the property in front of us.</caption>'
         "<thead><tr><th>Service</th><th>What to send</th><th>Quote note</th></tr></thead>"
         f"<tbody>{rows}</tbody></table>\n"
         f'      <p class="section-intro">{town_count} town pages and {len(__import__("page_chrome").NAIROBI_AREA_PAGES)} Nairobi neighbourhood pages are listed on this site.</p>\n'
@@ -1254,6 +1325,8 @@ def main():
         page = add_city_service_links(page, slug)
         dest = OUTPUT_DIR / slug / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
+        if slug in STRONG_TOWN_SLUGS:
+            page = add_homepage_link(page)
         dest.write_text(page, encoding="utf-8")
         index_cards.append((town, county, slug))
 
@@ -1274,6 +1347,7 @@ def main():
     body = (
         '<p class="eyebrow">OUR LOCATIONS</p><h1>Cleaning service locations across Kenya</h1>'
         '<p>Choose a town to enquire about residential or commercial cleaning. Service availability is confirmed individually.</p>'
+        f'<p>{HOME_PAGE_LINK}</p>'
         '<div class="areas-block"><h2>Services</h2>'
         f'<ul class="area-chips area-links">{service_chips}</ul></div>'
         '<div class="areas-block"><h2>Areas we serve in Nairobi</h2>'

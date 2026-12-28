@@ -43,7 +43,8 @@ class AiSearchLayerTests(unittest.TestCase):
         self.assertIn("/deep-cleaning/", short)
         self.assertIn("/move-in-move-out-cleaning/", short)
         self.assertIn("/guides/cleaning-services-prices-kenya/", short)
-        self.assertIn("Quote inputs", full)
+        self.assertIn("quote inputs", full)
+        self.assertIn("Each quote depends on the property details", full)
         self.assertIn("Not published; quoted per property", full)
         self.assertIn("Westlands", full)
         self.assertIn("Mwingi", full)
@@ -67,7 +68,8 @@ class AiSearchLayerTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="faq"', html)
         self.assertIn("guide-table", html)
-        self.assertIn("No KES tariff is published", html)
+        self.assertIn("What to tell us", html)
+        self.assertIn("Each quote depends on the property details", html)
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
         graph = None
         for raw in blocks:
@@ -83,7 +85,7 @@ class AiSearchLayerTests(unittest.TestCase):
         self.assertEqual(types["FAQPage"]["@id"], f"{SITE}/#faq")
         self.assertEqual(types["FAQPage"]["isPartOf"]["@id"], WEBSITE_ID)
         answer = types["FAQPage"]["mainEntity"][2]["acceptedAnswer"]["text"]
-        self.assertTrue(answer.startswith("No KES tariff"))
+        self.assertTrue(answer.startswith("Each quote depends on the property details"))
 
     def test_service_page_quote_table_and_linked_schema(self):
         html = (ROOT / "sofa-cleaning" / "index.html").read_text(encoding="utf-8")
