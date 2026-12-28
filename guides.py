@@ -16,6 +16,7 @@ from page_chrome import (
     IMAGE_DIMS,
     IMG_FLOOR,
     IMG_HOME,
+    IMG_QUOTE,
     IMG_TEAM,
     IMG_WORK,
     OG_IMAGE,
@@ -39,7 +40,7 @@ BRAND = "Cleaning Services Kenya"
 INDEX_TITLE = "Cleaning & Fumigation Guides | Cleaning Services Kenya"
 INDEX_DESCRIPTION = (
     "Practical guides for Kenyan homes and offices: preparing for fumigation, "
-    "bed bugs, carpet and sofa care, and move-out cleaning checklists."
+    "bed bugs, carpet and sofa care, move-out checklists and what changes a quote."
 )
 
 
@@ -113,7 +114,7 @@ def _hero(guide):
         {crumbs}
         <p class="eyebrow"><span class="eyebrow-line"></span> {html.escape(guide["eyebrow"])}</p>
         <h1>{html.escape(guide["h1"])}</h1>
-        <p class="guide-byline">By {BRAND} · Updated {UPDATED_VISIBLE}</p>
+        <p class="guide-byline">By {BRAND}{'' if guide.get("hide_date") else " · Updated " + UPDATED_VISIBLE}</p>
         <p class="hero-description">{html.escape(guide["lead"])}</p>
         <div class="hero-actions">
           <a class="button" href="#booking">Request a quote <span>↗</span></a>
@@ -331,8 +332,8 @@ def render_index() -> str:
       </div>
     </section>
     <section class="section guide-index" id="guides">
-      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> START HERE</p><h2>Four guides for<br><em>Kenyan homes.</em></h2></div>
-      <p class="section-intro">Homes and workplaces in Kenya deal with red-soil dust, rainy-season mud, and pests that travel through flats and shared drains. These guides explain how to prepare for fumigation, what to do about bed bugs and cockroaches, how often to clean carpets and sofas, and how to hand a house over.</p></div>
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> START HERE</p><h2>Five guides for<br><em>Kenyan homes.</em></h2></div>
+      <p class="section-intro">Homes and workplaces in Kenya deal with red-soil dust, rainy-season mud, and pests that travel through flats and shared drains. These guides explain how to prepare for fumigation, what to do about bed bugs and cockroaches, how often to clean carpets and sofas, how to hand a house over, and what changes a cleaning quote.</p></div>
       <div class="service-grid">{"".join(cards)}</div>
     </section>
     <section class="coverage">
@@ -1370,6 +1371,199 @@ GUIDES = [
             "/cleaning-services/ruiru/",
             "/cleaning-services/juja/",
             "/cleaning-services/mombasa/",
+        ],
+    },
+    {
+        "slug": "cleaning-services-prices-kenya",
+        "path": "/guides/cleaning-services-prices-kenya/",
+        "crumb": "Cleaning prices in Kenya",
+        "title": "Cleaning Prices in Kenya | What Changes a Quote",
+        "description": "What changes a cleaning quote in Kenya: rooms, condition, access and extras. No fixed tariff is published. Call or WhatsApp +254 740 292662.",
+        "h1": "Cleaning prices in Kenya: what changes the cost of each service",
+        "eyebrow": "QUOTE FACTORS",
+        "summary": "What to send for each service, and why two homes in the same town can receive different quotes.",
+        "lead": "This guide explains what drives a quote. It does not publish a tariff, because the site quotes each property after the details are known.",
+        "image": IMG_QUOTE,
+        "image_alt": "Hands working through figures on a printed sheet beside a laptop and notebook",
+        "about": "Cleaning quote factors",
+        "form_service": "Other / not sure yet",
+        "whatsapp_text": "Hello Cleaning Services Kenya, I would like a cleaning quote and I can send the property details.",
+        "booking_intro": _BOOKING,
+        "cta_em": "a quote for your property?",
+        "hide_date": True,
+        "intro": [
+            "People search for cleaning prices in Kenya because they want a number before they call. Cleaning Services Kenya does not publish a national tariff. A bedsitter and a family house are not the same job, and a dusty handover is not the same job as a weekly tidy.",
+            "What we can publish is the list of details that change the quote for each service. Send those details on WhatsApp or by phone, and the reply is for that property. A figure copied from another house will not match yours.",
+        ],
+        "toc": [
+            ("why-no-tariff", "Why this site has no price list"),
+            ("house-quotes", "House, deep and handover cleans"),
+            ("soft-furnishings", "Carpets, sofas and mattresses"),
+            ("other-services", "Offices, parapets, fumigation and after building work"),
+            ("what-to-send", "What to send with the enquiry"),
+            ("faqs", "FAQs"),
+        ],
+        "sections": [
+            {
+                "id": "why-no-tariff",
+                "h2": "Why this site has no price list",
+                "blocks": [
+                    ("p", [
+                        "A printed list looks simple, then fails on the first real house. One kitchen has light dust. Another has grease on the splashback and inside the oven. One sofa is a two-seater in fabric. Another is a leather 7-seater with stained cushions. The time is different, so the quote is different.",
+                    ]),
+                    ("p", [
+                        "Town and access also matter. A walk-up flat, a gated estate and a house at the edge of town are not the same visit. We confirm we can reach the address before a booking is agreed. The phone and WhatsApp line is +254 740 292662.",
+                    ]),
+                    ("p", [
+                        "If a page on this site talks about cost, it is talking about those inputs. It is not hiding a tariff further down. Ask for the quote after you have described the property.",
+                    ]),
+                    ("p", [
+                        "Photos save a second round of messages. A stain on a mattress, a greasy cooker, or dust left by builders tells us more than the word dirty. Send the photos with the town and the service, and the reply can be about that property rather than a guess.",
+                    ]),
+                    ("p", [
+                        "A WhatsApp enquiry is not a confirmed booking. We reply with whether that address can be served and what the quote covers. You then decide. Nothing on this guide is a figure you can treat as the price for your home.",
+                    ]),
+                ],
+            },
+            {
+                "id": "house-quotes",
+                "h2": "House, deep and handover cleans",
+                "blocks": [
+                    ("p", [
+                        "Regular <a href=\"/house-cleaning/\">house cleaning</a> follows the rooms you name, how the home is kept, and whether you want a one-off or a repeating visit. Cupboards and the inside of the oven are included when you ask for them.",
+                    ]),
+                    ("p", [
+                        "<a href=\"/deep-cleaning/\">Deep cleaning</a> is a heavier one-off. Grease, bathrooms, skirtings, fans and missed corners take longer than a weekly visit of the same rooms. Say if the house has gone a long time between cleans.",
+                    ]),
+                    ("p", [
+                        "<a href=\"/move-in-move-out-cleaning/\">Move-in and move-out cleaning</a> follows the bedroom count, whether the home is empty or furnished, and the key date. An empty flat and a furnished maisonette are different handovers. The <a href=\"/guides/move-out-cleaning-checklist-kenya/\">move-out cleaning checklist</a> helps you list the rooms before you enquire.",
+                    ]),
+                    ("table", (
+                        "House-cleaning quote inputs. These are not prices.",
+                        ["Service", "What changes the quote"],
+                        [
+                            ["Regular house cleaning", "Rooms, condition, and whether the visit repeats"],
+                            ["Deep cleaning", "Rooms, condition, and extras such as inside the oven"],
+                            ["Move-in or move-out", "Bedrooms, empty or furnished, and the key date"],
+                        ],
+                    )),
+                    ("p", [
+                        "A regular visit and a deep clean of the same three-bedroom house are different quotes because the deep clean spends longer on grease, bathrooms and details. Say which one you want in the first message. If you are not sure, describe the rooms and we will say which brief fits.",
+                    ]),
+                    ("p", [
+                        "Handover cleans also change when the house is still full of furniture. Empty rooms let the team reach floors, cupboard floors and the space behind appliances. A furnished flat can still be cleaned, but say so, because the time is not the same.",
+                    ]),
+                ],
+            },
+            {
+                "id": "soft-furnishings",
+                "h2": "Carpets, sofas and mattresses",
+                "blocks": [
+                    ("p", [
+                        "<a href=\"/carpet-cleaning/\">Carpet cleaning</a> follows the area, how soiled the carpet is, and any stain work. Fibre type matters if you know it, because wool and polypropylene take water differently. A stair runner is not the same as one bedroom.",
+                    ]),
+                    ("p", [
+                        "<a href=\"/sofa-cleaning/\">Sofa cleaning</a> follows the seat count, the material and the staining. Leather is quoted apart from fabric. A 7-seater is not a two-seater. Count the seats, including the ones that look clean.",
+                    ]),
+                    ("p", [
+                        "<a href=\"/mattress-cleaning/\">Mattress cleaning</a> follows the number of mattresses and the bed sizes. A stain, an odour or a request for steam can add time. Bed bugs are a fumigation enquiry, not a mattress-clean line.",
+                    ]),
+                    ("table", (
+                        "Soft-furnishing quote inputs. These are not prices.",
+                        ["Service", "What to send"],
+                        [
+                            ["Carpet cleaning", "Rooms or rug size, soil level, stains, fibre if known"],
+                            ["Sofa cleaning", "Seat count, fabric or leather, stains"],
+                            ["Mattress cleaning", "Number of mattresses, bed sizes, stains or odour"],
+                        ],
+                    )),
+                    ("p", [
+                        "These jobs can share a visit, but they stay separate lines. A sofa quote does not silently include the mattress, and a carpet quote does not include the sofa in the same room. Name each piece so the reply lists what is covered.",
+                    ]),
+                    ("p", [
+                        "The guide on <a href=\"/guides/how-often-to-clean-carpets-sofas-mattresses/\">how often to clean carpets, sofas and mattresses</a> helps you decide whether the piece needs a clean now. It does not set a price. The quote still follows the piece in front of us.",
+                    ]),
+                ],
+            },
+            {
+                "id": "other-services",
+                "h2": "Offices, parapets, fumigation and after building work",
+                "blocks": [
+                    ("p", [
+                        "<a href=\"/office-cleaning/\">Office cleaning</a> follows floor area, the number of washrooms and how many visits you want. A one-room shop is a different quote from a full floor. Say whether the clean should happen when the office is empty.",
+                    ]),
+                    ("p", [
+                        "<a href=\"/parapet-cleaning/\">Parapet cleaning</a> follows the area, the height and the access. Photos from the ground help. Shared walls often need the building's permission.",
+                    ]),
+                    ("p", [
+                        "<a href=\"/fumigation/\">Fumigation</a> follows the rooms, the pest, how heavy the problem is, and whether a follow-up is wanted. It is booked apart from an ordinary clean.",
+                    ]),
+                    ("p", [
+                        "<a href=\"/post-construction-cleaning/\">Post-construction cleaning</a> follows the property size, how much residue the builders left, and access. Photos of the dustiest room, the glass and the sanitary ware help. Carpet dust is an extra line.",
+                    ]),
+                    ("table", (
+                        "Other services and the details that change the quote.",
+                        ["Service", "What changes the quote"],
+                        [
+                            ["Office cleaning", "Floor area, washrooms, visits per week"],
+                            ["Parapet cleaning", "Area, height and access"],
+                            ["Fumigation", "Rooms, pest, how heavy the problem is"],
+                            ["Post-construction cleaning", "Size, residue left, access"],
+                        ],
+                    )),
+                ],
+            },
+            {
+                "id": "what-to-send",
+                "h2": "What to send with the enquiry",
+                "blocks": [
+                    ("p", [
+                        "A useful message names the town, the service and the property. Photos help for stains, parapets and building dust. A preferred date is useful, and it is not a booking until we confirm we can come.",
+                    ]),
+                    ("ul", [
+                        "The town and the estate or road.",
+                        "The service: house, deep, handover, carpet, sofa, mattress, office, parapet, fumigation or after building work.",
+                        "The size: rooms, seats, mattresses, floor area or height.",
+                        "The condition: kept up, heavily soiled, empty, furnished, or left by builders.",
+                        "Access notes: gate, lift, who will be home, and whether the office must be empty.",
+                    ]),
+                    ("cta", "Send those details and we will quote that property. There is no tariff to look up on this page."),
+                    ("p", [
+                        "In Nairobi, you can also start from <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a> or the <a href=\"/cleaning-services/nairobi/\">Nairobi</a> page. Outside Nairobi, open the town page or write the town in the form.",
+                    ]),
+                    ("p", [
+                        "If two services are needed, send both in one message and ask for separate lines. A handover clean plus carpet cleaning is a common pair. Fumigation is discussed on its own, because the pest and the rooms change that quote.",
+                    ]),
+                    ("p", [
+                        "Keep the first message short and specific. Town, service, size and condition are enough to start. We will ask for a photo or an access note if the quote cannot be finished without it.",
+                    ]),
+                ],
+            },
+        ],
+        "faqs": [
+            ("Do you publish cleaning prices in Kenya?", "No. Each quote is confirmed after the property details for that service are known. Call or WhatsApp +254 740 292662."),
+            ("Why can two homes in the same town get different quotes?", "Rooms, condition, access and extras change the time. A kept-up flat and a handover that has been left are not the same job."),
+            ("What should I send for a house-cleaning quote?", "The town, the number of rooms, the condition and whether you want regular, deep or handover cleaning."),
+            ("What changes a sofa or mattress quote?", "Sofa quotes follow seats, material and staining. Mattress quotes follow the number of mattresses and the bed sizes."),
+            ("Does the town change the quote?", "The town decides whether we can reach you. Access, such as a gate, a walk-up or a distant estate, is part of planning the visit."),
+            ("How do I get a figure for my property?", "Send the details on this page by phone or WhatsApp. Nothing is booked until availability is confirmed."),
+        ],
+        "required_links": [
+            ("/house-cleaning/", "house cleaning"),
+            ("/deep-cleaning/", "Deep cleaning"),
+            ("/move-in-move-out-cleaning/", "Move-in and move-out cleaning"),
+            ("/guides/move-out-cleaning-checklist-kenya/", "move-out cleaning checklist"),
+            ("/carpet-cleaning/", "Carpet cleaning"),
+            ("/sofa-cleaning/", "Sofa cleaning"),
+            ("/mattress-cleaning/", "Mattress cleaning"),
+            ("/office-cleaning/", "Office cleaning"),
+            ("/parapet-cleaning/", "Parapet cleaning"),
+            ("/fumigation/", "Fumigation"),
+            ("/post-construction-cleaning/", "Post-construction cleaning"),
+            ("/house-cleaning/nairobi/", "house cleaning in Nairobi"),
+        ],
+        "required_hrefs": [
+            "/cleaning-services/nairobi/",
         ],
     },
 ]

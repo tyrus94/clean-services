@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-from page_chrome import NAIROBI_AREA_PAGES, PHONE_DISPLAY, SITE_URL
+from page_chrome import KIAMBU_AREA_PAGES, NAIROBI_AREA_PAGES, PHONE_DISPLAY, SITE_URL
 from site_catalog import (
     CORE_SERVICES,
     KEY_URLS,
@@ -96,6 +96,7 @@ def render_llms_txt(base_dir: Path | None = None) -> str:
     towns = _towns(base_dir)
     town_count = len(towns)
     area_count = len(NAIROBI_AREA_PAGES)
+    kiambu_count = len(KIAMBU_AREA_PAGES)
     lines = [
         f"# {SITE_NAME}",
         "",
@@ -121,6 +122,7 @@ def render_llms_txt(base_dir: Path | None = None) -> str:
             "",
             f"- [{town_count} town pages]({_abs('/cleaning-services/')}): location directory covering Central, Coast, Rift Valley, Western, South Rift and Eastern Kenya.",
             f"- [Nairobi neighbourhoods]({_abs('/cleaning-services/nairobi/')}): {area_count} neighbourhood pages, including Westlands, Kilimani, Karen and Embakasi.",
+            f"- [Ruaka]({_abs('/cleaning-services/ruaka/')}): {kiambu_count} Kiambu County area page, listed with Karuri rather than as a Nairobi neighbourhood.",
             f"- [Nairobi]({_abs('/cleaning-services/nairobi/')}): city page for homes and workplaces in Nairobi County.",
             f"- [Mombasa]({_abs('/cleaning-services/mombasa/')}): coastal city page, with nearby Kilifi County towns listed in the directory.",
             "",
@@ -152,6 +154,7 @@ def render_llms_full_txt(base_dir: Path | None = None) -> str:
     profiles = _profiles(base_dir)
     town_count = len(towns)
     area_count = len(NAIROBI_AREA_PAGES)
+    kiambu_count = len(KIAMBU_AREA_PAGES)
     testimonials = _testimonial_count(base_dir)
     lines = [
         f"# {SITE_NAME}: full citation reference",
@@ -164,7 +167,7 @@ def render_llms_full_txt(base_dir: Path | None = None) -> str:
         f"- Name: {SITE_NAME}",
         f"- Website: {SITE_URL}/",
         f"- Phone / WhatsApp: {PHONE_DISPLAY}",
-        f"- Coverage: {town_count} town pages and {area_count} Nairobi neighbourhood pages",
+        f"- Coverage: {town_count} town pages, {area_count} Nairobi neighbourhood pages and {kiambu_count} Kiambu County area page",
         f"- Published testimonials: {testimonials}",
         "- Booking: a WhatsApp or form message is an enquiry. Nothing is booked until the team confirms availability.",
         "",
@@ -220,6 +223,18 @@ def render_llms_full_txt(base_dir: Path | None = None) -> str:
     )
     for slug, name in NAIROBI_AREA_PAGES:
         lines.append(f"- [{name}]({_abs('/cleaning-services/' + slug + '/')}): neighbourhood page for {name}, Nairobi.")
+    lines.extend(
+        [
+            "",
+            f"### Kiambu County area pages ({kiambu_count})",
+            "",
+        ]
+    )
+    for slug, name in KIAMBU_AREA_PAGES:
+        lines.append(
+            f"- [{name}]({_abs('/cleaning-services/' + slug + '/')}): area page for {name}, Kiambu County. "
+            "Ruaka is listed with Karuri, not as a Nairobi neighbourhood."
+        )
     lines.extend(
         [
             "",
