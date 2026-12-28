@@ -320,6 +320,7 @@ def render_index() -> str:
         <h1>Cleaning and fumigation guides</h1>
         <p class="guide-byline">By {BRAND} · Updated {UPDATED_VISIBLE}</p>
         <p class="hero-description">Plain-English notes for Kenyan homes and workplaces, written so you can prepare, decide and then ask for a quote.</p>
+        <p class="hero-description">For cleaning services across Kenya, start at the <a href="/">Cleaning Services Kenya homepage</a>.</p>
         <div class="hero-actions">
           <a class="button" href="#guides">Browse the guides <span>↗</span></a>
           <a class="text-link" href="tel:{PHONE_TEL}"><span class="phone-icon">↗</span> Call {PHONE_DISPLAY}</a>
