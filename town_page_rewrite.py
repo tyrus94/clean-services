@@ -5,9 +5,11 @@ Titles, meta descriptions and H1s stay as the generator wrote them.
 """
 from __future__ import annotations
 
+import csv
 import html
 import json
 import re
+from pathlib import Path
 
 from page_chrome import faq_ld
 
@@ -42,13 +44,11 @@ INDIVIDUAL_SLUGS = (
 LOCAL_NOTES = {
     "nairobi": (
         "Nairobi is a highland city. The long rains usually fall from March to May, "
-        "and parts of the county have red soil that comes in on shoes. "
-        "Name the estate, because a flat in one neighbourhood and a house in another are different jobs."
+        "and parts of the county have red soil that comes in on shoes."
     ),
     "mombasa": (
         "Mombasa is a coastal city, and the air stays humid for most of the year. "
-        "Bathrooms, window tracks and fabric hold that damp more than they would inland. "
-        "Say whether the property is on the island, in Nyali, Likoni or another area."
+        "Bathrooms, window tracks and fabric hold that damp more than they would inland."
     ),
     "nakuru": (
         "Nakuru sits in the Rift Valley highlands. January and February are the driest months, "
@@ -58,26 +58,24 @@ LOCAL_NOTES = {
     "ruiru": (
         "Ruiru is in Kiambu County, beside Thika Road. Much of the old coffee land is now apartments and new houses. "
         "A unit that builders have just left often needs a clean before anyone moves in. "
-        "Name the estate, and say if the place is empty or furnished."
+        "Say if the place is empty or furnished."
     ),
     "eldoret": (
         "Eldoret is the main town of Uasin Gishu, on a highland plateau. "
-        "The warm dry season runs from January to March, and dust is more noticeable then. "
-        "Name the estate, such as Elgon View, Kapsoya or Langas."
+        "The warm dry season runs from January to March, and dust is more noticeable then."
     ),
     "kisumu": (
-        "Kisumu sits on Lake Victoria. Rain falls through most of the year, and January is usually the driest month. "
-        "Say the estate, such as Milimani, Kondele or Nyalenda, and whether the job is a home or a workplace."
+        "Kisumu sits on Lake Victoria. Rain falls through most of the year, "
+        "so mud and damp floors are more common than a long dry spell."
     ),
     "thika": (
         "Thika is an industrial town in Kiambu County, at the end of the Thika Superhighway. "
-        "The municipal plan notes dust from unpaved roads and from building work. "
+        "Unpaved roads and building work leave dust that gets indoors. "
         "Say if the house faces a murram road, or if builders have just left."
     ),
     "malindi": (
         "Malindi is a coastal town in Kilifi County, and the air stays humid through the year. "
-        "Bathrooms and fabric need more attention than the same rooms inland. "
-        "Name the area, such as Casuarina, Shella or Barani."
+        "Bathrooms and fabric need more attention than the same rooms inland."
     ),
     "mtwapa": (
         "Mtwapa is a coastal town in Kilifi County, beside Mtwapa Creek. "
@@ -85,16 +83,16 @@ LOCAL_NOTES = {
         "Say if the house is near the creek, or if it has been closed up."
     ),
     "ukunda": (
-        "Ukunda is on the Kwale coast, next to Diani. The air stays humid, much like the rest of the south coast. "
-        "Say the area, such as Diani Beach, Galu or Tiwi, and whether the property is a home or a guest house."
+        "Ukunda is on the Kwale coast, next to Diani. The air stays humid, "
+        "so bathrooms and fabric need the same extra care as elsewhere on the south coast."
     ),
     "kilifi": (
-        "Kilifi town sits on Kilifi Creek. The coastal strip is hot and humid, unlike the drier hinterland further inland. "
-        "Say which side of the creek the property is on, and whether it is a home or a workplace."
+        "Kilifi town sits on Kilifi Creek. The coast here is hot and humid, drier once you go inland. "
+        "Say which side of the creek the property is on."
     ),
     "watamu": (
-        "Watamu is a coastal town in Kilifi County. Humidity stays high through the year, usually in the mid-70s. "
-        "Say if the property is a home, a rental or a small workplace, and name the area."
+        "Watamu is a coastal town in Kilifi County. The air stays humid through the year, "
+        "so bathrooms and fabric hold damp more readily than inland."
     ),
     "voi": (
         "Voi is a dry lowland town in Taita Taveta County, beside Tsavo. "
@@ -102,14 +100,12 @@ LOCAL_NOTES = {
         "Say if the house has been closed, or if it sits on a dusty road."
     ),
     "mariakani": (
-        "Mariakani is in the drier hinterland of Kilifi County, on the Mombasa-Nairobi road. "
-        "It gets less rain than the coastal strip, so dust is the more usual problem. "
-        "Name the estate or a landmark on the highway."
+        "Mariakani is inland in Kilifi County, on the Mombasa-Nairobi road. "
+        "It gets less rain than the coast, so dust is the more usual problem."
     ),
     "taveta": (
         "Taveta is a dry lowland town in Taita Taveta County, at the foot of Kilimanjaro and near the Tanzania border. "
-        "The surrounding lowlands get little rain, so dust is common in the dry months. "
-        "Name the estate or a landmark."
+        "The surrounding lowlands get little rain, so dust is common in the dry months."
     ),
     "kitui": (
         "Kitui is a semi-arid town in eastern Kenya. Dry spells often run from June to September, "
@@ -118,33 +114,117 @@ LOCAL_NOTES = {
     ),
     "meru": (
         "Meru town sits on the north-east slopes of Mount Kenya, and the air is cooler than on the coast. "
-        "The main rains fall from March to May and from October to December, and mud comes in more easily then. "
-        "Name the estate, such as Makutano or Milimani."
+        "The main rains fall from March to May and from October to December, and mud comes in more easily then."
     ),
     "ongata-rongai": (
         "Ongata Rongai is a commuter town in Kajiado County, on Magadi Road. "
-        "Many local roads are unpaved, and residents have reported heavy dust in the dry months. "
-        "Name the estate, such as Tuala, Nkoroi, Gataka or Kware."
+        "Many local roads are unpaved, so dust gets into houses in the dry months."
     ),
     "homa-bay": (
-        "Homa Bay town sits on the shore of Lake Victoria. The lakeside air is humid, and January and February are the hot dry months. "
-        "Say the estate and whether the property is a home or a workplace."
+        "Homa Bay town sits on the shore of Lake Victoria. The lakeside air is humid, "
+        "so bathrooms and fabric stay damp more easily than in a dry inland town."
     ),
     "kericho": (
         "Kericho is a cool highland town, and the tea areas around it get a lot of rain. "
-        "January and February are usually the driest months. In the rains, mud comes in on shoes. "
-        "Name the estate and the service you want."
+        "January and February are usually the driest months. In the rains, mud comes in on shoes."
     ),
     "migori": (
-        "Migori town is in the Lake Victoria basin, about 55 km from the lake at Muhuru Bay. "
-        "The dry season usually runs from December to February. "
-        "Name the estate and whether the job is a regular clean or a one-off."
+        "Migori is in the Lake Victoria basin. The dry season usually runs from December to February, "
+        "and dust is more noticeable then."
     ),
     "mumias": (
         "Mumias is in the sugar belt of Kakamega County. Rain falls through most of the year, "
         "and December to February are usually the drier months. "
-        "In the wet months, mud comes in more easily. Name the estate."
+        "In the wet months, mud comes in more easily."
     ),
+}
+
+# Nearby links chosen by road and county, using only towns that have pages.
+NEARBY = {
+    "nairobi": ("ruiru", "kikuyu", "ongata-rongai", "kitengela"),
+    "mombasa": ("mtwapa", "kilifi", "ukunda", "mariakani"),
+    "nakuru": ("njoro", "gilgil", "naivasha", "molo"),
+    "ruiru": ("juja", "thika", "nairobi", "kiambu"),
+    "eldoret": ("kitale", "kapsabet", "webuye", "bungoma"),
+    "kisumu": ("ahero", "bondo", "siaya", "kendu-bay"),
+    "kikuyu": ("nairobi", "kiambu", "limuru", "karuri"),
+    "thika": ("juja", "ruiru", "kenol", "muranga"),
+    "naivasha": ("gilgil", "nakuru", "narok", "limuru"),
+    "karuri": ("ruaka", "kiambu", "limuru", "nairobi"),
+    "ongata-rongai": ("ngong", "kiserian", "kitengela", "nairobi"),
+    "kitale": ("eldoret", "bungoma", "webuye", "kimilili"),
+    "juja": ("ruiru", "thika", "nairobi", "kiambu"),
+    "kitengela": ("athi-river", "isinya", "ongata-rongai", "nairobi"),
+    "kiambu": ("karuri", "limuru", "githunguri", "nairobi"),
+    "mlolongo": ("athi-river", "nairobi", "machakos", "kitengela"),
+    "malindi": ("watamu", "kilifi", "mtwapa", "mariakani"),
+    "kisii": ("ogembo", "nyamira", "kericho", "rongo"),
+    "kakamega": ("mumias", "malava", "bungoma", "vihiga"),
+    "ngong": ("ongata-rongai", "kiserian", "nairobi", "kitengela"),
+    "mtwapa": ("mombasa", "kilifi", "mariakani", "malindi"),
+    "limuru": ("kikuyu", "kiambu", "karuri", "nairobi"),
+    "athi-river": ("mlolongo", "kitengela", "machakos", "nairobi"),
+    "meru": ("maua", "chuka", "nanyuki", "embu"),
+    "nyeri": ("karatina", "othaya", "nyahururu", "nanyuki"),
+    "ukunda": ("mombasa", "mariakani", "kilifi", "mtwapa"),
+    "kiserian": ("ngong", "ongata-rongai", "kitengela", "nairobi"),
+    "kilifi": ("mtwapa", "malindi", "watamu", "mombasa"),
+    "nanyuki": ("nyeri", "nyahururu", "meru", "karatina"),
+    "busia": ("nambale", "bungoma", "siaya", "bondo"),
+    "migori": ("rongo", "awendo", "kisii", "homa-bay"),
+    "bungoma": ("webuye", "kimilili", "busia", "kakamega"),
+    "narok": ("naivasha", "bomet", "nakuru", "njoro"),
+    "embu": ("chuka", "meru", "kerugoya", "mwea"),
+    "machakos": ("kangundo", "matuu", "athi-river", "mlolongo"),
+    "githunguri": ("kiambu", "limuru", "karuri", "ruiru"),
+    "gilgil": ("nakuru", "naivasha", "njoro", "molo"),
+    "kimilili": ("bungoma", "webuye", "kitale", "kakamega"),
+    "kericho": ("bomet", "sotik", "kisumu", "kisii"),
+    "voi": ("taveta", "mariakani", "mombasa", "mtwapa"),
+    "wanguru": ("mwea", "sagana", "kerugoya", "embu"),
+    "homa-bay": ("kendu-bay", "rongo", "kisii", "kisumu"),
+    "kenol": ("muranga", "thika", "sagana", "kangari"),
+    "muranga": ("kenol", "kangari", "sagana", "thika"),
+    "webuye": ("bungoma", "kimilili", "eldoret", "kitale"),
+    "njoro": ("nakuru", "molo", "elburgon", "naivasha"),
+    "kapsabet": ("eldoret", "kisumu", "kakamega", "kericho"),
+    "mumias": ("kakamega", "bungoma", "busia", "malava"),
+    "nyahururu": ("ol-kalou", "nyeri", "nanyuki", "nakuru"),
+    "siaya": ("bondo", "kisumu", "busia", "ahero"),
+    "mariakani": ("mombasa", "mtwapa", "kilifi", "voi"),
+    "kerugoya": ("sagana", "wanguru", "mwea", "karatina"),
+    "kitui": ("mwingi", "machakos", "wote", "embu"),
+    "elburgon": ("molo", "njoro", "nakuru", "naivasha"),
+    "watamu": ("malindi", "kilifi", "mtwapa", "mombasa"),
+    "bomet": ("sotik", "kericho", "narok", "kisii"),
+    "sotik": ("bomet", "kericho", "narok", "kisii"),
+    "ahero": ("kisumu", "kericho", "kendu-bay", "homa-bay"),
+    "awendo": ("rongo", "migori", "homa-bay", "kisii"),
+    "bondo": ("siaya", "kisumu", "ahero", "busia"),
+    "chuka": ("embu", "meru", "maua", "nanyuki"),
+    "wote": ("machakos", "kitui", "mwingi", "embu"),
+    "taveta": ("voi", "mariakani", "mombasa", "kilifi"),
+    "karatina": ("nyeri", "othaya", "sagana", "kerugoya"),
+    "othaya": ("nyeri", "karatina", "sagana", "muranga"),
+    "ol-kalou": ("nyahururu", "nakuru", "gilgil", "naivasha"),
+    "molo": ("elburgon", "njoro", "nakuru", "naivasha"),
+    "kangundo": ("machakos", "matuu", "mlolongo", "athi-river"),
+    "matuu": ("machakos", "kangundo", "thika", "juja"),
+    "isinya": ("kitengela", "kiserian", "athi-river", "ongata-rongai"),
+    "mwea": ("wanguru", "sagana", "kerugoya", "embu"),
+    "sagana": ("karatina", "kerugoya", "kenol", "muranga"),
+    "kangari": ("muranga", "kenol", "sagana", "thika"),
+    "maua": ("meru", "chuka", "nanyuki", "embu"),
+    "nambale": ("busia", "bungoma", "webuye", "kakamega"),
+    "luanda": ("vihiga", "mbale", "kisumu", "kakamega"),
+    "mbale": ("vihiga", "luanda", "kakamega", "bungoma"),
+    "vihiga": ("mbale", "luanda", "kakamega", "kisumu"),
+    "malava": ("kakamega", "bungoma", "mumias", "webuye"),
+    "ogembo": ("kisii", "nyamira", "kericho", "rongo"),
+    "nyamira": ("kisii", "kericho", "ogembo", "kisumu"),
+    "rongo": ("migori", "awendo", "homa-bay", "kisii"),
+    "kendu-bay": ("homa-bay", "kisumu", "ahero", "rongo"),
+    "mwingi": ("kitui", "embu", "meru", "machakos"),
 }
 
 SHARED_FAQS = (
@@ -161,30 +241,31 @@ SHARED_FAQS = (
         "No. It is an enquiry. We reply to confirm availability before anything is booked. You can also call +254 740 292662.",
     ),
     (
-        "How do I give the address?",
-        "Write the estate or a landmark, and say if someone else will open the door.",
+        "Can I book regular cleaning?",
+        "Yes. Ask for a regular schedule, for example weekly or fortnightly, and we will confirm what works for your location.",
     ),
 )
 
 
-def _areas_block(page: str) -> str:
+def _areas_block(page: str, slug: str) -> str:
     blocks = []
-    for heading in ("Neighbourhoods in and around", "Nearby towns", "Main towns"):
-        match = re.search(
-            rf'<div class="areas-block"><h3>{re.escape(heading)}.*?</ul>(?:<p class="areas-note">.*?</p>)?</div>',
-            page,
-        )
-        if match:
-            block = match.group(0)
-            # Drop a main-town chip that repeats a nearby-town chip.
-            blocks.append(block)
-    if len(blocks) >= 2:
-        nearby_hrefs = set(re.findall(r'href="([^"]+)"', blocks[-2] if "Nearby towns" in blocks[-2] else ""))
-        if blocks and "Main towns" in blocks[-1] and nearby_hrefs:
-            def keep(match):
-                href = match.group(1)
-                return "" if href in nearby_hrefs else match.group(0)
-            blocks[-1] = re.sub(r'<li><a href="([^"]+)">.*?</a></li>', keep, blocks[-1])
+    neighbourhoods = re.search(
+        r'<div class="areas-block"><h3>Neighbourhoods in and around.*?</ul>(?:<p class="areas-note">.*?</p>)?</div>',
+        page,
+    )
+    if neighbourhoods:
+        blocks.append(neighbourhoods.group(0))
+    blocks.append(_nearby_block(slug))
+    main = re.search(
+        r'<div class="areas-block"><h3>Main towns.*?</ul>(?:<p class="areas-note">.*?</p>)?</div>',
+        page,
+    )
+    if main:
+        nearby_hrefs = set(re.findall(r'href="([^"]+)"', blocks[-1]))
+        def keep(match):
+            href = match.group(1)
+            return "" if href in nearby_hrefs else match.group(0)
+        blocks.append(re.sub(r'<li><a href="([^"]+)">.*?</a></li>', keep, main.group(0)))
     return "".join(blocks)
 
 
@@ -233,13 +314,31 @@ def _service_list(page: str, slug: str) -> str:
     return "".join(parts)
 
 
+def _town_names() -> dict[str, str]:
+    names = {"ruaka": "Ruaka"}
+    towns_path = Path(__file__).with_name("towns.csv")
+    with towns_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            names[row["slug"]] = row["town"]
+    return names
+
+
+def _nearby_block(slug: str) -> str:
+    names = _town_names()
+    links = "".join(
+        f'<li><a href="/cleaning-services/{html.escape(near)}/">Cleaning in {html.escape(names[near])}</a></li>'
+        for near in NEARBY[slug]
+        if near != slug
+    )
+    return f'<div class="areas-block"><h3>Nearby towns</h3><ul class="area-chips area-links">{links}</ul></div>'
+
+
 def _local_paragraph(slug: str, town: str, county: str, note: str) -> str:
     if slug in LOCAL_NOTES:
         return LOCAL_NOTES[slug]
-    text = f"Tell us the estate or a landmark in {town}, {county} County. We confirm we can reach the address before a visit is booked."
     if note:
-        text = note.rstrip(".") + ". " + text
-    return text
+        return note if note.endswith((".", "!", "?")) else note + "."
+    return f"{town} is in {county} County."
 
 
 def rewrite_town_page(page: str, slug: str, town: str, county: str, note: str = "") -> str:
@@ -302,13 +401,12 @@ def rewrite_town_page(page: str, slug: str, town: str, county: str, note: str = 
         flags=re.S,
     )
 
-    local_heading = "Around <em>the property.</em>" if slug not in LOCAL_NOTES else "What to know <em>locally.</em>"
     local = (
         '<section class="section local-section" id="local"><div class="section-heading"><div>'
         '<p class="eyebrow"><span class="eyebrow-line"></span> YOUR AREA</p>'
-        f"<h2>{local_heading}</h2></div>"
+        "<h2>Cleaning in <em>your area.</em></h2></div>"
         f'<p class="section-intro">{html.escape(_local_paragraph(slug, town, county, note))}</p></div>'
-        f"{_areas_block(page)}</section>"
+        f"{_areas_block(page, slug)}</section>"
     )
     page = re.sub(
         r'<section class="section local-section" id="local">.*?</section>',
@@ -323,8 +421,7 @@ def rewrite_town_page(page: str, slug: str, town: str, county: str, note: str = 
         '<p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> BEFORE YOU WRITE</p>'
         "<h2>What to send <em>us.</em></h2>"
         "<p class=\"about-lead\">A few details help us reply with a clear quote.</p>"
-        "<p>Send the estate, whether it is a home or a workplace, the rough size, the service you want, and a day that suits you. "
-        "We confirm we can reach the address before anything is booked.</p>"
+        "<p>Send the estate, whether it is a home or a workplace, the rough size, the service you want, and a day that suits you.</p>"
         '<a class="button button-light" href="#booking">Send the details <span>↗</span></a></div></section>'
     )
     page = re.sub(
