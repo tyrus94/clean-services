@@ -11,7 +11,6 @@ Override it with SITE_URL if you need another host:
 Inputs:
     towns.csv            town, county, region, slug
     town_profiles.json   optional per-town details (type, areas, note) that make pages genuinely different
-    testimonials.csv     REAL client testimonials only (name, town, service, rating, date, text)
     town-template.html   shared page layout
 
 Output:
@@ -21,8 +20,7 @@ Output:
     are not generated here. Their URLs are appended to sitemap.xml, and matching
     neighbourhood names in town_profiles.json are linked. Do not add those slugs
     to towns.csv.
-    testimonials/index.html   (only when testimonials.csv has rows)
-    index.html                (Locations + Testimonials blocks between the markers are refreshed,
+    index.html                (Locations block between the markers is refreshed,
                                plus the homepage LocalBusiness JSON-LD between SCHEMA markers)
     sitemap.xml
     robots.txt
@@ -73,7 +71,6 @@ BASE_DIR = Path(__file__).resolve().parent
 CSV_FILE = BASE_DIR / "towns.csv"
 TEMPLATE_FILE = BASE_DIR / "town-template.html"
 PROFILES_FILE = BASE_DIR / "town_profiles.json"
-TESTIMONIALS_FILE = BASE_DIR / "testimonials.csv"
 URL_PREFIX = "cleaning-services"          # town pages live at /cleaning-services/<town>/
 NAIROBI_AREA_SLUGS = {name: slug for slug, name in NAIROBI_AREA_PAGES}
 KIAMBU_AREA_ROWS = [
@@ -88,7 +85,7 @@ SCHEMA_START, SCHEMA_END = "<!-- SCHEMA:START -->", "<!-- SCHEMA:END -->"
 LOC_START, LOC_END = "<!-- LOCATIONS:START -->", "<!-- LOCATIONS:END -->"
 TST_START, TST_END = "<!-- TESTIMONIALS:START -->", "<!-- TESTIMONIALS:END -->"
 BOOKING_ANCHOR = '<section class="section booking-section" id="contact">'
-PER_PAGE_TESTIMONIALS = 6
+TESTIMONIAL_FOOTER_LINK = '<a href="/testimonials/">Testimonials</a>'
 
 
 # ---------------------------------------------------------------- helpers
@@ -305,32 +302,23 @@ def load_profiles():
     return data.get("towns", {})
 
 
-def load_testimonials():
-    """Reads testimonials.csv (comma- or tab-separated; a leading A,B,C... spreadsheet row is skipped)."""
-    if not TESTIMONIALS_FILE.exists():
-        return []
-    raw = TESTIMONIALS_FILE.read_text(encoding="utf-8-sig")
-    first = raw.splitlines()[0] if raw.strip() else ""
-    delim = "\t" if first.count("\t") > first.count(",") else ","
-    rows = list(csv.reader(raw.splitlines(), delimiter=delim))
-    hdr_i = next((i for i, r in enumerate(rows) if "name" in [c.strip().lower() for c in r] and "text" in [c.strip().lower() for c in r]), None)
-    if hdr_i is None:
-        return []
-    hdr = [c.strip().lower() for c in rows[hdr_i]]
-    out = []
-    for r in rows[hdr_i + 1:]:
-        row = dict(zip(hdr, r))
-        text, name = (row.get("text") or "").strip(), (row.get("name") or "").strip()
-        if not text or not name:
-            continue
-        try:
-            rating = max(1, min(5, int(float(row.get("rating") or 5))))
-        except ValueError:
-            rating = 5
-        out.append({"name": name, "town": (row.get("town") or "").strip(),
-                    "service": (row.get("service") or "").strip(), "rating": rating,
-                    "date": (row.get("date") or "").strip(), "text": text})
-    return out
+def strip_review_markup(page: str) -> str:
+    """Drop testimonial sections, review anchors and footer links so regen cannot restore them."""
+    page = re.sub(
+        re.escape(TST_START) + r".*?" + re.escape(TST_END),
+        "",
+        page,
+        flags=re.S,
+    )
+    page = re.sub(
+        r'\s*<section class="section testimonials-section" id="reviews">.*?</section>',
+        "",
+        page,
+        flags=re.S,
+    )
+    page = page.replace(TESTIMONIAL_FOOTER_LINK, "")
+    page = page.replace("{{testimonials_section}}", "")
+    return page
 
 
 # ---------------------------------------------------------------- town helpers
@@ -358,56 +346,6 @@ def build_town_options(town_rows, current_town=""):
         options.append(f'<option value="{html.escape(label, quote=True)}">{html.escape(label)}</option>')
     options.append('<option value="Other / Not listed">Other / Not listed</option>')
     return "\n            ".join(options)
-
-
-def stars(n):
-    return "★" * n + "☆" * (5 - n)
-
-
-def testimonial_card(t, hidden=False):
-    meta = t["town"]  # date intentionally not shown
-    return (
-        f'<article class="testimonial-card"{" hidden" if hidden else ""}>'
-        f'<div class="t-top"><span class="t-stars" role="img" aria-label="{t["rating"]} out of 5 stars">{"★" * t["rating"]}</span>'
-        f'<span class="t-service">{html.escape(t["service"])}</span></div>'
-        f'<p class="t-text">“{html.escape(t["text"])}”</p>'
-        f'<div class="t-meta"><strong>{html.escape(t["name"])}</strong><span>{html.escape(meta)}</span></div></article>'
-    )
-
-
-def build_testimonials_section(testimonials, row=None, rows=None, slug="home"):
-    """Every page gets testimonials: the town's own first, then nearby towns, then others."""
-    if not testimonials:
-        return ""
-    if row:
-        town = row["town"]
-        local = [t for t in testimonials if t["town"].lower() == town.lower()]
-        near_c = [t for t in testimonials if t not in local and any(
-            r["town"].lower() == t["town"].lower() and r["county"] == row["county"] for r in rows)]
-        near_r = [t for t in testimonials if t not in local and t not in near_c and any(
-            r["town"].lower() == t["town"].lower() and r["region"] == row["region"] for r in rows)]
-        rest = [t for t in testimonials if t not in local and t not in near_c and t not in near_r]
-        chosen = sample(slug, "t-local", local, PER_PAGE_TESTIMONIALS)
-        for pool, salt in ((near_c, "t-county"), (near_r, "t-region"), (rest, "t-rest")):
-            if len(chosen) < PER_PAGE_TESTIMONIALS:
-                chosen += sample(slug, salt, pool, PER_PAGE_TESTIMONIALS - len(chosen))
-        eyebrow = f"CLIENT FEEDBACK IN {html.escape(town.upper())}"
-        heading = f"Trusted by homes &amp;<br><em>businesses in {html.escape(town)}.</em>"
-        summary = (f"Feedback from {len(local)} client{'s' if len(local) != 1 else ''} in {html.escape(town)}, "
-                   f"plus others across Kenya." if local else "Feedback from clients across Kenya.")
-    else:
-        chosen = sample(slug, "t-home", testimonials, PER_PAGE_TESTIMONIALS)
-        eyebrow, heading = "CLIENT FEEDBACK ACROSS KENYA", "Trusted by homes &amp;<br><em>businesses nationwide.</em>"
-        summary = f"Feedback from {len(testimonials)} clients across Kenya."
-    cards = "\n".join("        " + testimonial_card(t) for t in chosen)
-    return (
-        '<section class="section testimonials-section" id="reviews">\n'
-        f'      <div class="center-heading">\n        <p class="eyebrow"><span class="eyebrow-line"></span> {eyebrow}</p>\n'
-        f'        <h2>{heading}</h2>\n        <p class="reviews-summary">{summary}</p>\n      </div>\n'
-        f'      <div class="testimonials-grid">\n{cards}\n      </div>\n'
-        f'      <p class="testimonial-more"><a class="text-link" href="/testimonials/">Read all {len(testimonials)} testimonials <span>↗</span></a></p>\n'
-        '    </section>'
-    )
 
 
 # ---------------------------------------------------------------- page building
@@ -801,7 +739,7 @@ def sync_locations_copy(page: str, town_count: int) -> str:
     return page
 
 
-def update_homepage(town_rows, testimonials):
+def update_homepage(town_rows):
     if not HOME_FILE.exists():
         return False, False
     page = HOME_FILE.read_text(encoding="utf-8")
@@ -815,14 +753,7 @@ def update_homepage(town_rows, testimonials):
     block = build_locations_html(town_rows)
     pat = re.compile(re.escape(LOC_START) + r".*?" + re.escape(LOC_END), re.S)
     page = pat.sub(lambda m: f"{LOC_START}\n{block}\n      {LOC_END}", page, count=1)
-    if TST_START not in page:
-        old = re.search(r'    <section class="section testimonials-section" id="reviews">.*?</section>', page, re.S)
-        if old:
-            page = page[:old.start()] + f"    {TST_START}\n    {TST_END}" + page[old.end():]
-        elif BOOKING_ANCHOR in page:
-            page = page.replace(BOOKING_ANCHOR, f"{TST_START}\n{TST_END}\n    {BOOKING_ANCHOR}", 1)
-    pat = re.compile(re.escape(TST_START) + r".*?" + re.escape(TST_END), re.S)
-    page = pat.sub(lambda m: f"{TST_START}\n{build_testimonials_section(testimonials)}\n    {TST_END}", page, count=1)
+    page = strip_review_markup(page)
     if NAIROBI_AREAS_START in page and NAIROBI_AREAS_END in page:
         area_chips = "".join(
             f'<li><a href="/{URL_PREFIX}/{html.escape(slug)}/">{html.escape(name)}</a></li>'
@@ -1006,44 +937,15 @@ def upsert_home_schema(page, town_rows):
     return page.replace("</head>", f"  {wrapped}\n</head>", 1)
 
 
-def write_testimonials_page(testimonials):
-    if not testimonials:
-        if TESTIMONIALS_DIR.exists():
-            (TESTIMONIALS_DIR / "index.html").unlink(missing_ok=True)
-        return False
-    cards = "\n".join(testimonial_card(t, hidden=i >= 24) for i, t in enumerate(testimonials))
-    contact_buttons = (
-        '<div class="hero-actions" style="margin:28px 0;justify-content:center">'
-        f'<a class="button" href="tel:{PHONE_TEL}">Call us <span>↗</span></a>'
-        f'<a class="button" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">Chat with us <span>↗</span></a>'
-        '</div>'
-    )
-    body = (
-        '<p class="eyebrow">CLIENT TESTIMONIALS</p><h1>What our clients say</h1>'
-        f'<p>{len(testimonials)} testimonials from clients across Kenya.</p>'
-        f'{contact_buttons}'
-        f'<div class="testimonials-grid" id="all-testimonials">{cards}</div>'
-        '<p class="testimonial-more"><button class="button" id="show-more" type="button">Show more</button></p>'
-        f'{contact_buttons}'
-    )
-    script = """<script>
-(function(){var b=document.getElementById('show-more');if(!b)return;
-function more(){var h=document.querySelectorAll('#all-testimonials [hidden]');
-for(var i=0;i<24&&i<h.length;i++)h[i].hidden=false;
-if(document.querySelectorAll('#all-testimonials [hidden]').length===0)b.style.display='none';}
-b.addEventListener('click',more);more();})();
-</script>"""
-    TESTIMONIALS_DIR.mkdir(exist_ok=True)
-    page = simple_page(
-        "Client Testimonials | Cleaning Services Kenya",
-        "Testimonials from Cleaning Services Kenya clients across Kenya. Read the feedback, then call or WhatsApp +254 740 292662.",
-        "/testimonials/",
-        body,
-        script,
-        [("Home", "/"), ("Testimonials", "/testimonials/")],
-    )
-    (TESTIMONIALS_DIR / "index.html").write_text(page, encoding="utf-8")
-    return True
+def remove_testimonials_output():
+    """Delete the public testimonials page if a previous build left it behind."""
+    index = TESTIMONIALS_DIR / "index.html"
+    if index.exists():
+        index.unlink()
+    if TESTIMONIALS_DIR.exists():
+        leftover = [path for path in TESTIMONIALS_DIR.iterdir()]
+        if not leftover:
+            TESTIMONIALS_DIR.rmdir()
 
 
 def write_privacy_page():
@@ -1246,6 +1148,7 @@ def apply_directory_patches(base_dir: Path | None = None) -> None:
                 updated,
                 count=1,
             )
+        updated = strip_review_markup(updated)
         updated = ensure_tracking(updated)
         if updated != text:
             path.write_text(updated, encoding="utf-8")
@@ -1268,7 +1171,6 @@ def main():
             "regenerated from towns.csv: " + ", ".join(clashes)
         )
     profiles = load_profiles()
-    testimonials = load_testimonials()
 
     OUTPUT_DIR.mkdir(exist_ok=True)
     index_cards = []
@@ -1314,14 +1216,14 @@ def main():
             "coverage_text": c["coverage_text"], "local_section": c["local_section"],
             "services_list_section": c["services_list_section"],
             "faq_section": c["faq_section"], "faq_schema_tag": c["faq_schema_tag"],
-            "testimonials_section": build_testimonials_section(testimonials, row, valid_towns, slug),
         }
         # content tokens first, then the plain tokens they may contain
         page = replace_tokens(template, {k: values[k] for k in (
             "h1_html", "hero_description", "services_intro", "home_card_text", "business_card_text",
             "about_text", "coverage_text", "local_section", "faq_section", "faq_schema_tag",
-            "services_list_section", "testimonials_section")})
+            "services_list_section")})
         page = replace_tokens(page, values)
+        page = strip_review_markup(page)
         page = add_city_service_links(page, slug)
         dest = OUTPUT_DIR / slug / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -1385,8 +1287,8 @@ def main():
         seen_titles[title] = slug
         seen_meta[meta] = slug
 
-    loc_ok, tst_ok = update_homepage(valid_towns, testimonials)
-    has_tst_page = write_testimonials_page(testimonials)
+    loc_ok, _tst_ok = update_homepage(valid_towns)
+    remove_testimonials_output()
     write_privacy_page()
     service_count = write_service_pages(BASE_DIR)
     guide_count = write_guides(BASE_DIR, update_sitemap=False)
@@ -1401,8 +1303,6 @@ def main():
             urls.extend(f"{SITE_URL}/{URL_PREFIX}/{area_slug}/" for area_slug, _name in NAIROBI_AREA_PAGES)
         elif slug == "karuri":
             urls.extend(f"{SITE_URL}/{URL_PREFIX}/{area_slug}/" for area_slug, _name in KIAMBU_AREA_PAGES)
-    if has_tst_page:
-        urls.append(f"{SITE_URL}/testimonials/")
     urls.append(f"{SITE_URL}/privacy-policy/")
     today = date.today().isoformat()
     guide_lastmod = "2026-12-05"
@@ -1436,8 +1336,7 @@ def main():
     print(f"Generated {guide_count} guide pages.")
     detailed = sum(1 for r in valid_towns if profiles.get(r["slug"], {}).get("areas"))
     print(f"Towns with neighbourhood details: {detailed}/{len(valid_towns)} (fill in town_profiles.json for the rest)")
-    print(f"Testimonials loaded: {len(testimonials)}" + ("" if testimonials else " (section hidden until testimonials.csv has real rows)"))
-    print("Homepage locations and testimonials updated." if loc_ok else "Note: homepage not updated.")
+    print("Homepage locations updated." if loc_ok else "Note: homepage not updated.")
     if (BASE_DIR / "towns").exists():
         print("Note: an old 'towns' folder still exists. Delete it; vercel.json redirects /towns/* to /cleaning-services/*.")
     apply_directory_patches(BASE_DIR)

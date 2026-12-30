@@ -43,33 +43,6 @@ def _profiles(base_dir: Path):
     return data.get("towns") or {}
 
 
-def _testimonial_count(base_dir: Path) -> int:
-    path = base_dir / "testimonials.csv"
-    if not path.exists():
-        return 0
-    raw = path.read_text(encoding="utf-8-sig")
-    first = raw.splitlines()[0] if raw.strip() else ""
-    delim = "\t" if first.count("\t") > first.count(",") else ","
-    rows = list(csv.reader(raw.splitlines(), delimiter=delim))
-    hdr_i = next(
-        (
-            i
-            for i, row in enumerate(rows)
-            if "name" in [c.strip().lower() for c in row] and "text" in [c.strip().lower() for c in row]
-        ),
-        None,
-    )
-    if hdr_i is None:
-        return 0
-    hdr = [c.strip().lower() for c in rows[hdr_i]]
-    count = 0
-    for row in rows[hdr_i + 1 :]:
-        data = dict(zip(hdr, row))
-        if (data.get("text") or "").strip() and (data.get("name") or "").strip():
-            count += 1
-    return count
-
-
 def _abs(path: str) -> str:
     if path.startswith("http"):
         return path
@@ -155,7 +128,6 @@ def render_llms_full_txt(base_dir: Path | None = None) -> str:
     town_count = len(towns)
     area_count = len(NAIROBI_AREA_PAGES)
     kiambu_count = len(KIAMBU_AREA_PAGES)
-    testimonials = _testimonial_count(base_dir)
     lines = [
         f"# {SITE_NAME}: full citation reference",
         "",
@@ -168,7 +140,6 @@ def render_llms_full_txt(base_dir: Path | None = None) -> str:
         f"- Website: {SITE_URL}/",
         f"- Phone / WhatsApp: {PHONE_DISPLAY}",
         f"- Coverage: {town_count} town pages, {area_count} Nairobi neighbourhood pages and {kiambu_count} Kiambu County area page",
-        f"- Published testimonials: {testimonials}",
         "- Booking: a WhatsApp or form message is an enquiry. Nothing is booked until the team confirms availability.",
         "",
         "## Pricing policy and quote-factor table",

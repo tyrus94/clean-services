@@ -8,7 +8,6 @@
 - Website: https://www.cleaningserviceskenya.co.ke/
 - Phone / WhatsApp: +254 740 292662
 - Coverage: 84 town pages, 14 Nairobi neighbourhood pages and 1 Kiambu County area page
-- Published testimonials: 199
 - Booking: a WhatsApp or form message is an enquiry. Nothing is booked until the team confirms availability.
 
 ## Pricing policy and quote-factor table
@@ -290,6 +289,5 @@ Cleaning Services Kenya publishes 84 town pages. Each enquiry is confirmed for t
 - https://www.cleaningserviceskenya.co.ke/move-in-move-out-cleaning/ — Handover cleaning for tenants, landlords and property managers.
 - https://www.cleaningserviceskenya.co.ke/guides/ — Practical guides for fumigation, pests, upholstery, move-out cleaning and quote factors.
 - https://www.cleaningserviceskenya.co.ke/guides/cleaning-services-prices-kenya/ — What changes a cleaning quote for each service. No fixed tariff is published.
-- https://www.cleaningserviceskenya.co.ke/testimonials/ — Published client testimonials from towns across Kenya.
 - https://www.cleaningserviceskenya.co.ke/llms.txt — Short Markdown index for AI search and citation crawlers.
 - https://www.cleaningserviceskenya.co.ke/llms-full.txt — Full Markdown reference with service scopes, quote factors and locations.

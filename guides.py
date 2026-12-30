@@ -477,7 +477,7 @@ def patch_chrome(base_dir: Path) -> int:
         ),
         (
             '<a href="/cleaning-services/">Locations</a><a href="/testimonials/">Testimonials</a>',
-            '<a href="/cleaning-services/">Locations</a><a href="/guides/">Guides</a><a href="/testimonials/">Testimonials</a>',
+            '<a href="/cleaning-services/">Locations</a><a href="/guides/">Guides</a>',
         ),
         (
             '<a href="#locations">Locations</a>\n      <a href="#contact">Contact</a>',
@@ -485,7 +485,7 @@ def patch_chrome(base_dir: Path) -> int:
         ),
         (
             '<a href="#locations">Locations</a><a href="/testimonials/">Testimonials</a>',
-            '<a href="#locations">Locations</a><a href="/guides/">Guides</a><a href="/testimonials/">Testimonials</a>',
+            '<a href="#locations">Locations</a><a href="/guides/">Guides</a>',
         ),
     ]
     changed = 0
@@ -496,6 +496,7 @@ def patch_chrome(base_dir: Path) -> int:
         updated = original
         for old, new in replacements:
             updated = updated.replace(old, new)
+        updated = updated.replace('<a href="/testimonials/">Testimonials</a>', "")
         if updated != original:
             path.write_text(updated, encoding="utf-8")
             changed += 1
