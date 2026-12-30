@@ -63,7 +63,7 @@ from page_chrome import (
     website_ref,
 )
 from llms_txt import write_discovery_files
-from sample_town_pages import SAMPLE_TOWN_SLUGS, rewrite_sample_town_page
+from town_page_rewrite import rewrite_town_page
 from schema_links import link_site_json_ld
 from service_pages import service_paths, write_service_pages
 from site_catalog import CORE_SERVICES, QUOTE_POLICY
@@ -1000,15 +1000,15 @@ def add_nairobi_city_links(page: str) -> str:
         page = page.replace(fum_old, fum_new, 1)
     elif 'href="/fumigation/nairobi/"' not in page:
         raise SystemExit("Nairobi cleaning page is missing the fumigation link to extend.")
-    for old, new in (
-        ('href="/house-cleaning/">House cleaning in Nairobi', 'href="/house-cleaning/nairobi/">House cleaning in Nairobi'),
-        ('href="/office-cleaning/">Office cleaning in Nairobi', 'href="/office-cleaning/nairobi/">Office cleaning in Nairobi'),
-        ('href="/carpet-cleaning/">Carpet cleaning in Nairobi', 'href="/carpet-cleaning/nairobi/">Carpet cleaning in Nairobi'),
-        ('href="/sofa-cleaning/">Sofa cleaning in Nairobi', 'href="/sofa-cleaning/nairobi/">Sofa cleaning in Nairobi'),
+    for old, new, plain in (
+        ('href="/house-cleaning/">House cleaning in Nairobi', 'href="/house-cleaning/nairobi/">House cleaning in Nairobi', 'href="/house-cleaning/nairobi/">House cleaning'),
+        ('href="/office-cleaning/">Office cleaning in Nairobi', 'href="/office-cleaning/nairobi/">Office cleaning in Nairobi', 'href="/office-cleaning/nairobi/">Office cleaning'),
+        ('href="/carpet-cleaning/">Carpet cleaning in Nairobi', 'href="/carpet-cleaning/nairobi/">Carpet cleaning in Nairobi', 'href="/carpet-cleaning/nairobi/">Carpet cleaning'),
+        ('href="/sofa-cleaning/">Sofa cleaning in Nairobi', 'href="/sofa-cleaning/nairobi/">Sofa cleaning in Nairobi', 'href="/sofa-cleaning/nairobi/">Sofa cleaning'),
     ):
         if old in page:
             page = page.replace(old, new)
-        elif new not in page:
+        elif new not in page and plain not in page:
             raise SystemExit(f"Nairobi cleaning page is missing the link for {old}.")
     marker = '<div><span>08</span><a href="/move-in-move-out-cleaning/">Move-in and move-out</a><small>Handovers in Nairobi</small></div>'
     addition = (
@@ -1026,7 +1026,7 @@ def add_mombasa_fumigation_link(page: str) -> str:
     new = '<a href="/fumigation/mombasa/">Fumigation in Mombasa</a>'
     if old in page:
         return page.replace(old, new, 1)
-    if new not in page:
+    if new not in page and 'href="/fumigation/mombasa/">Fumigation</a>' not in page:
         raise SystemExit("Mombasa cleaning page is missing the fumigation link to repoint.")
     return page
 
@@ -1140,8 +1140,11 @@ def apply_directory_patches(base_dir: Path | None = None) -> None:
         if len(parts) == 3 and parts[0] == URL_PREFIX and parts[2] == "index.html":
             slug = parts[1]
             updated = add_city_service_links(updated, slug)
-            if slug in SAMPLE_TOWN_SLUGS:
-                updated = rewrite_sample_town_page(updated, slug)
+            town_rows = {row["slug"]: row for row in load_towns()}
+            if slug in town_rows:
+                row = town_rows[slug]
+                note = (load_profiles().get(slug, {}).get("note") or "").strip()
+                updated = rewrite_town_page(updated, slug, row["town"], row["county"], note)
             if slug in area_slugs:
                 updated = patch_neighbourhood_page(updated, slug)
         footer_areas_pat = re.compile(r'<nav class="footer-links footer-areas"[^>]*>.*?</nav>')
@@ -1228,8 +1231,8 @@ def main():
         page = replace_tokens(page, values)
         page = strip_review_markup(page)
         page = add_city_service_links(page, slug)
-        if slug in SAMPLE_TOWN_SLUGS:
-            page = rewrite_sample_town_page(page, slug)
+        note = (profiles.get(slug, {}).get("note") or "").strip()
+        page = rewrite_town_page(page, slug, town, county, note)
         dest = OUTPUT_DIR / slug / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         if slug in STRONG_TOWN_SLUGS:
