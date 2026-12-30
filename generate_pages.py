@@ -63,6 +63,7 @@ from page_chrome import (
     website_ref,
 )
 from llms_txt import write_discovery_files
+from sample_town_pages import SAMPLE_TOWN_SLUGS, rewrite_sample_town_page
 from schema_links import link_site_json_ld
 from service_pages import service_paths, write_service_pages
 from site_catalog import CORE_SERVICES, QUOTE_POLICY
@@ -1139,6 +1140,8 @@ def apply_directory_patches(base_dir: Path | None = None) -> None:
         if len(parts) == 3 and parts[0] == URL_PREFIX and parts[2] == "index.html":
             slug = parts[1]
             updated = add_city_service_links(updated, slug)
+            if slug in SAMPLE_TOWN_SLUGS:
+                updated = rewrite_sample_town_page(updated, slug)
             if slug in area_slugs:
                 updated = patch_neighbourhood_page(updated, slug)
         footer_areas_pat = re.compile(r'<nav class="footer-links footer-areas"[^>]*>.*?</nav>')
@@ -1225,6 +1228,8 @@ def main():
         page = replace_tokens(page, values)
         page = strip_review_markup(page)
         page = add_city_service_links(page, slug)
+        if slug in SAMPLE_TOWN_SLUGS:
+            page = rewrite_sample_town_page(page, slug)
         dest = OUTPUT_DIR / slug / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         if slug in STRONG_TOWN_SLUGS:
