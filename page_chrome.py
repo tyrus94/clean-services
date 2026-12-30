@@ -302,7 +302,7 @@ def footer_html(whatsapp_url: str) -> str:
     return f"""<footer class="site-footer">
     <a class="brand brand-footer" href="/"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">CLEANING SERVICES <b>KENYA</b></span></a>
     <p>Professional care. Beautifully clean spaces.</p>
-    <div class="footer-links">{service_links}<a href="/cleaning-services/">Locations</a><a href="/guides/">Guides</a><a href="/testimonials/">Testimonials</a><a href="/privacy-policy/">Privacy Policy</a></div>
+    <div class="footer-links">{service_links}<a href="/cleaning-services/">Locations</a><a href="/guides/">Guides</a><a href="/privacy-policy/">Privacy Policy</a></div>
     <small>© <span id="year"></span> Cleaning Services Kenya. All rights reserved. <span class="footer-credit">Made by <a href="/">Lumen Labs</a></span></small>
     <nav class="footer-links footer-areas" aria-label="Areas we serve in Nairobi"><span>Nairobi areas</span>{nairobi_area_links_html()}</nav>
   </footer>

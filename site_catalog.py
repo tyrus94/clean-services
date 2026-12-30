@@ -1,7 +1,7 @@
 """Central service, quote-factor and citation facts for Cleaning Services Kenya.
 
 llms.txt, homepage reference tables and service-page quote tables are built
-from this module plus towns.csv, town_profiles.json and testimonials.csv.
+from this module plus towns.csv and town_profiles.json.
 Copy stays evergreen: no calendar years, and no invented KES tariffs.
 The live site quotes each property after the details below are known.
 """
@@ -186,7 +186,6 @@ KEY_URLS = [
     ("/move-in-move-out-cleaning/", "Handover cleaning for tenants, landlords and property managers."),
     ("/guides/", "Practical guides for fumigation, pests, upholstery, move-out cleaning and quote factors."),
     ("/guides/cleaning-services-prices-kenya/", "What changes a cleaning quote for each service. No fixed tariff is published."),
-    ("/testimonials/", "Published client testimonials from towns across Kenya."),
     ("/llms.txt", "Short Markdown index for AI search and citation crawlers."),
     ("/llms-full.txt", "Full Markdown reference with service scopes, quote factors and locations."),
 ]
