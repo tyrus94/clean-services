@@ -37,15 +37,15 @@ SAMPLE_COPY = {
         ),
         "local_heading": "Dust, roads and <em>closed houses.</em>",
         "local_intro": (
-            "Nakuru sits in the Rift Valley highlands. In the drier months, roughly December to March, "
-            "wind lifts dust that settles on floors, window sills and fabric. "
+            "Nakuru sits in the Rift Valley highlands. January and February are the driest months, "
+            "and dust settles more easily on floors, window sills and fabric then. "
             "A house that has been shut, or one facing a busy road, often needs more than a quick tidy. "
             "Say that when you enquire, so the quote matches the work."
         ),
         "local_cards": (
             (
                 "Dry-season dust",
-                "Floors, sills and fabric pick up dust faster when the weather is dry and windy. "
+                "Floors, sills and fabric pick up dust faster in the dry months. "
                 "A regular visit can keep up with it. A deep clean is the better start if the house has been left.",
             ),
             (
@@ -210,7 +210,8 @@ SAMPLE_COPY = {
         "local_heading": "New buildings and <em>changing tenants.</em>",
         "local_intro": (
             "Ruiru is in Kiambu County, next to Nairobi and Thika Road. "
-            "Between 2009 and 2019 the population rose from 238,858 to 490,120, and a lot of former coffee land became apartments, gated estates and new houses. "
+            "Kiambu County reports that Ruiru Municipality had 490,120 people in the 2019 census, "
+            "and much of the former coffee land is now apartments, gated estates and new houses. "
             "A new unit often needs cleaning after the builders leave, or before furniture arrives. "
             "Name the estate, the block, and whether the unit is empty or furnished."
         ),
