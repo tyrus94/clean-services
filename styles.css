@@ -81,6 +81,83 @@
 .guide-index .service-content h2{font:500 26px/1.2 var(--serif);letter-spacing:0;margin:16px 0 12px}
 .coverage-copy a{color:var(--sage);font-weight:700;border-bottom:1px solid var(--sand)}
 @media(max-width:760px){.guide-table{display:block;overflow-x:auto}}
+@media(max-width:760px){
+  #schedule .guide-table,
+  #service-reference .guide-table{
+    display:block;
+    overflow:visible;
+    width:100%;
+    max-width:none;
+    border-collapse:separate;
+    border-spacing:0;
+  }
+  #schedule .guide-table caption,
+  #service-reference .guide-table caption{
+    display:block;
+    width:100%;
+    margin:0 0 12px;
+  }
+  #schedule .guide-table thead,
+  #service-reference .guide-table thead{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+  #schedule .guide-table tbody,
+  #service-reference .guide-table tbody,
+  #schedule .guide-table tr,
+  #service-reference .guide-table tr,
+  #schedule .guide-table td,
+  #service-reference .guide-table td{
+    display:block;
+    width:100%;
+  }
+  #schedule .guide-table tr,
+  #service-reference .guide-table tr{
+    background:var(--white);
+    border:1px solid var(--sand);
+    margin:0 0 12px;
+  }
+  #schedule .guide-table td,
+  #service-reference .guide-table td{
+    border:0;
+    border-top:1px solid var(--sand);
+    padding:10px 14px 12px;
+    overflow-wrap:break-word;
+    word-break:normal;
+    hyphens:manual;
+  }
+  #schedule .guide-table td:first-child,
+  #service-reference .guide-table td:first-child{
+    background:#ebe5d9;
+    border-top:0;
+    font-weight:700;
+    font-size:15px;
+    line-height:1.4;
+    padding:12px 14px;
+  }
+  #schedule .guide-table td:not(:first-child)::before,
+  #service-reference .guide-table td:not(:first-child)::before{
+    display:block;
+    margin:0 0 4px;
+    color:var(--sage);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.04em;
+    line-height:1.4;
+  }
+  #schedule .guide-table td:nth-child(2)::before{content:"Everyday care"}
+  #schedule .guide-table td:nth-child(3)::before{content:"Deep clean, typical home"}
+  #schedule .guide-table td:nth-child(4)::before{content:"Kids, pets or heavy use"}
+  #service-reference .guide-table td:nth-child(2)::before{content:"What to send"}
+  #service-reference .guide-table td:nth-child(3)::before{content:"Quote note"}
+}
 @media print{
   .announcement,.site-header,.site-footer,.floating-whatsapp,.floating-call,.booking-section,.final-cta,.guide-cta,.trust-strip,.hero-visual,.hero-actions,.no-print{display:none!important}
   .hero{min-height:0;display:block;padding:0 0 8px}
