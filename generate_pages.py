@@ -790,7 +790,7 @@ def update_homepage(town_rows):
             '    <section class="section" id="nairobi-areas">\n'
             '      <div class="section-heading">\n'
             '        <div><p class="eyebrow"><span class="eyebrow-line"></span> NAIROBI NEIGHBOURHOODS</p><h2>Areas we serve<br><em>in Nairobi.</em></h2></div>\n'
-            '        <p class="section-intro">These neighbourhoods have their own pages. The Nairobi city page still covers the city as a whole. If your estate is not listed, name it when you enquire and we will confirm we can reach it. See our <a href="/cleaning-services/nairobi/">cleaning services in Nairobi</a> page for neighbourhood coverage.</p>\n'
+            '        <p class="section-intro">We clean in these neighbourhoods, and across Nairobi as a whole. If your estate is not listed, name it when you enquire and we will confirm we can reach it. For the city as a whole, ask about <a href="/cleaning-services/nairobi/">cleaning services in Nairobi</a>.</p>\n'
             '      </div>\n'
             f'      <ul class="area-chips area-links">{area_chips}</ul>\n'
             '    </section>\n'
@@ -868,11 +868,11 @@ def home_faqs(town_count: int):
     return [
         (
             "What cleaning services does Cleaning Services Kenya offer?",
-            "9 services are listed on this site: house cleaning, office cleaning, deep cleaning, move-in and move-out cleaning, fumigation, carpet cleaning, sofa and mattress cleaning, parapet cleaning, and post-construction cleaning.",
+            "We offer 9 services: house cleaning, office cleaning, deep cleaning, move-in and move-out cleaning, fumigation, carpet cleaning, sofa and mattress cleaning, parapet cleaning, and post-construction cleaning.",
         ),
         (
             "Which towns does Cleaning Services Kenya cover?",
-            f"{town_count} town pages and {area_count} Nairobi neighbourhood pages are published. Availability is confirmed for the exact address before a visit is booked.",
+            f"We take enquiries from {town_count} towns and {area_count} Nairobi neighbourhoods. Availability is confirmed for the exact address before a visit is booked.",
         ),
         (
             "How much does cleaning cost in Kenya?",
@@ -939,7 +939,7 @@ def home_reference_html(town_count: int) -> str:
         '      <table class="guide-table"><caption>Send these details for each service. The quote follows the property in front of us.</caption>'
         "<thead><tr><th>Service</th><th>What to send</th><th>Quote note</th></tr></thead>"
         f"<tbody>{rows}</tbody></table>\n"
-        f'      <p class="section-intro">{town_count} town pages and {len(__import__("page_chrome").NAIROBI_AREA_PAGES)} Nairobi neighbourhood pages are listed on this site.</p>\n'
+        f'      <p class="section-intro">We take enquiries from {town_count} towns and {len(__import__("page_chrome").NAIROBI_AREA_PAGES)} Nairobi neighbourhoods.</p>\n'
         "    </section>\n"
         '    <section class="section faq-section" id="faq">\n'
         '      <div class="center-heading"><p class="eyebrow"><span class="eyebrow-line"></span> GOOD TO KNOW</p>'

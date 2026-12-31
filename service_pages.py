@@ -125,7 +125,7 @@ def _quote_table(page) -> str:
         '<section class="section" id="quote-reference">'
         '<div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> QUOTE REFERENCE</p>'
         "<h2>What to send,<br><em>and what the quote follows.</em></h2></div></div>"
-        '<table class="guide-table"><caption>No KES tariff is published on this site. Figures below are quote inputs, not prices.</caption>'
+        '<table class="guide-table"><caption>No KES tariff is published. Figures below are quote inputs, not prices.</caption>'
         "<thead><tr><th>Service</th><th>What to send</th><th>Quote note</th></tr></thead>"
         f"<tbody>{body}</tbody></table></section>"
     )
@@ -167,7 +167,7 @@ def _town_chips():
         for slug, name in TOWN_LINKS
     )
     return (
-        '<div class="areas-block"><h3>Town pages</h3>'
+        '<div class="areas-block"><h3>Towns</h3>'
         f'<ul class="area-chips area-links">{items}</ul>'
         '<p class="areas-note">Choose a town to enquire. The clean happens at the property, and availability is confirmed before anything is booked.</p></div>'
     )
@@ -552,7 +552,7 @@ PAGES = [
                 "paragraphs": [
                     "Name what you are seeing. A kitchen full of cockroaches, bed bugs in a bedroom, ants along a skirting board, fleas after pets, or mosquitoes in a room that will not settle: each one changes how we plan the visit.",
                     "Bed bugs often involve the mattress and the sofa as well as the room. If you want those cleaned rather than treated, see <a href=\"/sofa-cleaning/\">sofa and upholstery cleaning</a> and tell us in the same message.",
-                    "We carry out the treatment and bring the equipment for that visit. This page does not sell fumigation machines or list machine prices. If you were comparing equipment to buy, the service we offer is the visit itself.",
+                    "We carry out the treatment and bring the equipment for that visit. We do not sell fumigation machines or list machine prices. If you were comparing equipment to buy, the service we offer is the visit itself.",
                 ],
                 "cards": [
                     ("Cockroach fumigation", "Kitchens, drains and shop stores. Tell us how widespread it is and whether the space is a home or a food business."),
@@ -565,15 +565,15 @@ PAGES = [
                 "eyebrow": "FUMIGATION PRICES IN KENYA",
                 "h2_html": "The quote follows<br><em>the property.</em>",
                 "paragraphs": [
-                    "Fumigation prices in Kenya vary with the number of rooms, the pest, how heavy the problem is and whether you want a follow-up. Cleaning Services Kenya does not print a flat rate on this page.",
+                    "Fumigation prices in Kenya vary with the number of rooms, the pest, how heavy the problem is and whether you want a follow-up. Cleaning Services Kenya does not print a flat rate.",
                     "Message the neighbourhood, the pest and the bedroom or floor count. We reply with a figure for that property, or we tell you if we cannot take the address.",
                 ],
             },
         ],
         place_paragraphs=[
-            "Fumigation services in Nairobi are the enquiries we plan around most often. Choose a neighbourhood below, or start from the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>, and say that you want fumigation rather than a general clean.",
-            "For a page about the city on its own, see <a href=\"/fumigation/nairobi/\">fumigation services in Nairobi</a>. See <a href=\"/fumigation/mombasa/\">Fumigation in Mombasa</a> for the coast.",
-            "Fumigation enquiries from Kisumu and other towns are welcome too. Use the town page so the message lands with the right place name.",
+            "Fumigation services in Nairobi are the enquiries we plan around most often. Choose a neighbourhood below, or name the estate when you ask about <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>, and say that you want fumigation rather than a general clean.",
+            "For a Nairobi visit on its own, ask about <a href=\"/fumigation/nairobi/\">fumigation services in Nairobi</a>. See <a href=\"/fumigation/mombasa/\">Fumigation in Mombasa</a> for the coast.",
+            "Fumigation enquiries from Kisumu and other towns are welcome too. Name the town so the message lands with the right place.",
         ],
         steps=[
             ("Describe the pest", "Tell us what you have seen, which rooms, and whether anyone sleeps or cooks there."),
@@ -584,7 +584,7 @@ PAGES = [
             ("What is fumigation?", "It is a pest-control treatment for a room or a whole property, using a spray, mist or fog chosen for the insect and the building. It is booked separately from an ordinary house clean."),
             ("Do you offer fumigation services in Nairobi?", "Yes. Send the neighbourhood, the pest and the type of property. We confirm that we can reach the address before anything is booked."),
             ("Do you treat cockroaches and bed bugs?", "Those are two of the most common reasons people enquire. Name the pest in your message so the quote matches the job."),
-            ("How much do fumigation services cost in Kenya?", "4 details set the quote: the rooms, the pest, how heavy the problem is and whether a follow-up is needed. There is no single price on this page."),
+            ("How much do fumigation services cost in Kenya?", "4 details set the quote: the rooms, the pest, how heavy the problem is and whether a follow-up is needed. There is no single price."),
             ("Do you sell fumigation machines?", "No. We provide the fumigation visit. We do not sell machines or publish machine prices."),
             ("Can you fumigate an office or a shop?", "Send the workplace details and the hours you can give us access. We will say whether that timing works."),
         ],
@@ -636,7 +636,7 @@ PAGES = [
                 "paragraphs": [
                     "Fumigation services in Nairobi are for a building already lived or worked in. Tell us the neighbourhood, the rooms and the pest.",
                     "Shared drains, refuse rooms and ceiling voids let cockroaches and rodents move between flats. One kitchen treatment does not change a shaft the whole block still uses. Mention a neighbour or a ground-floor shop if that seems to be the source.",
-                    "Pest control and fumigation services in Nairobi are booked apart from a clean. <a href=\"/house-cleaning/\">House cleaning</a> and <a href=\"/office-cleaning/\">office cleaning</a> remove dirt. They do not replace a treatment. Name both if you want both. Outside the city, see <a href=\"/fumigation/mombasa/\">fumigation in Mombasa</a> or the <a href=\"/fumigation/\">fumigation page</a>. For a general clean, use the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>.",
+                    "Pest control and fumigation services in Nairobi are booked apart from a clean. <a href=\"/house-cleaning/\">House cleaning</a> and <a href=\"/office-cleaning/\">office cleaning</a> remove dirt. They do not replace a treatment. Name both if you want both. Outside the city, see <a href=\"/fumigation/mombasa/\">fumigation in Mombasa</a> or ask about <a href=\"/fumigation/\">fumigation across Kenya</a>. For a general clean, ask about <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>.",
                 ],
             },
             {
@@ -696,8 +696,8 @@ PAGES = [
             },
         ],
         place_paragraphs=[
-            "Name the neighbourhood. Open its page below and say the job is fumigation. The visit is still confirmed for that property.",
-            "For a general clean, see the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>. Other towns use the <a href=\"/fumigation/\">fumigation page</a>. Related visits: <a href=\"/house-cleaning/\">house cleaning</a>, <a href=\"/office-cleaning/\">office cleaning</a>, <a href=\"/carpet-cleaning/\">carpet cleaning</a>, <a href=\"/sofa-cleaning/\">sofa cleaning</a> and <a href=\"/parapet-cleaning/\">parapet cleaning</a>.",
+            "Name the neighbourhood below and say the job is fumigation. The visit is still confirmed for that property.",
+            "For a general clean, ask about <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>. Other towns can ask about <a href=\"/fumigation/\">fumigation across Kenya</a>. Related visits: <a href=\"/house-cleaning/\">house cleaning</a>, <a href=\"/office-cleaning/\">office cleaning</a>, <a href=\"/carpet-cleaning/\">carpet cleaning</a>, <a href=\"/sofa-cleaning/\">sofa cleaning</a> and <a href=\"/parapet-cleaning/\">parapet cleaning</a>.",
         ],
         steps=[
             ("Tell us what you see", "Neighbourhood, pest, property and rooms. A photo helps."),
@@ -710,7 +710,7 @@ PAGES = [
             ("Which pests can the visit cover?", "Cockroaches, bed bugs, termites, rodents and mosquitoes. Say which, and where. Rodents are not planned the same way as cockroaches."),
             ("Can a restaurant, office or school request a visit?", "Yes. Pest control and fumigation services in Nairobi cover homes and workplaces. Offer a time when those rooms are not in use."),
             ("How should we prepare?", "Clear the kitchen, put open food away, list the active rooms, and have someone there to open them."),
-            ("Which neighbourhoods can enquire?", "Use the neighbourhood pages linked below. Other estates can ask too. Each property is confirmed in the reply."),
+            ("Which neighbourhoods can enquire?", "Name one of the neighbourhoods below. Other estates can ask too. Each property is confirmed in the reply."),
         ],
     ),
     _page(
@@ -736,7 +736,7 @@ PAGES = [
                 "h2_html": "From a single rug<br><em>to an office floor.</em>",
                 "paragraphs": [
                     "Nairobi dust, rainy-season mud and everyday foot traffic settle into carpet pile. Vacuuming lifts the surface. Tea, soda, mud from the gate and the grey film in a hallway often need a proper carpet clean.",
-                    "If the floors are tile, terrazzo or wood, ask for <a href=\"/house-cleaning/\">house cleaning</a> instead. This page is for rugs and fitted carpet. Fabric sofas in the same room can be quoted with <a href=\"/sofa-cleaning/\">sofa cleaning</a>.",
+                    "If the floors are tile, terrazzo or wood, ask for <a href=\"/house-cleaning/\">house cleaning</a> instead. Carpet cleaning is for rugs and fitted carpet. Fabric sofas in the same room can be quoted with <a href=\"/sofa-cleaning/\">sofa cleaning</a>.",
                 ],
                 "cards": [
                     ("Home carpets", "Living rooms, bedrooms and hallways in houses and apartments. Tell us which rooms and whether anyone will be home."),
@@ -751,14 +751,14 @@ PAGES = [
                 "paragraphs": [
                     "Wool, polypropylene and blended carpets take water differently. If you know the fibre, say so. If you do not, say that too. We would rather see a photo than guess from a one-word description.",
                     "Point out stains when you enquire: tea, juice, ink, mud or something you cannot name. Some marks lift. Some have sat too long. We will tell you when a stain looks unlikely to come out fully.",
-                    "Carpet cleaning prices depend on the area, how soiled the carpet is and whether you want extra time on stains. We quote the job in front of us. There is no rate card on this page.",
+                    "Carpet cleaning prices depend on the area, how soiled the carpet is and whether you want extra time on stains. We quote the job in front of us. There is no rate card.",
                 ],
             },
         ],
         place_paragraphs=[
             "In Nairobi? See <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning in Nairobi</a>.",
-            "Carpet cleaning in Nairobi covers the neighbourhoods on our <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>: Westlands, Kilimani, Lavington, Karen, South B, Kileleshwa, Parklands and Embakasi. If you searched for carpet cleaning near you, the neighbourhood is the detail that lets us confirm the visit.",
-            "If the property is in Nairobi, use <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning in Nairobi</a> and send photos plus the room count or a rough size. Outside the city, the same enquiry covers Kiambu, Kajiado, Machakos and Murang'a. Thika, Ruiru and Machakos pages are linked below. Name the town either way.",
+            "Carpet cleaning in Nairobi covers the neighbourhoods we already name for <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>: Westlands, Kilimani, Lavington, Karen, South B, Kileleshwa, Parklands and Embakasi. If you searched for carpet cleaning near you, the neighbourhood is the detail that lets us confirm the visit.",
+            "If the property is in Nairobi, ask for <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning in Nairobi</a> and send photos plus the room count or a rough size. Outside the city, we also clean carpets in Kiambu, Kajiado, Machakos and Murang'a. Name the town either way.",
         ],
         steps=[
             ("Send the details", "Rooms, approximate size, fibre if you know it, and the stains you care about."),
@@ -770,7 +770,7 @@ PAGES = [
             ("Can you clean office carpets?", "Share the floor area and a time when we can work around staff. Office carpet is a normal enquiry."),
             ("Do you clean loose rugs as well as fitted carpet?", "Yes. Tell us the size and whether the rug can be cleaned where it lies."),
             ("How much do carpet cleaning services cost?", "3 details set the quote: the area, the soil and any stain work. Send those details and we will price that carpet."),
-            ("Can you also clean the sofa?", "Ask for both. Sofa and upholstery cleaning is quoted on its own page and can be booked for the same day when the schedule allows."),
+            ("Can you also clean the sofa?", "Ask for both. Sofa and upholstery cleaning is quoted as its own visit and can be booked for the same day when the schedule allows."),
         ],
     ),
     _page(
@@ -797,7 +797,7 @@ PAGES = [
                 "paragraphs": [
                     "A sofa set in a Kenyan living room collects tea, juice, dust and the traffic of a household. We clean it in your home. There is no need to send the furniture anywhere.",
                     "Say whether you have a two-seater, a corner suite or a 7-seater. The seat count changes the time and the quote. Fabric, leather and mixed suites are priced from what you describe, and photos help.",
-                    "Upholstery cleaning on this page also covers fabric dining chairs and loose cushions when they are part of the same visit. Tell us the count.",
+                    "Upholstery cleaning also covers fabric dining chairs and loose cushions when they are part of the same visit. Tell us the count.",
                 ],
                 "cards": [
                     ("Fabric sofas", "The usual request: a fabric couch or a full sofa set with cushions. Mention stains you want treated."),
@@ -811,16 +811,16 @@ PAGES = [
                 "eyebrow": "MATTRESSES",
                 "h2_html": "Mattress cleaning<br><em>with the same visit.</em>",
                 "paragraphs": [
-                    "Mattress cleaning is a common add-on when the sofa is already being done, or on its own when a bed needs attention. The dedicated page is <a href=\"/mattress-cleaning/\">mattress cleaning</a>. Tell us the bed size and how many mattresses.",
+                    "Mattress cleaning is a common add-on when the sofa is already being done, or on its own when a bed needs attention. Ask for <a href=\"/mattress-cleaning/\">mattress cleaning</a>. Tell us the bed size and how many mattresses.",
                     "If the reason is bed bugs rather than stains or dust, start with <a href=\"/fumigation/\">fumigation</a> and mention the mattress. A clean and a pest treatment solve different problems, and we will quote the one you actually need.",
-                    "Sofa cleaning prices in Kenya follow the seats, the material and the staining. A mattress adds its own line. We send the figure after we have those details. Nothing on this page is a fixed tariff.",
+                    "Sofa cleaning prices in Kenya follow the seats, the material and the staining. A mattress adds its own line. We send the figure after we have those details. Nothing here is a fixed tariff.",
                 ],
             },
         ],
         place_paragraphs=[
             "In Nairobi? See <a href=\"/sofa-cleaning/nairobi/\">sofa cleaning in Nairobi</a>.",
-            "Sofa set cleaning in Nairobi is booked from the neighbourhood pages below, or from the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>. Tell us the material, how many seats are in the set, and the area. We confirm the visit before it is booked.",
-            "If the sofa is in Nairobi, use <a href=\"/sofa-cleaning/nairobi/\">sofa cleaning in Nairobi</a>. Outside the city, sofa cleaning is also taken in Kiambu, Kajiado, Machakos and Murang'a. Open that town's page, or write the town in the form. The living-room carpet can be added from the <a href=\"/carpet-cleaning/nairobi/\">Nairobi carpet page</a> when the property is in the city.",
+            "Sofa set cleaning in Nairobi can be booked for the neighbourhoods below, or by naming the estate when you write about <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>. Tell us the material, how many seats are in the set, and the area. We confirm the visit before it is booked.",
+            "If the sofa is in Nairobi, ask for <a href=\"/sofa-cleaning/nairobi/\">sofa cleaning in Nairobi</a>. Outside the city, we also clean sofas in Kiambu, Kajiado, Machakos and Murang'a. Write the town in the form. If the property is in the city, the living-room carpet can be added with <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning in Nairobi</a>.",
         ],
         steps=[
             ("Describe the suite", "Seats, fabric or leather, stains, and whether a mattress is included."),
@@ -861,7 +861,7 @@ PAGES = [
                 "paragraphs": [
                     "Parapet cleaning services in Nairobi are usually for mid-rise and high-rise buildings: balcony fronts, rooftop parapets and the exterior walls around them. It is outdoor work. Interior <a href=\"/office-cleaning/\">office cleaning</a> and <a href=\"/house-cleaning/\">house cleaning</a> are separate bookings.",
                     "Access has to be arranged for that building. The visit might be from a balcony, from the roof, or by another route the caretaker or property manager allows. We agree the route before we set a date. We do not arrive and invent a way onto a facade.",
-                    "This page is for booking the clean. Staff vacancies are not advertised here.",
+                    "This enquiry is for booking the clean. Staff vacancies are not advertised here.",
                 ],
                 "cards": [
                     ("Apartment blocks", "Balcony parapets and shared exterior walls. A manager may need to approve access even when a resident makes the enquiry."),
@@ -882,7 +882,7 @@ PAGES = [
                 ],
                 "paragraphs": [
                     "Include these details so the quote is for the right building.",
-                    "Parapet cleaning prices depend on the area, the height and the access. We quote after those facts are clear. There is no flat national rate on this page.",
+                    "Parapet cleaning prices depend on the area, the height and the access. We quote after those facts are clear. There is no flat national rate.",
                     "If the building also needs an indoor office clean or a pest treatment, mention <a href=\"/office-cleaning/\">office cleaning</a> or <a href=\"/fumigation/\">fumigation</a> in the same message and we will separate the quotes.",
                 ],
             },
@@ -891,14 +891,14 @@ PAGES = [
                 "h2_html": "Photos of balconies<br><em>and parapet walls.</em>",
                 "paragraphs": [
                     "For a Nairobi apartment block, send photos of the balcony fronts and the parapet walls from the ground, and from inside the balcony if you already have access.",
-                    "Name the estate, the building and how many balconies are in the job. If a manager or caretaker must approve roof or balcony access, say who that person is. The city overview is the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>.",
+                    "Name the estate, the building and how many balconies are in the job. If a manager or caretaker must approve roof or balcony access, say who that person is. If you are comparing estates, we also clean across <a href=\"/cleaning-services/nairobi/\">Nairobi</a>.",
                 ],
             },
         ],
         place_paragraphs=[
-            "Parapet cleaning in Nairobi can be requested for the neighbourhoods on our <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>, including Westlands, Kilimani, Lavington, Parklands, Kileleshwa, Karen, South B and Embakasi. The building address still has to be confirmed.",
+            "Parapet cleaning in Nairobi can be requested for the neighbourhoods we already name for <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>, including Westlands, Kilimani, Lavington, Parklands, Kileleshwa, Karen, South B and Embakasi. The building address still has to be confirmed.",
             "Outside the city, parapet cleaning is also taken in Kiambu, Kajiado, Machakos and Murang'a. Name the town. Coastal salt and upcountry dust leave different marks, so the location matters to the quote.",
-            "Parapet cleaning in <a href=\"/cleaning-services/mombasa/\">Mombasa</a>, <a href=\"/cleaning-services/nakuru/\">Nakuru</a>, <a href=\"/cleaning-services/kisumu/\">Kisumu</a>, <a href=\"/cleaning-services/eldoret/\">Eldoret</a> and <a href=\"/cleaning-services/thika/\">Thika</a> can be requested from each town page. Tell us the town, the height and who controls access.",
+            "Parapet cleaning in <a href=\"/cleaning-services/mombasa/\">Mombasa</a>, <a href=\"/cleaning-services/nakuru/\">Nakuru</a>, <a href=\"/cleaning-services/kisumu/\">Kisumu</a>, <a href=\"/cleaning-services/eldoret/\">Eldoret</a> and <a href=\"/cleaning-services/thika/\">Thika</a> can be requested for each of those towns. Tell us the town, the height and who controls access.",
         ],
         steps=[
             ("Show us the building", "Photos, floors and the town are enough to start."),
@@ -908,10 +908,10 @@ PAGES = [
         faqs=[
             ("What is parapet cleaning?", "It is the cleaning of parapet walls: the low walls at roof edges and balcony fronts, and often the exterior band around them. It is outside work, planned around safe access."),
             ("Do you offer parapet cleaning in Nairobi?", "Yes. Send the neighbourhood, the height and how the wall can be reached. We confirm the building before we book."),
-            ("Do you work outside Nairobi?", "Enquiries from other Kenyan towns are welcome. Use the town pages below and write parapet cleaning as the service."),
-            ("How much do parapet cleaning services cost?", "3 details set the quote: height, area and access. We quote the building you describe. This page has no fixed fee."),
+            ("Do you work outside Nairobi?", "Enquiries from other Kenyan towns are welcome. Name the town and write parapet cleaning as the service."),
+            ("How much do parapet cleaning services cost?", "3 details set the quote: height, area and access. We quote the building you describe. There is no fixed fee."),
             ("Can a resident book, or only a manager?", "Either person can enquire. Shared exterior walls often need the building's permission, and we will ask for that before the visit."),
-            ("Is this a vacancy listing?", "No. This page is for requesting parapet cleaning. It does not advertise jobs."),
+            ("Is this a vacancy listing?", "No. This enquiry is for requesting parapet cleaning. It does not advertise jobs."),
             ("Is parapet cleaning the same as exterior wall washing?", "They overlap. Parapet cleaning covers the low walls at roof edges and balcony fronts and usually the exterior band around them. Tell us exactly which surfaces you want washed and we'll confirm the scope."),
         ],
     ),
@@ -960,7 +960,7 @@ PAGES = [
                     "Landlords and tenants use move-in and move-out cleaning so an empty or nearly empty home is ready for the next person. See <a href=\"/move-in-move-out-cleaning/\">move-in and move-out cleaning</a> for the handover brief. Tell us the bedroom count, whether it is furnished, and the date the keys change.",
                     "Tile, terrazzo and wood floors are part of a house clean. Fitted carpets are better booked with <a href=\"/carpet-cleaning/\">carpet cleaning</a>, and fabric sofas with <a href=\"/sofa-cleaning/\">sofa cleaning</a>. Pests are a <a href=\"/fumigation/\">fumigation</a> enquiry. Mention them together if you want one conversation and separate lines on the quote.",
                     "Buildings can also request <a href=\"/parapet-cleaning/\">parapet cleaning</a> for balcony fronts and roof edges.",
-                    "How much house cleaning costs in Nairobi, or anywhere else we visit, depends on rooms, condition and the type of clean. Send those three and we reply with a figure. This page does not publish a price list.",
+                    "How much house cleaning costs in Nairobi, or anywhere else we visit, depends on rooms, condition and the type of clean. Send those three and we reply with a figure. We do not publish a price list.",
                 ],
                 "cards": [
                     ("Apartments", "Flats and maisonettes. The floor and the bedroom count are the details that matter."),
@@ -972,8 +972,8 @@ PAGES = [
         ],
         place_paragraphs=[
             "In Nairobi? See <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a>.",
-            "House cleaning services in Nairobi cover the neighbourhoods named on the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>: Westlands, Kilimani, Lavington, Karen, South B, Kileleshwa, Parklands and Embakasi. If you searched for house cleaning near you, write the estate as well as the city.",
-            "If the home is in Nairobi, start at <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a>. Outside the city, house cleaning is also taken in Kiambu, Kajiado, Machakos and Murang'a. Thika, Ruiru, Kitengela and Machakos are linked below. <a href=\"/office-cleaning/nairobi/\">Office cleaning in Nairobi</a> is the page to use when the Nairobi property is a workplace.",
+            "House cleaning services in Nairobi cover the neighbourhoods we already name for <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>: Westlands, Kilimani, Lavington, Karen, South B, Kileleshwa, Parklands and Embakasi. If you searched for house cleaning near you, write the estate as well as the city.",
+            "If the home is in Nairobi, ask for <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a>. Outside the city, we also clean homes in Kiambu, Kajiado, Machakos and Murang'a. If the Nairobi property is a workplace, ask for <a href=\"/office-cleaning/nairobi/\">office cleaning in Nairobi</a>.",
         ],
         steps=[
             ("Tell us the house", "Town, bedrooms, bathrooms, and regular, deep or move-out."),
@@ -1029,14 +1029,14 @@ PAGES = [
                 "paragraphs": [
                     "Some offices want the clean finished before staff arrive. Others want it after closing. Write the window you have in mind. We only agree a time we can actually keep.",
                     "Office cleaning prices follow the floor area, the number of washrooms and how many visits you want each week. A shop with one room is a different quote from a full floor. Send the size and the frequency. There is no printed tariff here.",
-                    "A home office inside a house is usually <a href=\"/house-cleaning/\">house cleaning</a>. Use this page when the space is a workplace with its own entrance, staff or customers.",
+                    "A home office inside a house is usually <a href=\"/house-cleaning/\">house cleaning</a>. Ask for office cleaning when the space is a workplace with its own entrance, staff or customers.",
                 ],
             },
         ],
         place_paragraphs=[
             "In Nairobi? See <a href=\"/office-cleaning/nairobi/\">office cleaning in Nairobi</a>.",
-            "For office cleaning in Nairobi, name the neighbourhood. Our <a href=\"/cleaning-services/nairobi/\">Nairobi page</a> already lists Westlands, Kilimani, Lavington, Parklands, Kileleshwa, Karen, South B and Embakasi. Other estates are fine to ask about.",
-            "If the workplace is in Nairobi, use <a href=\"/office-cleaning/nairobi/\">office cleaning in Nairobi</a>. Outside the city, office cleaning is also taken in Kiambu, Kajiado, Machakos and Murang'a. Open the town page or write the town in the form so the reply is about the right place.",
+            "For office cleaning in Nairobi, name the neighbourhood. We already clean offices in Westlands, Kilimani, Lavington, Parklands, Kileleshwa, Karen, South B and Embakasi, and across <a href=\"/cleaning-services/nairobi/\">Nairobi</a>. Other estates are fine to ask about.",
+            "If the workplace is in Nairobi, ask for <a href=\"/office-cleaning/nairobi/\">office cleaning in Nairobi</a>. Outside the city, we also clean offices in Kiambu, Kajiado, Machakos and Murang'a. Write the town in the form so the reply is about the right place.",
         ],
         steps=[
             ("Describe the workplace", "Area, washrooms, town and how often you want the clean."),

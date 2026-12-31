@@ -36,6 +36,14 @@
   .nav-services-menu a{padding:8px 0}
   .site-footer{padding-bottom:120px}
 }
+@media(max-width:760px){
+  body{padding-bottom:156px}
+  .section,.coverage,.about-copy,.final-cta,.site-footer{padding-right:128px}
+  .site-footer{padding-bottom:156px}
+  .final-cta{padding-bottom:156px}
+  .guide-table{margin-bottom:28px}
+  .faq-list{padding-bottom:24px}
+}
 
 .town-directory{columns:2;column-gap:50px;padding-left:20px;margin-top:35px}.town-directory li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--sand);font-size:13px}.town-directory a{color:var(--sage);font-weight:700}.town-directory span{color:var(--muted);font-size:11px}@media(max-width:600px){.town-directory{columns:1}}
 /* Local content + FAQ */
@@ -207,7 +215,7 @@
     font-weight:700;
   }
   #choose .guide-table td:nth-child(2)::before{content:"When it fits";display:block;margin:0 0 4px;color:var(--sage);font-size:11px;font-weight:700}
-  #choose .guide-table td:nth-child(3)::before{content:"Page";display:block;margin:0 0 4px;color:var(--sage);font-size:11px;font-weight:700}
+  #choose .guide-table td:nth-child(3)::before{content:"See";display:block;margin:0 0 4px;color:var(--sage);font-size:11px;font-weight:700}
   #compare .guide-table td:nth-child(2)::before{content:"When it fits";display:block;margin:0 0 4px;color:var(--sage);font-size:11px;font-weight:700}
   #compare .guide-table td:nth-child(3)::before{content:"What to send";display:block;margin:0 0 4px;color:var(--sage);font-size:11px;font-weight:700}
 }
