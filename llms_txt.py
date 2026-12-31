@@ -74,7 +74,7 @@ def render_llms_txt(base_dir: Path | None = None) -> str:
         f"# {SITE_NAME}",
         "",
         f"> {SITE_NAME} ({SITE_URL}) is a service-area cleaning company. "
-        f"Teams clean at the customer's property in Nairobi, Mombasa and {town_count} towns across Kenya. "
+        f"Teams clean at the customer's property in Nairobi, Kiambu, Kajiado, Machakos and Murang'a. "
         f"Book by phone or WhatsApp on {PHONE_DISPLAY}.",
         "",
         "This file is a short Markdown index for AI search and citation tools. "
@@ -139,7 +139,7 @@ def render_llms_full_txt(base_dir: Path | None = None) -> str:
         f"- Name: {SITE_NAME}",
         f"- Website: {SITE_URL}/",
         f"- Phone / WhatsApp: {PHONE_DISPLAY}",
-        f"- Coverage: {town_count} town pages, {area_count} Nairobi neighbourhood pages and {kiambu_count} Kiambu County area page",
+        f"- Coverage: Nairobi, Kiambu, Kajiado, Machakos and Murang'a. The directory still lists {town_count} town pages, {area_count} Nairobi neighbourhood pages and {kiambu_count} Kiambu County area page",
         "- Booking: a WhatsApp or form message is an enquiry. Nothing is booked until the team confirms availability.",
         "",
         "## Pricing policy and quote-factor table",

@@ -36,6 +36,14 @@
   .nav-services-menu a{padding:8px 0}
   .site-footer{padding-bottom:120px}
 }
+@media(max-width:760px){
+  body{padding-bottom:156px}
+  .section,.coverage,.about-copy,.final-cta,.site-footer{padding-right:128px}
+  .site-footer{padding-bottom:156px}
+  .final-cta{padding-bottom:156px}
+  .guide-table{margin-bottom:28px}
+  .faq-list{padding-bottom:24px}
+}
 
 .town-directory{columns:2;column-gap:50px;padding-left:20px;margin-top:35px}.town-directory li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--sand);font-size:13px}.town-directory a{color:var(--sage);font-weight:700}.town-directory span{color:var(--muted);font-size:11px}@media(max-width:600px){.town-directory{columns:1}}
 /* Local content + FAQ */
@@ -157,6 +165,59 @@
   #schedule .guide-table td:nth-child(4)::before{content:"Kids, pets or heavy use"}
   #service-reference .guide-table td:nth-child(2)::before{content:"What to send"}
   #service-reference .guide-table td:nth-child(3)::before{content:"Quote note"}
+}
+@media(max-width:760px){
+  #choose .guide-table,
+  #compare .guide-table{
+    display:block;
+    overflow:visible;
+    width:100%;
+    max-width:none;
+  }
+  #choose .guide-table caption,
+  #compare .guide-table caption{
+    display:block;
+    margin:0 0 12px;
+  }
+  #choose .guide-table thead,
+  #compare .guide-table thead{
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+  }
+  #choose .guide-table tbody,
+  #compare .guide-table tbody,
+  #choose .guide-table tr,
+  #compare .guide-table tr,
+  #choose .guide-table td,
+  #compare .guide-table td{
+    display:block;
+    width:100%;
+  }
+  #choose .guide-table tr,
+  #compare .guide-table tr{
+    background:var(--white);
+    border:1px solid var(--sand);
+    margin:0 0 12px;
+  }
+  #choose .guide-table td,
+  #compare .guide-table td{
+    border:0;
+    border-top:1px solid var(--sand);
+    padding:10px 14px 12px;
+  }
+  #choose .guide-table td:first-child,
+  #compare .guide-table td:first-child{
+    background:#ebe5d9;
+    border-top:0;
+    font-weight:700;
+  }
+  #choose .guide-table td:nth-child(2)::before{content:"When it fits";display:block;margin:0 0 4px;color:var(--sage);font-size:11px;font-weight:700}
+  #choose .guide-table td:nth-child(3)::before{content:"See";display:block;margin:0 0 4px;color:var(--sage);font-size:11px;font-weight:700}
+  #compare .guide-table td:nth-child(2)::before{content:"When it fits";display:block;margin:0 0 4px;color:var(--sage);font-size:11px;font-weight:700}
+  #compare .guide-table td:nth-child(3)::before{content:"What to send";display:block;margin:0 0 4px;color:var(--sage);font-size:11px;font-weight:700}
 }
 @media print{
   .announcement,.site-header,.site-footer,.floating-whatsapp,.floating-call,.booking-section,.final-cta,.guide-cta,.trust-strip,.hero-visual,.hero-actions,.no-print{display:none!important}

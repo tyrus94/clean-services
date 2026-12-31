@@ -43,7 +43,7 @@ EXTRA_PAGES = [
                 "eyebrow": "WHAT THE VISIT IS FOR",
                 "h2_html": "Stains, dust, odour<br><em>and steam cleaning.</em>",
                 "paragraphs": [
-                    "A mattress collects sweat, dust and the odd spill. Vacuuming the surface does not reach what has soaked in. This page is for cleaning the mattress where it sits, not for taking it to a workshop.",
+                    "A mattress collects sweat, dust and the odd spill. Vacuuming the surface does not reach what has soaked in. Mattress cleaning is done where the mattress sits, not by taking it to a workshop.",
                     "Steam cleaning is one method we discuss when the fabric and the stain allow it. It is not the right tool for every mattress. Say if the cover is foam, spring, or a pillow-top, and whether the mattress can stand on its side to dry.",
                     "If the reason is bed bugs rather than stains or dust, start with <a href=\"/fumigation/\">fumigation</a> and mention the mattress. A clean and a pest treatment solve different problems. Sofa work in the same home is <a href=\"/sofa-cleaning/\">sofa cleaning</a>.",
                 ],
@@ -75,7 +75,7 @@ EXTRA_PAGES = [
                 "eyebrow": "WHAT CHANGES THE QUOTE",
                 "h2_html": "Bed size and count<br><em>come first.</em>",
                 "paragraphs": [
-                    "The quote follows the number of mattresses and the bed sizes. Stain work and a steam pass can add time. There is no mattress tariff on this page.",
+                    "The quote follows the number of mattresses and the bed sizes. Stain work and a steam pass can add time. There is no mattress tariff.",
                     "A sofa in the same home can be quoted on the same message. The two jobs stay separate lines.",
                 ],
                 "table": (
@@ -92,7 +92,7 @@ EXTRA_PAGES = [
             },
         ],
         place_paragraphs=[
-            "In Nairobi, name the neighbourhood. Our <a href=\"/cleaning-services/nairobi/\">Nairobi page</a> lists the estates that already have their own pages.",
+            "In Nairobi, name the neighbourhood. We already clean in the estates named for <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>.",
             "Mattress cleaning can also be requested in Mombasa, Kisumu, Nakuru, Eldoret, Thika and the other towns linked below. Write the town in the form so the reply is about the right place.",
             "How often to refresh a mattress, sofa or carpet is covered in the guide on <a href=\"/guides/how-often-to-clean-carpets-sofas-mattresses/\">how often to clean carpets, sofas and mattresses</a>.",
         ],
@@ -107,7 +107,7 @@ EXTRA_PAGES = [
             ("Do you steam clean mattresses?", "Steam is discussed when the fabric and the stain allow it. Say if you want steam, and we will confirm whether that mattress can take it."),
             ("Can you remove every stain and smell?", "Not always. Some marks have sat too long. We tell you when a stain or odour looks unlikely to come out fully."),
             ("What if the problem is bed bugs?", "Start with a fumigation enquiry and mention the mattress. Cleaning and pest treatment are different jobs."),
-            ("How is a mattress clean quoted?", "The quote follows the number of mattresses and the bed sizes. Stain work can add time. This page does not list a tariff."),
+            ("How is a mattress clean quoted?", "The quote follows the number of mattresses and the bed sizes. Stain work can add time. We do not list a tariff."),
         ],
     ),
     _page(
@@ -142,7 +142,7 @@ EXTRA_PAGES = [
                 "h2_html": "A reset, not<br><em>the weekly tidy.</em>",
                 "paragraphs": [
                     "Routine <a href=\"/house-cleaning/\">house cleaning</a> keeps kitchens, bathrooms and floors in order on a weekly or fortnightly rhythm. Deep cleaning is the one-off pass that reaches grease, skirtings, fans, window tracks and the corners that rhythm skips.",
-                    "It suits a home before visitors, a house that has gone a long time between cleans, or a tenant who wants the place reset without treating it as a handover. Move-in and move-out work has its own page: <a href=\"/move-in-move-out-cleaning/\">move-in and move-out cleaning</a>.",
+                    "It suits a home before visitors, a house that has gone a long time between cleans, or a tenant who wants the place reset without treating it as a handover. If keys are changing hands, ask for <a href=\"/move-in-move-out-cleaning/\">move-in and move-out cleaning</a>.",
                     "If painters or builders have just left, say so. Dust, paint flecks and residue belong on <a href=\"/post-construction-cleaning/\">post-construction cleaning</a>, which is heavier than a lived-in deep clean.",
                 ],
                 "cards": [
@@ -173,7 +173,7 @@ EXTRA_PAGES = [
                 "eyebrow": "WHAT CHANGES THE QUOTE",
                 "h2_html": "Rooms, condition<br><em>and the extras.</em>",
                 "paragraphs": [
-                    "The quote follows the number of rooms, the condition and whether this is a deep clean rather than regular upkeep. There is no flat house-cleaning figure on this page.",
+                    "The quote follows the number of rooms, the condition and whether this is a deep clean rather than regular upkeep. There is no flat house-cleaning figure.",
                 ],
                 "table": (
                     "These inputs change a deep-clean quote. They are not prices.",
@@ -203,7 +203,7 @@ EXTRA_PAGES = [
             ("Is deep cleaning the same as move-out cleaning?", "No. Move-out cleaning is a handover of an empty or nearly empty home. Deep cleaning is usually a lived-in house that needs a thorough reset."),
             ("Do you clean inside cupboards?", "Only when you ask. Say which storage should be opened."),
             ("Can I book deep cleaning outside Nairobi?", "Yes. Name the town. Availability is confirmed for that address before anything is booked."),
-            ("How is a deep clean quoted?", "The quote follows the rooms, the condition and the extras. This page does not publish a flat figure."),
+            ("How is a deep clean quoted?", "The quote follows the rooms, the condition and the extras. We do not publish a flat figure."),
         ],
     ),
     _page(
@@ -218,7 +218,7 @@ EXTRA_PAGES = [
         h1_html="Move-in and move-out<br><em>cleaning in Kenya.</em>",
         slogan_html="Handover cleaning for tenants, landlords and property managers.",
         lead=(
-            "This page is for the clean when keys change. "
+            "Move-in and move-out cleaning is for the clean when keys change. "
             "Tell us whether the home is empty or furnished, the bedroom count, and the date the keys move."
         ),
         image=IMG_MOVE,
@@ -239,7 +239,7 @@ EXTRA_PAGES = [
                 "paragraphs": [
                     "A tenant books a move-out clean so the house can be inspected. A landlord or property manager books a move-in clean so the next occupant walks into a ready home. Both are handover jobs, not a weekly tidy.",
                     "Say who will meet the team and who holds the keys. A caretaker, a tenant and a manager can all enquire. The visit still has to be confirmed for that address.",
-                    "The room-by-room list for packing and inspection is the <a href=\"/guides/move-out-cleaning-checklist-kenya/\">move-out cleaning checklist</a>. Use that guide to prepare, then send the enquiry from this page.",
+                    "The room-by-room list for packing and inspection is the <a href=\"/guides/move-out-cleaning-checklist-kenya/\">move-out cleaning checklist</a>. Use that guide to prepare, then send the enquiry when you are ready.",
                 ],
                 "cards": [
                     ("Tenants", "End of tenancy. Share the inspection date if you have one."),
@@ -269,7 +269,7 @@ EXTRA_PAGES = [
                 "eyebrow": "WHAT CHANGES THE QUOTE",
                 "h2_html": "Bedrooms, furnishing<br><em>and the key date.</em>",
                 "paragraphs": [
-                    "The quote follows the bedroom count, whether the home is furnished or empty, and the handover date. There is no move-out tariff on this page.",
+                    "The quote follows the bedroom count, whether the home is furnished or empty, and the handover date. There is no move-out tariff.",
                     "Fitted carpets are <a href=\"/carpet-cleaning/\">carpet cleaning</a>. Fabric sofas are <a href=\"/sofa-cleaning/\">sofa cleaning</a>. Mattresses are <a href=\"/mattress-cleaning/\">mattress cleaning</a>. A lived-in reset that is not a handover is <a href=\"/deep-cleaning/\">deep cleaning</a>.",
                 ],
                 "table": (
@@ -298,9 +298,9 @@ EXTRA_PAGES = [
             ("Do you offer move-out cleaning in Kenya?", "Yes. Tell us the town, the bedroom count, whether the home is empty, and the date the keys change."),
             ("Can a landlord or property manager book?", "Yes. Tenants, landlords and managers can all enquire. Say who will open the house."),
             ("Is move-in cleaning different from move-out cleaning?", "The rooms are similar. Move-in is before you unpack. Move-out is before inspection. Say which one you need."),
-            ("Should I use the moving checklist guide?", "Yes. The move-out cleaning checklist is the room-by-room list. This page is where you request the team."),
+            ("Should I use the moving checklist guide?", "Yes. The move-out cleaning checklist is the room-by-room list. Send the enquiry when you want the team."),
             ("Can carpets and sofas be added?", "Yes. Name them. They are quoted as separate lines from the house clean."),
-            ("How is a handover clean quoted?", "The quote follows bedrooms, whether the home is furnished or empty, and the key date. This page does not list a tariff."),
+            ("How is a handover clean quoted?", "The quote follows bedrooms, whether the home is furnished or empty, and the key date. We do not list a tariff."),
         ],
     ),
 ]

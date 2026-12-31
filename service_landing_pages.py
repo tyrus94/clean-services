@@ -123,6 +123,14 @@ LANDING_PAGES = [
                 ],
             },
             {
+                "id": "photos",
+                "eyebrow": "PHOTOS AND SIZE",
+                "h2_html": "Send a photo<br><em>and a measurement.</em>",
+                "paragraphs": [
+                    "Say if the carpet is fitted or loose. Send a room photo and the size, or the room count.",
+                ],
+            },
+            {
                 "id": "tell-us",
                 "eyebrow": "THE FIRST MESSAGE",
                 "h2_html": "Tell us the carpet<br><em>and the mark.</em>",
@@ -144,7 +152,7 @@ LANDING_PAGES = [
                 "eyebrow": "BEFORE WE ARRIVE",
                 "h2_html": "A short list<br><em>before we arrive.</em>",
                 "paragraphs": [
-                    "Do this before the visit. If a caretaker has to open the gate, say so when you enquire. The <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a> is there if you also want a general clean of the home.",
+                    "Do this before the visit. If a caretaker has to open the gate, say so when you enquire. If you also want a general clean of the home, ask about <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>.",
                 ],
                 "bullets": [
                     "Move small stools, shoes and cables off the carpet where you can",
@@ -169,8 +177,8 @@ LANDING_PAGES = [
             ("Can you clean fitted carpets as well as rugs?", "Yes. Say which it is. Fitted carpet is cleaned in place, and loose rugs can be cleaned in the same visit if you list them."),
             ("Can an office carpet be done outside working hours?", "Ask for an early or after-hours slot when you enquire. We'll reply on what can be arranged for that building."),
             ("What should I tell you about a stain?", "What it is if you know (tea, mud, paint, pet), how old it is, and send a photo. Some old stains lighten rather than disappear."),
-            ("Can carpets be cleaned at a move-out?", "Yes. Mention the handover date so the carpet is done before the inspection. Pair it with a move-out clean from the house cleaning page if needed."),
-            ("Which areas can enquire?", "Any estate in Nairobi. The neighbourhood pages below cover the main ones, and others can still ask."),
+            ("Can carpets be cleaned at a move-out?", "Yes. Mention the handover date so the carpet is done before the inspection. Pair it with a move-out clean if needed."),
+            ("Which areas can enquire?", "Any estate in Nairobi. The neighbourhoods below are the main ones, and others can still ask."),
         ],
     ),
     _page(
@@ -230,7 +238,7 @@ LANDING_PAGES = [
                 "paragraphs": [
                     "The visit is at your property. A 3-2-1 against the wall, an L-shape that turns the corner of the room, a single couch, dining chairs with fabric seats, or a row of office chairs: each one is cleaned where it stands. Nothing is collected and returned later.",
                     "Count the seats, including the ones that look cleaner than the rest. A corner suite hides marks on the inner cushions, and a recliner has seams a straight sofa does not. Office seating is the same idea on a smaller scale: tell us how many chairs, and whether they are fabric or a smooth covering.",
-                    "Outside Nairobi, the national page is <a href=\"/sofa-cleaning/\">sofa cleaning across Kenya</a>. If the carpet under the set needs the same day, mention <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning in Nairobi</a> and we will say if both can be done together. A full room reset belongs with <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a>.",
+                    "Outside Nairobi, ask about <a href=\"/sofa-cleaning/\">sofa cleaning across Kenya</a>. If the carpet under the set needs the same day, mention <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning in Nairobi</a> and we will say if both can be done together. A full room reset belongs with <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a>.",
                 ],
                 "cards": [
                     ("Sofa sets", "A 3-2-1, a 2-1, or an L-shape. Count every seat, including the chaise."),
@@ -274,13 +282,13 @@ LANDING_PAGES = [
                 "h2_html": "Before we arrive<br><em>at the property.</em>",
                 "paragraphs": [
                     "Clear throws and anything stored under the sofa, and leave space to walk around the set. Have someone there to open the door. Ask, when you book, how soon the sofa can be used again. It depends on the fabric and the weather, and we will tell you for your set.",
-                    "The wider city page is the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>, if you are still choosing between a sofa visit and a clean of the whole home.",
+                    "If you are still choosing between a sofa visit and a clean of the whole home, we also cover <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>.",
                 ],
             },
         ],
         place_paragraphs=[
             "Sofa enquiries come from across the city. Kilimani, Kileleshwa, Westlands, Lavington, Parklands and the CBD are common for apartments. Karen, Runda and Kiambu Road are common for larger sets in family houses. South B, South C, Embakasi, Kasarani, Ruaka and Nairobi West can ask in the same way.",
-            "Open the neighbourhood page if yours is listed, and name the estate in the message either way. The visit is confirmed for that address.",
+            "Name the neighbourhood if yours is listed, and name the estate in the message either way. The visit is confirmed for that address.",
         ],
         steps=[
             ("Describe the set", "Neighbourhood, shape, number of seats, fabric, and a photo. Add mattresses if you want them."),
@@ -354,10 +362,27 @@ LANDING_PAGES = [
                 "eyebrow": "REGULAR OR ONE-OFF",
                 "h2_html": "A clean planned<br><em>around the household.</em>",
                 "paragraphs": [
-                    "Some homes want a weekly or fortnightly visit that keeps the kitchen, bathrooms and floors in order. Others want a single day because guests are coming, a term is starting, or the house has gone too long between cleans. Say which you want. A standing day and a one-off are agreed differently, and we confirm in the reply whether that rhythm works for your area.",
-                    "If a house help already covers the daily sweep, the visit can sit around that routine rather than repeat it. Tell us what they do, and what you still want done: inside the oven, the balcony, the windows, or the rooms they do not reach. We are not a placement service for domestic staff. This page is for a cleaning visit you book with us.",
-                    "Towns outside the city use <a href=\"/house-cleaning/\">house cleaning across Kenya</a>. The city overview, if you are comparing services, is the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>.",
+                    "Some homes want a weekly or fortnightly visit. Others want a single day because guests are coming or the house has gone too long between cleans. Say which you want.",
+                    "If a house help already covers the daily sweep, tell us what they do and what you still want done. House cleaning is a visit you book with us.",
+                    "Towns outside the city use <a href=\"/house-cleaning/\">house cleaning across Kenya</a>. If you are comparing services in the city, we also cover <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>.",
                 ],
+            },
+            {
+                "id": "compare",
+                "eyebrow": "WHICH CLEAN",
+                "h2_html": "Regular, deep<br><em>or a moving clean.</em>",
+                "paragraphs": [
+                    "Use the row that matches the home.",
+                ],
+                "table": (
+                    "A short comparison for a Nairobi flat or house.",
+                    ["Ask for", "When it fits", "What to send"],
+                    [
+                        ["Regular clean", "Weekly or fortnightly upkeep.", "Estate, rooms and a day."],
+                        ["Deep clean", "The home needs more than upkeep.", "Rooms that need the heavier work."],
+                        ["Moving clean", "Keys are changing hands.", "Key date, empty or furnished, who opens."],
+                    ],
+                ),
             },
             {
                 "id": "homes",
@@ -382,7 +407,7 @@ LANDING_PAGES = [
                 "paragraphs": [
                     "A regular clean keeps the week in order. A deep clean goes further: kitchen grease behind the cooker, bathroom build-up, inside cupboards you have asked us to open, window tracks, and balconies that collected dust through the dry season. Say which of those you want. We only open storage you have named.",
                     "People book this before Christmas, before a ruracio weekend, or when family is flying in and the spare room has been shut. It is still a house-cleaning visit. Name it as a deep clean so the reply matches the time on site.",
-                    "If builders or painters have just left, that is <a href=\"/post-construction-cleaning/\">post-construction cleaning</a>, not a lived-in deep clean. Dust in the tracks and paint flecks on the tiles are a different job, and it should be booked on that page.",
+                    "If builders or painters have just left, that is <a href=\"/post-construction-cleaning/\">post-construction cleaning</a>, not a lived-in deep clean. Dust in the tracks and paint flecks on the tiles are a different job, and it should be booked as that visit.",
                 ],
             },
             {
@@ -414,7 +439,7 @@ LANDING_PAGES = [
             },
         ],
         place_paragraphs=[
-            "Use the neighbourhood pages for Westlands, Kilimani, Kileleshwa, Lavington, Karen, Runda, Kiambu Road, the CBD, South B, South C, Embakasi, Parklands, Kasarani, Ruaka and Nairobi West. If your estate is not named, write it in the message.",
+            "Name the estate: Westlands, Kilimani, Kileleshwa, Lavington, Karen, Runda, Kiambu Road, the CBD, South B, South C, Embakasi, Parklands, Kasarani, Ruaka or Nairobi West. If your estate is not named, write it in the message.",
             "A house in Karen and a bedsitter in Kasarani are both Nairobi. They are not the same booking, which is why the estate belongs in the first line.",
         ],
         steps=[
@@ -428,7 +453,7 @@ LANDING_PAGES = [
             ("What is the difference between regular cleaning and a deep clean?", "Regular cleaning keeps the house tidy week to week. A deep clean goes further, into kitchen grease, bathroom build-up, inside cupboards and window tracks. Say which you need."),
             ("Can you clean an empty house before I move in or after I move out?", "Yes. Give the handover date and who will open the unit, for example the caretaker or agent."),
             ("Do I need to be home?", "Someone has to let the team in. If that's a caretaker or a house help, tell us when you enquire."),
-            ("Which estates can enquire?", "Anywhere in Nairobi. Use the neighbourhood pages below, or name your estate in the message."),
+            ("Which estates can enquire?", "Anywhere in Nairobi. Name one of the neighbourhoods below, or write your estate in the message."),
         ],
     ),
     _page(
@@ -490,9 +515,9 @@ LANDING_PAGES = [
                 "eyebrow": "THE USUAL BRIEF",
                 "h2_html": "Desks, washrooms<br><em>and the kitchenette.</em>",
                 "paragraphs": [
-                    "An office clean in Nairobi usually means workstations, floors, washrooms, the kitchenette, meeting rooms and the glass at reception. Add or remove rooms when you write. A two-room studio above a shop is a different visit from a full floor in Upper Hill, so the room count or the floor area belongs in the first message.",
-                    "Bins, the pantry counter and the marks on the meeting-room table are the details people notice on a Monday. Washrooms are the other one. Say how many washrooms, and whether a cleaner already comes for a quick midday wipe that we should not duplicate.",
-                    "For workplaces outside the city, use <a href=\"/office-cleaning/\">office cleaning across Kenya</a>. The city index is the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>.",
+                    "An office clean in Nairobi usually means workstations, floors, washrooms, the kitchenette and reception. A two-room studio is a different visit from a full floor in Upper Hill, so the room count belongs in the first message.",
+                    "Say how many washrooms, and whether a cleaner already comes for a midday wipe that we should not duplicate.",
+                    "For workplaces outside the city, use <a href=\"/office-cleaning/\">office cleaning across Kenya</a>. If the workplace is in the city, we also cover <a href=\"/cleaning-services/nairobi/\">cleaning in Nairobi</a>.",
                 ],
                 "cards": [
                     ("Workstations", "Desks, chairs and the floor under them. Say if screens and keyboards are in scope or left alone."),
@@ -506,9 +531,9 @@ LANDING_PAGES = [
                 "eyebrow": "WHERE THE ENQUIRIES COME FROM",
                 "h2_html": "Nairobi workplaces<br><em>we hear from.</em>",
                 "paragraphs": [
-                    "Serviced and open-plan offices in Westlands, Upper Hill and Kilimani are a large share of the messages. They often have a shared kitchen, a meeting room and a rule about when contractors may be on the floor. CBD offices in older blocks add a shared lift, a guard at the desk and sometimes a goods lift we are asked to use instead.",
+                    "Serviced and open-plan offices in Westlands, Upper Hill and Kilimani often have a shared kitchen and a rule about when contractors may be on the floor. CBD offices in older blocks add a shared lift and a guard at the desk.",
                     "Shops and showrooms on Mombasa Road and along Kiambu Road want the floor and the glass done before they open, or after the last customer. Clinics ask about waiting areas and admin rooms. If a treatment room is involved, say so when you enquire so we can talk about what is in and what is out. Co-working spaces need a time when members are not at the hot desks.",
-                    "A home office inside a house is usually house cleaning. Use this page when the space has its own entrance, staff or customers.",
+                    "A home office inside a house is usually house cleaning. Ask for office cleaning when the space has its own entrance, staff or customers.",
                 ],
                 "cards": [
                     ("Westlands and Kilimani", "Open-plan floors and smaller suites. Name the building, the floor and whether a shared kitchen is included."),
@@ -527,6 +552,20 @@ LANDING_PAGES = [
                 ],
             },
             {
+                "id": "checklist",
+                "eyebrow": "ONE-OFF OR RECURRING",
+                "h2_html": "A short checklist<br><em>before you write.</em>",
+                "paragraphs": [
+                    "A one-off clean and a recurring visit are arranged differently.",
+                ],
+                "checklist": [
+                    "One-off: the date, the rooms, and whether this is a move or a reset.",
+                    "Recurring: the days, the start time and the rooms on every visit.",
+                    "Westlands, CBD and Parklands: the building and the floor.",
+                    "Access: whether reception needs a name the day before.",
+                ],
+            },
+            {
                 "id": "contract",
                 "eyebrow": "HOW OFTEN",
                 "h2_html": "Regular contract<br><em>or a one-off.</em>",
@@ -540,7 +579,7 @@ LANDING_PAGES = [
                 "eyebrow": "THE FIRST MESSAGE",
                 "h2_html": "What to tell us<br><em>about the office.</em>",
                 "paragraphs": [
-                    "Floor area or the number of rooms and desks, how many washrooms, which floor, and the access times. Add a carpet or a set of fabric chairs if they need more than a vacuum or a wipe. The detail for those jobs sits on the Nairobi pages for <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning</a> and <a href=\"/sofa-cleaning/nairobi/\">sofa cleaning</a>. List them in the same enquiry if you want them considered together.",
+                    "Floor area or the number of rooms and desks, how many washrooms, which floor, and the access times. Add a carpet or a set of fabric chairs if they need more than a vacuum or a wipe. For those jobs, ask about <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning in Nairobi</a> and <a href=\"/sofa-cleaning/nairobi/\">sofa cleaning in Nairobi</a>. List them in the same enquiry if you want them considered together.",
                     "A kitchen or a store with insects is <a href=\"/fumigation/nairobi/\">fumigation for offices in Nairobi</a>, booked as its own visit. Name it if you want both conversations started.",
                 ],
                 "bullets": [
@@ -555,7 +594,7 @@ LANDING_PAGES = [
         ],
         place_paragraphs=[
             "Name the part of the city first. <a href=\"/cleaning-services/nairobi-cbd/\">Nairobi CBD</a>, <a href=\"/cleaning-services/westlands/\">Westlands</a>, <a href=\"/cleaning-services/kilimani/\">Kilimani</a> and <a href=\"/cleaning-services/parklands/\">Parklands</a> are the office enquiries we can place fastest because the landmarks are clear. <a href=\"/cleaning-services/kiambu-road/\">Kiambu Road</a>, <a href=\"/cleaning-services/embakasi/\">Embakasi</a> and <a href=\"/cleaning-services/south-c/\">South C</a> cover showrooms, estate offices and workplaces near Mombasa Road.",
-            "Upper Hill has no separate page. Name the building. The other neighbourhood pages below are there if the office is in Karen, Lavington, Kileleshwa, Runda, South B, Kasarani, Ruaka or Nairobi West.",
+            "If the office is in Upper Hill, name the building. If it is in Karen, Lavington, Kileleshwa, Runda, South B, Kasarani, Ruaka or Nairobi West, name that neighbourhood.",
         ],
         steps=[
             ("Describe the workplace", "Building, size, washrooms and the hours the rooms are empty."),
@@ -567,7 +606,7 @@ LANDING_PAGES = [
             ("Can cleaning happen outside working hours?", "Yes, ask for early morning, evening or weekend. We confirm the slot with you and, if needed, with building management."),
             ("Do you offer regular office cleaning or one-off cleans?", "Both. Say whether you want a daily or weekly routine, or a single clean such as after an office move or refit."),
             ("Can you clean shops, clinics and co-working spaces?", "Yes. Describe the rooms and when they're empty. Clinical treatment areas should be discussed when you enquire."),
-            ("Can office carpets and chairs be cleaned too?", "Yes. List them in the enquiry. See the Nairobi carpet and sofa pages for what to include."),
+            ("Can office carpets and chairs be cleaned too?", "Yes. List them in the enquiry. For what to include, ask about carpet cleaning in Nairobi and sofa cleaning in Nairobi."),
             ("Which parts of Nairobi do you cover?", "Offices across the city, including the CBD, Westlands, Upper Hill, Kilimani and along Mombasa Road. Other areas can ask."),
         ],
     ),
@@ -653,7 +692,7 @@ LANDING_PAGES = [
                 "paragraphs": [
                     "Fumigation services in Mombasa are booked for a property you name, not for a whole estate at once. Tell us the area, the pest, the property type and the rooms. A flat in Nyali and a shop in Old Town are both possible. They are not the same visit, because the rooms, the access and the hours are different.",
                     "The coast is humid, and buildings are often open to a balcony or a yard. Say whether the activity is indoors, in a store, or around the compound. A shared drain in an apartment block can matter as much as the kitchen you are looking at. Mention a neighbour or a ground-floor restaurant if that seems to be where it starts.",
-                    "This visit is separate from a house clean. For other towns in Kenya, use <a href=\"/fumigation/\">fumigation across Kenya</a>. The inland city page is <a href=\"/fumigation/nairobi/\">fumigation in Nairobi</a>. A general clean in this city starts on the <a href=\"/cleaning-services/mombasa/\">Mombasa cleaning page</a>.",
+                    "This visit is separate from a house clean. For other towns in Kenya, use <a href=\"/fumigation/\">fumigation across Kenya</a>. For Nairobi, ask about <a href=\"/fumigation/nairobi/\">fumigation in Nairobi</a>. A general clean in Mombasa starts with <a href=\"/cleaning-services/mombasa/\">cleaning in Mombasa</a>.",
                 ],
             },
             {
@@ -715,8 +754,8 @@ LANDING_PAGES = [
             },
         ],
         place_paragraphs=[
-            "Mombasa Island and the mainland are both in range, including Nyali, Bamburi, Tudor, Likoni, Kisauni, Shanzu and Old Town. Name the area in the message. There is no separate page for each estate, so the area name is the detail that places the job.",
-            "Nearby towns have their own cleaning pages: <a href=\"/cleaning-services/mtwapa/\">Mtwapa</a>, <a href=\"/cleaning-services/kilifi/\">Kilifi</a>, <a href=\"/cleaning-services/ukunda/\">Ukunda</a> and <a href=\"/cleaning-services/watamu/\">Watamu</a>. An enquiry from one of those is confirmed on its own. Do not assume a Mombasa booking covers a house further up the coast.",
+            "Mombasa Island and the mainland are both in range, including Nyali, Bamburi, Tudor, Likoni, Kisauni, Shanzu and Old Town. Name the area in the message. Name the estate, because the area name is the detail that places the job.",
+            "We also take enquiries from nearby towns: <a href=\"/cleaning-services/mtwapa/\">Mtwapa</a>, <a href=\"/cleaning-services/kilifi/\">Kilifi</a>, <a href=\"/cleaning-services/ukunda/\">Ukunda</a> and <a href=\"/cleaning-services/watamu/\">Watamu</a>. An enquiry from one of those is confirmed on its own. Do not assume a Mombasa booking covers a house further up the coast.",
         ],
         steps=[
             ("Tell us what you see", "Area, pest, property and rooms. A photo helps."),
@@ -819,7 +858,7 @@ LANDING_PAGES = [
                 "paragraphs": [
                     "Post-construction cleaning is the clean after building or renovation work, once the trades have left and before someone moves in, lets the unit or hands over the keys. It is not a weekly house clean. The dust, the stickers and the splashes are the job.",
                     "Homeowners book it after a renovation of a house they are living in, or of a house they are about to move into. Developers book it when a block of new units is ready for buyers to walk through. Landlords book it after a refit between tenants. Offices book it when a fit-out is finished and staff are about to return to the floor.",
-                    "If the home is already lived in and you want the ordinary rooms kept up, that is <a href=\"/house-cleaning/\">house cleaning</a>, or <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a> when the property is in the city. Use this page when the reason is the building work.",
+                    "If the home is already lived in and you want the ordinary rooms kept up, that is <a href=\"/house-cleaning/\">house cleaning</a>, or <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a> when the property is in the city. Ask for post-construction cleaning when the reason is the building work.",
                 ],
                 "cards": [
                     ("After a renovation", "A homeowner whose kitchen, bathrooms or an extra room have just been finished."),
@@ -844,8 +883,8 @@ LANDING_PAGES = [
                 "h2_html": "New apartments and estates<br><em>in Nairobi.</em>",
                 "paragraphs": [
                     "Most of these enquiries are in and around Nairobi, where the new blocks are. Multi-unit handovers come from Kilimani and Kileleshwa, from Ruaka and along Kiambu Road, and from Syokimau and Athi River where several units in one court are finished together. A buyer walking through on a Saturday is a different deadline from a tenant collecting keys on a Monday. Send the date.",
-                    "Maisonettes in Ruiru, Kitengela and Ngong are the other pattern: one house, two floors, dust on the stairs and paint on the window glass. The town pages are <a href=\"/cleaning-services/ruiru/\">Ruiru</a>, <a href=\"/cleaning-services/kitengela/\">Kitengela</a>, <a href=\"/cleaning-services/athi-river/\">Athi River</a> and <a href=\"/cleaning-services/ngong/\">Ngong</a>. For the city estates, use <a href=\"/cleaning-services/kilimani/\">Kilimani</a>, <a href=\"/cleaning-services/kileleshwa/\">Kileleshwa</a>, <a href=\"/cleaning-services/ruaka/\">Ruaka</a> and <a href=\"/cleaning-services/kiambu-road/\">Kiambu Road</a>.",
-                    "The overview for the city is the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>. Name the block or the estate even if you also send that link.",
+                    "Maisonettes in Ruiru, Kitengela and Ngong are the other pattern: one house, two floors, dust on the stairs and paint on the window glass. We also clean after building work in <a href=\"/cleaning-services/ruiru/\">Ruiru</a>, <a href=\"/cleaning-services/kitengela/\">Kitengela</a>, <a href=\"/cleaning-services/athi-river/\">Athi River</a> and <a href=\"/cleaning-services/ngong/\">Ngong</a>. For the city estates, name <a href=\"/cleaning-services/kilimani/\">Kilimani</a>, <a href=\"/cleaning-services/kileleshwa/\">Kileleshwa</a>, <a href=\"/cleaning-services/ruaka/\">Ruaka</a> or <a href=\"/cleaning-services/kiambu-road/\">Kiambu Road</a>.",
+                    "If you are comparing estates, we also clean across <a href=\"/cleaning-services/nairobi/\">Nairobi</a>. Name the block or the estate even if you also mention the city.",
                 ],
             },
             {
@@ -854,7 +893,7 @@ LANDING_PAGES = [
                 "h2_html": "Renovations and<br><em>office fit-outs.</em>",
                 "paragraphs": [
                     "A kitchen or bathroom refit in an occupied home is booked room by room. Say which rooms were worked on and where the dust travelled. It often reaches the passage, the bedrooms with open doors, and the inside of nearby cupboards. The household may still be sleeping there, so the date and the hours matter.",
-                    "Partitioned offices in Westlands and Upper Hill are the commercial version. After the fit-out, desks arrive and the dust is still on the sills, the new glass and the floor. That clean can sit with <a href=\"/office-cleaning/nairobi/\">office cleaning in Nairobi</a> if you also want a regular round afterwards. The handover clean itself is this page. Tell us whether the floor is still empty or already furnished.",
+                    "Partitioned offices in Westlands and Upper Hill are the commercial version. After the fit-out, desks arrive and the dust is still on the sills, the new glass and the floor. That clean can sit with <a href=\"/office-cleaning/nairobi/\">office cleaning in Nairobi</a> if you also want a regular round afterwards. The handover clean itself is the post-construction visit. Tell us whether the floor is still empty or already furnished.",
                 ],
             },
             {

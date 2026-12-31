@@ -103,6 +103,27 @@ if (bookingForm) bookingForm.addEventListener('submit', event => {
   window.open(`https://wa.me/254740292662?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
 });
 
+function trackContactClick(eventName) {
+  const pagePath = window.location.pathname;
+  if (typeof gtag === 'function') {
+    gtag('event', eventName, { page_path: pagePath });
+  } else {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, page_path: pagePath });
+  }
+}
+
+document.addEventListener('click', event => {
+  const link = event.target.closest && event.target.closest('a[href]');
+  if (!link) return;
+  const href = link.getAttribute('href') || '';
+  if (href.indexOf('tel:') === 0) {
+    trackContactClick('call_click');
+  } else if (href.indexOf('wa.me/') !== -1 || href.indexOf('whatsapp.com/') !== -1) {
+    trackContactClick('whatsapp_click');
+  }
+});
+
 const yearElement = document.getElementById('year');
 if (yearElement) yearElement.textContent = new Date().getFullYear();
 
