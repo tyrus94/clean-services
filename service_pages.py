@@ -468,7 +468,7 @@ def render_service(page) -> str:
     if page.get("locations") in {"nairobi", "listed"}:
         places = _locations_block(page)
     else:
-        place_h2 = page.get("place_h2_html") or "Nairobi, and towns<br><em>across Kenya.</em>"
+        place_h2 = page.get("place_h2_html") or "Nairobi first, then<br><em>the nearby counties.</em>"
         places = f"""<section class="section" id="locations">
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> WHERE WE TAKE ENQUIRIES</p><h2>{place_h2}</h2></div></div>
       <div class="copy">{_p(page["place_paragraphs"])}</div>
@@ -758,7 +758,7 @@ PAGES = [
         place_paragraphs=[
             "In Nairobi? See <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning in Nairobi</a>.",
             "Carpet cleaning in Nairobi covers the neighbourhoods on our <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>: Westlands, Kilimani, Lavington, Karen, South B, Kileleshwa, Parklands and Embakasi. If you searched for carpet cleaning near you, the neighbourhood is the detail that lets us confirm the visit.",
-            "The same enquiry works for Mombasa, Kisumu, Nakuru, Eldoret, Thika and the other towns linked below. Salt air on the coast and red soil upcountry mark carpets in different ways, so the town belongs in the message.",
+            "If the property is in Nairobi, use <a href=\"/carpet-cleaning/nairobi/\">carpet cleaning in Nairobi</a> and send photos plus the room count or a rough size. Outside the city, the same enquiry covers Kiambu, Kajiado, Machakos and Murang'a. Thika, Ruiru and Machakos pages are linked below. Name the town either way.",
         ],
         steps=[
             ("Send the details", "Rooms, approximate size, fibre if you know it, and the stains you care about."),
@@ -820,7 +820,7 @@ PAGES = [
         place_paragraphs=[
             "In Nairobi? See <a href=\"/sofa-cleaning/nairobi/\">sofa cleaning in Nairobi</a>.",
             "Sofa set cleaning in Nairobi is booked from the neighbourhood pages below, or from the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>. Tell us the material, how many seats are in the set, and the area. We confirm the visit before it is booked.",
-            "People also ask about sofa cleaning in Thika, Mombasa, Kisumu, Nakuru and Eldoret. Open that town's page, or write the town in the form. We confirm the address either way. The living-room carpet can be added from the <a href=\"/carpet-cleaning/\">carpet cleaning</a> page.",
+            "If the sofa is in Nairobi, use <a href=\"/sofa-cleaning/nairobi/\">sofa cleaning in Nairobi</a>. Outside the city, sofa cleaning is also taken in Kiambu, Kajiado, Machakos and Murang'a. Open that town's page, or write the town in the form. The living-room carpet can be added from the <a href=\"/carpet-cleaning/nairobi/\">Nairobi carpet page</a> when the property is in the city.",
         ],
         steps=[
             ("Describe the suite", "Seats, fabric or leather, stains, and whether a mattress is included."),
@@ -886,10 +886,18 @@ PAGES = [
                     "If the building also needs an indoor office clean or a pest treatment, mention <a href=\"/office-cleaning/\">office cleaning</a> or <a href=\"/fumigation/\">fumigation</a> in the same message and we will separate the quotes.",
                 ],
             },
+            {
+                "eyebrow": "NAIROBI APARTMENT BLOCKS",
+                "h2_html": "Photos of balconies<br><em>and parapet walls.</em>",
+                "paragraphs": [
+                    "For a Nairobi apartment block, send photos of the balcony fronts and the parapet walls from the ground, and from inside the balcony if you already have access.",
+                    "Name the estate, the building and how many balconies are in the job. If a manager or caretaker must approve roof or balcony access, say who that person is. The city overview is the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>.",
+                ],
+            },
         ],
         place_paragraphs=[
             "Parapet cleaning in Nairobi can be requested for the neighbourhoods on our <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>, including Westlands, Kilimani, Lavington, Parklands, Kileleshwa, Karen, South B and Embakasi. The building address still has to be confirmed.",
-            "Parapet cleaning services in Kenya outside Nairobi follow the same rule. Mombasa, Kisumu, Nakuru, Eldoret, Thika and the other town pages are the right place to name the town. Coastal salt and upcountry dust leave different marks, so the location matters to the quote.",
+            "Outside the city, parapet cleaning is also taken in Kiambu, Kajiado, Machakos and Murang'a. Name the town. Coastal salt and upcountry dust leave different marks, so the location matters to the quote.",
             "Parapet cleaning in <a href=\"/cleaning-services/mombasa/\">Mombasa</a>, <a href=\"/cleaning-services/nakuru/\">Nakuru</a>, <a href=\"/cleaning-services/kisumu/\">Kisumu</a>, <a href=\"/cleaning-services/eldoret/\">Eldoret</a> and <a href=\"/cleaning-services/thika/\">Thika</a> can be requested from each town page. Tell us the town, the height and who controls access.",
         ],
         steps=[
@@ -965,7 +973,7 @@ PAGES = [
         place_paragraphs=[
             "In Nairobi? See <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a>.",
             "House cleaning services in Nairobi cover the neighbourhoods named on the <a href=\"/cleaning-services/nairobi/\">Nairobi page</a>: Westlands, Kilimani, Lavington, Karen, South B, Kileleshwa, Parklands and Embakasi. If you searched for house cleaning near you, write the estate as well as the city.",
-            "The same house-cleaning enquiry is open for Mombasa, Kisumu, Nakuru, Eldoret, Thika, Ruiru and every other town linked below. <a href=\"/office-cleaning/\">Office cleaning</a> is the page to use when the property is a workplace rather than a home.",
+            "If the home is in Nairobi, start at <a href=\"/house-cleaning/nairobi/\">house cleaning in Nairobi</a>. Outside the city, house cleaning is also taken in Kiambu, Kajiado, Machakos and Murang'a. Thika, Ruiru, Kitengela and Machakos are linked below. <a href=\"/office-cleaning/nairobi/\">Office cleaning in Nairobi</a> is the page to use when the Nairobi property is a workplace.",
         ],
         steps=[
             ("Tell us the house", "Town, bedrooms, bathrooms, and regular, deep or move-out."),
@@ -1028,7 +1036,7 @@ PAGES = [
         place_paragraphs=[
             "In Nairobi? See <a href=\"/office-cleaning/nairobi/\">office cleaning in Nairobi</a>.",
             "For office cleaning in Nairobi, name the neighbourhood. Our <a href=\"/cleaning-services/nairobi/\">Nairobi page</a> already lists Westlands, Kilimani, Lavington, Parklands, Kileleshwa, Karen, South B and Embakasi. Other estates are fine to ask about.",
-            "Office cleaning in Mombasa, Kisumu, Nakuru, Eldoret, Thika and the rest of the town list works the same way. Open the town page or write the town in the form so the reply is about the right place.",
+            "If the workplace is in Nairobi, use <a href=\"/office-cleaning/nairobi/\">office cleaning in Nairobi</a>. Outside the city, office cleaning is also taken in Kiambu, Kajiado, Machakos and Murang'a. Open the town page or write the town in the form so the reply is about the right place.",
         ],
         steps=[
             ("Describe the workplace", "Area, washrooms, town and how often you want the clean."),

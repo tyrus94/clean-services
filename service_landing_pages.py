@@ -123,6 +123,14 @@ LANDING_PAGES = [
                 ],
             },
             {
+                "id": "photos",
+                "eyebrow": "PHOTOS AND SIZE",
+                "h2_html": "Send a photo<br><em>and a measurement.</em>",
+                "paragraphs": [
+                    "Say if the carpet is fitted or loose. Send a room photo and the size, or the room count.",
+                ],
+            },
+            {
                 "id": "tell-us",
                 "eyebrow": "THE FIRST MESSAGE",
                 "h2_html": "Tell us the carpet<br><em>and the mark.</em>",
@@ -354,10 +362,27 @@ LANDING_PAGES = [
                 "eyebrow": "REGULAR OR ONE-OFF",
                 "h2_html": "A clean planned<br><em>around the household.</em>",
                 "paragraphs": [
-                    "Some homes want a weekly or fortnightly visit that keeps the kitchen, bathrooms and floors in order. Others want a single day because guests are coming, a term is starting, or the house has gone too long between cleans. Say which you want. A standing day and a one-off are agreed differently, and we confirm in the reply whether that rhythm works for your area.",
-                    "If a house help already covers the daily sweep, the visit can sit around that routine rather than repeat it. Tell us what they do, and what you still want done: inside the oven, the balcony, the windows, or the rooms they do not reach. We are not a placement service for domestic staff. This page is for a cleaning visit you book with us.",
+                    "Some homes want a weekly or fortnightly visit. Others want a single day because guests are coming or the house has gone too long between cleans. Say which you want.",
+                    "If a house help already covers the daily sweep, tell us what they do and what you still want done. This page is for a cleaning visit you book with us.",
                     "Towns outside the city use <a href=\"/house-cleaning/\">house cleaning across Kenya</a>. The city overview, if you are comparing services, is the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>.",
                 ],
+            },
+            {
+                "id": "compare",
+                "eyebrow": "WHICH CLEAN",
+                "h2_html": "Regular, deep<br><em>or a moving clean.</em>",
+                "paragraphs": [
+                    "Use the row that matches the home.",
+                ],
+                "table": (
+                    "A short comparison for a Nairobi flat or house.",
+                    ["Ask for", "When it fits", "What to send"],
+                    [
+                        ["Regular clean", "Weekly or fortnightly upkeep.", "Estate, rooms and a day."],
+                        ["Deep clean", "The home needs more than upkeep.", "Rooms that need the heavier work."],
+                        ["Moving clean", "Keys are changing hands.", "Key date, empty or furnished, who opens."],
+                    ],
+                ),
             },
             {
                 "id": "homes",
@@ -490,8 +515,8 @@ LANDING_PAGES = [
                 "eyebrow": "THE USUAL BRIEF",
                 "h2_html": "Desks, washrooms<br><em>and the kitchenette.</em>",
                 "paragraphs": [
-                    "An office clean in Nairobi usually means workstations, floors, washrooms, the kitchenette, meeting rooms and the glass at reception. Add or remove rooms when you write. A two-room studio above a shop is a different visit from a full floor in Upper Hill, so the room count or the floor area belongs in the first message.",
-                    "Bins, the pantry counter and the marks on the meeting-room table are the details people notice on a Monday. Washrooms are the other one. Say how many washrooms, and whether a cleaner already comes for a quick midday wipe that we should not duplicate.",
+                    "An office clean in Nairobi usually means workstations, floors, washrooms, the kitchenette and reception. A two-room studio is a different visit from a full floor in Upper Hill, so the room count belongs in the first message.",
+                    "Say how many washrooms, and whether a cleaner already comes for a midday wipe that we should not duplicate.",
                     "For workplaces outside the city, use <a href=\"/office-cleaning/\">office cleaning across Kenya</a>. The city index is the <a href=\"/cleaning-services/nairobi/\">Nairobi cleaning page</a>.",
                 ],
                 "cards": [
@@ -506,7 +531,7 @@ LANDING_PAGES = [
                 "eyebrow": "WHERE THE ENQUIRIES COME FROM",
                 "h2_html": "Nairobi workplaces<br><em>we hear from.</em>",
                 "paragraphs": [
-                    "Serviced and open-plan offices in Westlands, Upper Hill and Kilimani are a large share of the messages. They often have a shared kitchen, a meeting room and a rule about when contractors may be on the floor. CBD offices in older blocks add a shared lift, a guard at the desk and sometimes a goods lift we are asked to use instead.",
+                    "Serviced and open-plan offices in Westlands, Upper Hill and Kilimani often have a shared kitchen and a rule about when contractors may be on the floor. CBD offices in older blocks add a shared lift and a guard at the desk.",
                     "Shops and showrooms on Mombasa Road and along Kiambu Road want the floor and the glass done before they open, or after the last customer. Clinics ask about waiting areas and admin rooms. If a treatment room is involved, say so when you enquire so we can talk about what is in and what is out. Co-working spaces need a time when members are not at the hot desks.",
                     "A home office inside a house is usually house cleaning. Use this page when the space has its own entrance, staff or customers.",
                 ],
@@ -524,6 +549,20 @@ LANDING_PAGES = [
                 "paragraphs": [
                     "Ask for early morning, evening or a weekend if the office cannot be cleaned while people are working. We confirm the slot with you and, if the building requires it, with building management. Some blocks in the CBD and Upper Hill want a security sign-in and a name left at the desk the day before. Send that rule with the enquiry.",
                     "We only agree a time we can keep. If the window is too tight for the floor you described, the reply will say so rather than book a visit that starts late.",
+                ],
+            },
+            {
+                "id": "checklist",
+                "eyebrow": "ONE-OFF OR RECURRING",
+                "h2_html": "A short checklist<br><em>before you write.</em>",
+                "paragraphs": [
+                    "A one-off clean and a recurring visit are arranged differently.",
+                ],
+                "checklist": [
+                    "One-off: the date, the rooms, and whether this is a move or a reset.",
+                    "Recurring: the days, the start time and the rooms on every visit.",
+                    "Westlands, CBD and Parklands: the building and the floor.",
+                    "Access: whether reception needs a name the day before.",
                 ],
             },
             {

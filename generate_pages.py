@@ -353,13 +353,10 @@ def build_town_options(town_rows, current_town=""):
 # Towns linked from every town page. The current town is skipped.
 MAIN_TOWNS = [
     ("nairobi", "Nairobi"),
-    ("mombasa", "Mombasa"),
-    ("kisumu", "Kisumu"),
-    ("nakuru", "Nakuru"),
-    ("eldoret", "Eldoret"),
-    ("thika", "Thika"),
-    ("malindi", "Malindi"),
-    ("kisii", "Kisii"),
+    ("kiambu", "Kiambu"),
+    ("kitengela", "Kitengela"),
+    ("machakos", "Machakos"),
+    ("muranga", "Murang'a"),
 ]
 
 # The first FAQ is always shown. The next two are shown on every town page.
@@ -630,12 +627,41 @@ def with_kiambu_area_rows(town_rows):
     return out
 
 
+FOCUS_COUNTY_ORDER = ("Nairobi", "Kiambu", "Kajiado", "Machakos", "Murang'a", "Murang’a")
+
+
+def _county_key(name: str) -> str:
+    return (name or "").replace("’", "'")
+
+
 def build_locations_html(town_rows):
-    groups = {}
-    for item in with_kiambu_area_rows(town_rows):
-        groups.setdefault(item["region"] or "Other", []).append(item)
+    rows = with_kiambu_area_rows(town_rows)
+    focus = []
+    rest = []
+    for county in ("Nairobi", "Kiambu", "Kajiado", "Machakos", "Murang'a"):
+        items = [item for item in rows if _county_key(item["county"]) == county]
+        if items:
+            focus.append((county, items))
+    leftover = {}
+    for item in rows:
+        if _county_key(item["county"]) in {"Nairobi", "Kiambu", "Kajiado", "Machakos", "Murang'a"}:
+            continue
+        leftover.setdefault(item["region"] or "Other", []).append(item)
     blocks = []
-    for region, items in groups.items():
+    for county, items in focus:
+        links = "\n".join(
+            f'            <li><a href="/{URL_PREFIX}/{html.escape(i["slug"])}/" '
+            f'title="Cleaning services in {html.escape(i["town"], quote=True)}, {html.escape(i["county"], quote=True)} County">'
+            f'{html.escape(i["town"])}</a></li>'
+            for i in items
+        )
+        blocks.append(
+            f'        <div class="location-group">\n'
+            f'          <h3>{html.escape(county)} County <small>{len(items)} {"TOWN" if len(items) == 1 else "TOWNS"}</small></h3>\n'
+            f'          <ul class="location-links">\n{links}\n          </ul>\n'
+            f'        </div>'
+        )
+    for region, items in leftover.items():
         links = "\n".join(
             f'            <li><a href="/{URL_PREFIX}/{html.escape(i["slug"])}/" '
             f'title="Cleaning services in {html.escape(i["town"], quote=True)}, {html.escape(i["county"], quote=True)} County">'
@@ -684,7 +710,7 @@ HOME_PAGE_LINK = (
     'For cleaning services across Kenya, start at the '
     '<a href="/">Cleaning Services Kenya homepage</a>.'
 )
-STRONG_TOWN_SLUGS = ("nairobi", "mombasa", "eldoret", "kisumu", "thika")
+STRONG_TOWN_SLUGS = ("mombasa", "eldoret", "kisumu", "thika")
 LOC_SECTION = (
     '    <section class="section locations-section" id="locations">\n'
     '      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> OUR LOCATIONS</p>'
@@ -867,17 +893,17 @@ def home_schema(town_rows):
     org = organization_ref()
     org.update({
         "image": OG_IMAGE,
-        "description": HOME_DESCRIPTION,
+        "description": (
+            "Cleaning Services Kenya: house, office, carpet, sofa, parapet cleaning and "
+            "fumigation in Nairobi, Kiambu, Kajiado, Machakos and Murang'a. "
+            "WhatsApp +254 740 292662."
+        ),
         "areaServed": [
-            {
-                "@type": "City",
-                "name": row["town"],
-                "containedInPlace": {
-                    "@type": "AdministrativeArea",
-                    "name": f"{row['county']} County, Kenya",
-                },
-            }
-            for row in with_kiambu_area_rows(town_rows)
+            {"@type": "AdministrativeArea", "name": "Nairobi County, Kenya"},
+            {"@type": "AdministrativeArea", "name": "Kiambu County, Kenya"},
+            {"@type": "AdministrativeArea", "name": "Kajiado County, Kenya"},
+            {"@type": "AdministrativeArea", "name": "Machakos County, Kenya"},
+            {"@type": "AdministrativeArea", "name": "Murang'a County, Kenya"},
         ],
     })
     website = website_ref()
@@ -1145,8 +1171,12 @@ def apply_directory_patches(base_dir: Path | None = None) -> None:
                 row = town_rows[slug]
                 note = (load_profiles().get(slug, {}).get("note") or "").strip()
                 updated = rewrite_town_page(updated, slug, row["town"], row["county"], note)
+                from nairobi_focus import apply_focus_town_page
+                updated = apply_focus_town_page(updated, slug, row["county"])
             if slug in area_slugs:
                 updated = patch_neighbourhood_page(updated, slug)
+                from nairobi_focus import patch_estate_page
+                updated = patch_estate_page(updated, slug)
         footer_areas_pat = re.compile(r'<nav class="footer-links footer-areas"[^>]*>.*?</nav>')
         if footer_areas_pat.search(updated):
             updated = footer_areas_pat.sub(
@@ -1233,6 +1263,8 @@ def main():
         page = add_city_service_links(page, slug)
         note = (profiles.get(slug, {}).get("note") or "").strip()
         page = rewrite_town_page(page, slug, town, county, note)
+        from nairobi_focus import apply_focus_town_page
+        page = apply_focus_town_page(page, slug, county)
         dest = OUTPUT_DIR / slug / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         if slug in STRONG_TOWN_SLUGS:
@@ -1246,8 +1278,10 @@ def main():
         if slug == "karuri":
             for k_slug, k_name in KIAMBU_AREA_PAGES:
                 directory_entries.append((k_name, "Kiambu", k_slug))
+    focus_order = {"Nairobi": 0, "Kiambu": 1, "Kajiado": 2, "Machakos": 3, "Murang'a": 4, "Murang’a": 4}
+    directory_entries.sort(key=lambda item: (focus_order.get(item[1], 10), item[0]))
     links = "\n".join(
-        f'<li><a href="/{URL_PREFIX}/{html.escape(slug)}/">Cleaning services in {html.escape(town)}</a> <span>— {html.escape(county)} County</span></li>'
+        f'<li><a href="/{URL_PREFIX}/{html.escape(slug)}/">Cleaning services in {html.escape(town)}</a> <span>, {html.escape(county)} County</span></li>'
         for town, county, slug in directory_entries
     )
     service_chips = "".join(
@@ -1348,6 +1382,8 @@ def main():
     if (BASE_DIR / "towns").exists():
         print("Note: an old 'towns' folder still exists. Delete it; vercel.json redirects /towns/* to /cleaning-services/*.")
     apply_directory_patches(BASE_DIR)
+    from nairobi_focus import apply_focus_pages
+    apply_focus_pages(BASE_DIR)
     linked = link_site_json_ld(BASE_DIR)
     print(f"JSON-LD @id links updated on {linked} pages.")
     print(f"Canonical host: {SITE_URL}")

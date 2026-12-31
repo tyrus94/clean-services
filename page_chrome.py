@@ -127,18 +127,13 @@ FORM_SERVICES = [
 # Towns used as internal links from service pages. All of these exist as town pages.
 FEATURED_TOWNS = [
     ("nairobi", "Nairobi"),
-    ("mombasa", "Mombasa"),
-    ("kisumu", "Kisumu"),
-    ("nakuru", "Nakuru"),
-    ("eldoret", "Eldoret"),
+    ("kiambu", "Kiambu"),
     ("thika", "Thika"),
     ("ruiru", "Ruiru"),
-    ("nyeri", "Nyeri"),
-    ("meru", "Meru"),
-    ("kakamega", "Kakamega"),
-    ("malindi", "Malindi"),
-    ("kiambu", "Kiambu"),
-    ("kisii", "Kisii"),
+    ("kitengela", "Kitengela"),
+    ("machakos", "Machakos"),
+    ("athi-river", "Athi River"),
+    ("muranga", "Murang'a"),
 ]
 
 
